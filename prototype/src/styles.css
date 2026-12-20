@@ -6571,3 +6571,18 @@ input[type="range"]:disabled {
 .mcam-full .mcam-option.is-selected::before {
   left: 8px;
 }
+
+/* Trial: keep the green active-option indicator OUTSIDE the orange dropdown
+   frame. With that space freed, the option labels line up with the current
+   value column (the 2px difference is simply the dropdown border). */
+.mcam-full .mcam-option {
+  padding-left: 0;
+}
+
+.mcam-full .mcam-option.is-selected::before {
+  left: -18px;
+}
+
+.mcam-full .mcam-option.is-selected {
+  background: transparent;
+}

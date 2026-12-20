@@ -31,10 +31,11 @@ Seven tabs, 14 pages, 78 rows. Paths below are relative to the firmware checkout
   rounded indicator (not an orange fill). Choose a value and the menu collapses.
 - While a choice is open, **all other rows on the page are hidden** and only
   the active field remains, as on the R5C. The parent row has no helper line.
-- The selected option in the right-column list carries the simplified menu's
-  **rounded vertical green indicator** at its far left. Option descriptions
-  sit **inline to the right of the option label** at 13px, not on a second
-  line. There is no triangular arrow.
+- The selected option is marked by the simplified menu's **rounded vertical
+  green indicator placed just outside the dropdown's orange left border**.
+  Option descriptions sit **inline to the right of the option label** at
+  13px, not on a second line. Option labels start at the value column; there
+  is no triangular arrow.
 - Invalid choices still report their reason in the footer, even while the
   menu is open.
 - The top tab icons are: video (Exposure), custom CP (Look), film
