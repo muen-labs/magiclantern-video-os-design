@@ -7002,6 +7002,33 @@ input[type="range"]:disabled {
 .mln-corner--bl { bottom: 0; left: 0; border-bottom-width: 2px; border-left-width: 2px; }
 .mln-corner--br { bottom: 0; right: 0; border-bottom-width: 2px; border-right-width: 2px; }
 
+.mln-settings-button {
+  position: absolute;
+  z-index: 5;
+  left: 9px;
+  bottom: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 31px;
+  height: 31px;
+  padding: 0;
+  border: 1px solid #ff8b1f;
+  border-radius: 5px;
+  background: rgba(10, 10, 10, 0.68);
+  color: #ff9a2c;
+  box-shadow: 0 0 8px rgba(255, 139, 31, 0.18);
+  cursor: pointer;
+}
+
+.mln-settings-button:hover,
+.mln-settings-button:focus-visible {
+  background: #241606;
+  color: #ffb04d;
+  outline: none;
+  box-shadow: 0 0 0 1px #ff9a2c, 0 0 10px rgba(255, 139, 31, 0.32);
+}
+
 .mln-bottombar {
   position: absolute;
   z-index: 3;

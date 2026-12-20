@@ -443,7 +443,7 @@ export default function App() {
               ) : workspace === "canon" ? (
                 <CanonQuickHud scene={scene} />
               ) : workspace === "capture" ? (
-                <MlNativeHud scene={scene} recording={recording} vuSize={vuSize} batteryPercent={batteryPercent} />
+                <MlNativeHud scene={scene} recording={recording} vuSize={vuSize} batteryPercent={batteryPercent} onOpenSettings={() => setWorkspace("video")} />
               ) : view === "record" ? (
                 <>
                   <LiveView

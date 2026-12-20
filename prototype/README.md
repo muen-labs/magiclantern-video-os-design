@@ -161,6 +161,9 @@ based on the user's native Magic Lantern HUD camera photo:
   Temperature is hidden normally and only appears as a warning from 50°C
   (orange) / 60°C (red).
 - Four white AF corner brackets over the unscaled live image.
+- **Orange settings icon at bottom-left** (R5C-style): a single-tap target for
+  opening the ML menu instead of using the physical Trash or Canon Q button.
+  In the React study it switches to the VIDEO MENU view.
 - Dark bottom status strip: movie mode, readout, lens, aperture, ISOA, WB,
   distance, AF and a **horizontal battery indicator** whose fill tracks charge. The
   icon and percentage go yellow at **20% or below**, red at **10% or below**.

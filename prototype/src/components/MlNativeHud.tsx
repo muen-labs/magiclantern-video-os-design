@@ -1,3 +1,4 @@
+import { Settings } from "lucide-react";
 import forest from "../assets/forest.jpg";
 import ridge from "../assets/ridge.jpg";
 import type { SceneId } from "../model";
@@ -10,6 +11,7 @@ interface MlNativeHudProps {
   vuSize?: VuMeterSize;
   temperatureC?: number;
   batteryPercent?: number;
+  onOpenSettings?: () => void;
 }
 
 const SCENE_SRC: Record<SceneId, string> = { forest, ridge };
@@ -19,7 +21,7 @@ const SCENE_SRC: Record<SceneId, string> = { forest, ridge };
 // right, thin AF corner brackets, and one condensed status line at the foot.
 // Only the VU fill/peak colour is deliberately changed, to orange.
 
-export function MlNativeHud({ scene, recording, vuSize = "standard", temperatureC = 26, batteryPercent = 58 }: MlNativeHudProps) {
+export function MlNativeHud({ scene, recording, vuSize = "standard", temperatureC = 26, batteryPercent = 58, onOpenSettings }: MlNativeHudProps) {
   const levels = recording
     ? [
         { label: "L INT", value: "−35", pct: 29 },
@@ -82,6 +84,18 @@ export function MlNativeHud({ scene, recording, vuSize = "standard", temperature
         <i className="mln-corner mln-corner--bl" />
         <i className="mln-corner mln-corner--br" />
       </div>
+
+      {/* R5C-style bottom-left settings touch target. In firmware this is
+          the single-tap route into the ML menu; no Trash or Q button needed. */}
+      <button
+        type="button"
+        className="mln-settings-button"
+        aria-label="Open ML settings and menu"
+        title="ML settings"
+        onClick={onOpenSettings}
+      >
+        <Settings aria-hidden="true" size={21} strokeWidth={2} />
+      </button>
 
       <div className="mln-bottombar">
         {footer.map((item) => <span key={item}>{item}</span>)}
