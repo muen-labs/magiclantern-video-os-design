@@ -86,11 +86,8 @@ const INITIAL_VALUES: Record<string, string> = {
   showGraph: "OFF",
   syncBeep: "OFF",
   showEdmac: "OFF",
-
-  recKey: "OFF",
   benchmark: "OFF",
   longPress: "OFF",
-  recKeyAction: "Start/Stop",
   movieRestart: "OFF",
   recNotify: "OFF",
   forceLiveView: "OFF",
@@ -363,9 +360,6 @@ const TABS: VideoTabDef[] = [
       {
         label: "MOVIE TOOLS",
         rows: [
-          { id: "recKey", label: "REC key", kind: "choice", options: ["OFF", "HalfShutter"], help: "Start recording from a wired remote's half-shutter." },
-          { id: "longPress", label: "Require long press", kind: "toggle", help: "Hold the half-shutter for one second to start recording." },
-          { id: "recKeyAction", label: "Allowed actions", kind: "choice", options: ["Start/Stop", "Start only", "Stop only"], help: "Which recording actions the half-shutter is allowed to do." },
           { id: "movieRestart", label: "Movie Restart", kind: "toggle", help: "Auto-restart movie recording if Canon stops unexpectedly." },
           { id: "recNotify", label: "REC/STBY notify", kind: "choice", options: ["OFF", "Red Crossout", "REC/STBY", "Blue LED"], help: "Visual recording / standby notification." },
           { id: "forceLiveView", label: "Force LiveView", kind: "choice", options: ["OFF", "Start & CPUlens", "Always"], help: "Keep LiveView available with manual lenses and after lens swaps." },
@@ -554,7 +548,6 @@ const SHORTCUT_SOURCES: Array<[VideoTabId, number, string]> = [
   ["record", 1, "resolution"],
   ["record", 1, "aspect"],
   ["record", 1, "dataFormat"],
-  ["record", 4, "recKey"],
   ["record", 4, "recNotify"],
   ["look", 0, "shutterFineTune"],
   ["monitor", 1, "globalDraw"],
