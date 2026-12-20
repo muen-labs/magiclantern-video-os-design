@@ -9,8 +9,9 @@ const TARGETS = [
 
 /**
  * Prototype of the native ML vectorscope overlay: a transparent orange
- * graticule with six solid hue targets and no skin-tone guide line. The
- * colored trace sits over the targets so a hit remains visible.
+ * graticule with six solid hue targets and a warm skin-tone guide aimed
+ * between R and Y. The colored trace sits over the targets so a hit remains
+ * visible.
  */
 export function MlVectorscope() {
   return (
@@ -21,6 +22,7 @@ export function MlVectorscope() {
           <line x1="4" y1="32" x2="60" y2="32" />
           <line x1="32" y1="4" x2="32" y2="60" />
         </g>
+        <line x1="32" y1="32" x2="12.2" y2="12.2" className="mln-vector-skin" />
         {TARGETS.map((target) => (
           <rect
             key={target.name}

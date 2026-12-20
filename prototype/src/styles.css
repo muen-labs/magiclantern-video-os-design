@@ -7028,8 +7028,8 @@ input[type="range"]:disabled {
 .mln-corner--br { bottom: 0; right: 0; border-bottom-width: 2px; border-right-width: 2px; }
 
 /* Native ML overlay preview: same 256×256 footprint and left/top placement as
-   vectorscope.c. Transparent orange graticule + solid colored hue targets;
-   no skin-tone line, no opaque backing and no label. */
+   vectorscope.c. Transparent orange graticule + solid colored hue targets +
+   warm skin-tone guide between R/Y; no opaque backing and no label. */
 .mln-vectorscope {
   position: absolute;
   z-index: 2;
@@ -7058,6 +7058,12 @@ input[type="range"]:disabled {
   stroke: #f08a24;
   stroke-width: 0.22;
   stroke-opacity: 0.62;
+}
+
+.mln-vector-skin {
+  stroke: #d97f6a;
+  stroke-width: 0.3;
+  stroke-opacity: 0.95;
 }
 
 .mln-vector-target {
