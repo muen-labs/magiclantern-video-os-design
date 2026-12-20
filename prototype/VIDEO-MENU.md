@@ -7,18 +7,18 @@ choice rows. Stills-only menu groups are not copied into this structure.
 
 ## What it contains
 
-Seven tabs, 14 pages, 78 rows. Paths below are relative to the firmware checkout
+Seven tabs, 14 pages, 79 rows. Paths below are relative to the firmware checkout
 `/Volumes/External SSD/camera hacks/firmware/lvgl-videoos`.
 
 | Canon-style tab | Pages | Source in the current 70D ML tree |
 |---|---|---|
 | **Exposure** | Exposure · Auto ISO / Override · HDR video | `src/shoot.c` Expo rows: White Balance, ISO, Shutter, Aperture, Expo. Lock, Expo. Presets, movie Auto ISO limits, A-ISO smoothness. `src/movtweaks.c`: Expo. Override, Gradual Exposure, Ramping speed. `src/hdr.c`: HDR video, ISO A/B. |
 | **Look** | Image look | Canon Picture Style; `src/lv-img-engio.c` Movie/image fine-tuning: Vignetting, Black Level, Shutter fine-tuning. |
-| **Recording / Media Setup** | Format · Aux · MLV Advanced · Movie Tools | `modules/raw_video/mlv_lite` RAW video rows: Resolution→auto, Aspect→Frame, Data format, Preview, Pre-record, Rec trigger, H.264 proxy, Digital dolly, Card warm-up, Use SRM memory, Small hacks, Show graph, Sync beep, Show EDMAC, Playback. `src/movtweaks.c` + `src/lens.c` + `src/bitrate.c`: REC key, Allowed actions, Require long press, Movie Restart, REC/STBY notify, Force LiveView, Shutter Lock, Movie Logging, Time Indicator. |
+| **Recording / Media Setup** | Format · Aux · MLV Advanced · Movie Tools | `modules/raw_video/mlv_lite` RAW video rows: Resolution (12 ML widths plus the saved 1832 fine value), Aspect ratio (18 ML choices), Data format (6 ML choices), Frame Rate, Preview, Pre-record, Rec trigger, H.264 proxy, Digital dolly, Card warm-up, Use SRM memory, Small hacks, Show graph, Sync beep, Show EDMAC, Playback. `src/movtweaks.c` + `src/lens.c` + `src/bitrate.c`: REC key, Allowed actions, Require long press, Movie Restart, REC/STBY notify, Force LiveView, Shutter Lock, Movie Logging, Time Indicator. |
 | **Audio** | MLV Sound | `modules/raw_video/mlv_snd`: Enable sound, Sampling rate, Audio delay. |
 | **Monitoring** | Exposure aids · Scopes · Detail tuning | `src/zebra.c` Overlay rows: Global Draw, Zebras, Focus Peak, Magic Zoom, Ghost image, Level Indicator, False color, Histogram, Waveform, Spotmeter, Vectorscope, Cropmarks and the main detail choices. |
 | **Media & Playback** | Media | `modules/sd_clock/sd_uhs`: SD Frequency, Access Mode. `Playback` action from RAW video (`mlv_play`). |
-| **My Menu** | Shortcuts | ML star tab (`ICON_ML_MYMENU`). Nine live shortcuts mirror the video-relevant starred entries in the user's `MENUS.CFG`: RAW video, Sensor Mode, Frame Rate, Data format, REC key, REC/STBY notify, Shutter fine-tuning, Global Draw, SD Frequency. |
+| **My Menu** | Shortcuts | ML star tab (`ICON_ML_MYMENU`). Nine live shortcuts mirror the video-relevant starred entries in the user's `MENUS.CFG`: RAW video, Resolution, Aspect ratio, Data format, REC key, REC/STBY notify, Shutter fine-tuning, Global Draw, SD Frequency. |
 
 ### Interaction rules
 

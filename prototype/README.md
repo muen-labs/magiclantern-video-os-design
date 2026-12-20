@@ -16,25 +16,26 @@ review.
 ## Video-only Canon menu (default)
 
 `src/components/CanonVideoMenu.tsx` is the complete video-only menu map:
-six icon tabs, 13 pages and 69 settings rows collected from the installed 70D
+seven icon tabs, 14 pages and 79 settings rows collected from the installed 70D
 ML tree. See **[VIDEO-MENU.md](VIDEO-MENU.md)** for the full source-to-tab
 mapping, inclusion/exclusion rules and the remaining gaps.
 
 - **Exposure** — WB, ISO, shutter, aperture, Expo Lock/Presets, movie Auto ISO
   limits, A-ISO smoothness, Expo Override, Gradual Exposure, HDR video.
 - **Look** — Picture Style, Vignetting, Black level, Shutter fine-tuning.
-- **Recording / Media Setup** — 4 pages: Format (Sensor Mode, Frame, Frame
-  Rate, Data format); Aux (Preview, Pre-record, Rec trigger, H.264 proxy,
-  Digital dolly); MLV Advanced; Movie Tools (REC key, Movie Restart,
-  Shutter Lock, Movie Logging, time indicator…).
+- **Recording / Media Setup** — 4 pages: Format (RAW video, Sensor Mode,
+  **Resolution, Aspect ratio, Data format**, Frame Rate); Aux (Preview,
+  Pre-record, Rec trigger, H.264 proxy, Digital dolly); MLV Advanced; Movie
+  Tools (REC key, Movie Restart, Shutter Lock, Movie Logging, time indicator…).
 - **Audio** — mlv_snd sound enable, sample rate, audio delay.
 - **Monitoring** — 3 pages: exposure aids, scopes, detail tuning. Zebras,
   Focus Peak, Magic Zoom, Histogram, Waveform, False color and others are
   **direct orange switches** that flip on one click.
 - **Media & Playback** — Playback action, SD Frequency, Access Mode.
 - **My Menu** — the star tab. Nine video-relevant starred shortcuts, mirroring the
-  user's saved `MENUS.CFG`; editing one here edits the source setting. Clicking
-  a shortcut does not merely navigate — it is the same live value.
+  user's saved `MENUS.CFG`: RAW video, Resolution, Aspect ratio, Data format,
+  REC key, REC/STBY notify, Shutter fine-tuning, Global Draw, SD Frequency.
+  Editing one here edits the source setting — it is the same live value.
 
 Click an icon tab to switch topic and a page number to switch that topic's page.
 Use the D-pad keys: ↑/↓ moves the cursor, Enter opens/applies, Esc backs out,

@@ -41,11 +41,18 @@ interface DisplayChoice {
 }
 
 const PRE_RECORD = ["OFF", "1 second", "2 seconds", "3 seconds", "4 seconds", "5 seconds", "6 seconds", "7 seconds", "8 seconds", "9 seconds", "10 seconds"];
+// ML modules/raw_video/mlv_lite/mlv_lite.c: resolution_presets_x,
+// aspect_ratio_choices and the format's choices. 1832 is the current
+// fine-tuned width from the user's saved config, so keep it selectable too.
+const RESOLUTION_WIDTHS = ["640", "960", "1280", "1600", "1832", "1920", "2240", "2560", "2880", "3072", "3520", "4096", "5796"];
+const ASPECT_RATIOS = ["5:1", "4:1", "3:1", "2.67:1", "2.50:1", "2.39:1", "2.35:1", "2.20:1", "2:1", "1.85:1", "16:9", "5:3", "3:2", "4:3", "1.2:1", "1.175:1", "1:1", "1:2"];
+const DATA_FORMATS = ["14-bit", "12-bit", "10-bit", "14-bit lossless", "12-bit lossless", "11...8-bit lossless"];
 const REC_TRIGGERS = ["OFF", "Half-shutter: start/pause", "Half-shutter: hold", "Half-shutter: pre only"];
 
 const INITIAL_VALUES: Record<string, string> = {
   rawVideo: "ON",
   sensor: "full",
+  resolution: "1832",
   aspect: "3:2",
   fps: "24",
   dataFormat: "14-bit lossless",
@@ -263,15 +270,16 @@ const TABS: VideoTabDef[] = [
         rows: [
           { id: "rawVideo", label: "RAW video", kind: "toggle", help: "Enable MLV recording. Requires LiveView and Movie mode." },
           { id: "sensor", label: "Sensor Mode", kind: "choice", help: "Choose the sensor readout. FULL WIDTH is the tested 3×3 mode." },
-          { id: "aspect", label: "Frame", kind: "choice", help: "Delivery frame shape. 60p is available only at 16:9." },
-          { id: "fps", label: "Frame Rate", kind: "choice", help: "24/25/30 use the normal readout; 60p is 16:9 line-skipped." },
+          { id: "resolution", label: "Resolution", kind: "choice", help: "ML RAW video Resolution. The value is the current raw frame width × height." },
+          { id: "aspect", label: "Aspect ratio", kind: "choice", help: "ML RAW video Aspect ratio. Sets the height for the chosen Resolution." },
           {
             id: "dataFormat",
             label: "Data format",
             kind: "choice",
-            options: ["14-bit lossless", "12-bit lossless", "14-bit", "12-bit", "10-bit", "11...8-bit lossless"],
+            options: DATA_FORMATS,
             help: "MLV bit depth and compression. 14-bit lossless is the default recommendation.",
           },
+          { id: "fps", label: "Frame Rate", kind: "choice", help: "24/25/30 use the normal readout; 60p is 16:9 line-skipped." },
         ],
       },
       {
@@ -493,6 +501,33 @@ function SdCardIcon() {
   );
 }
 
+// ML's My Menu is a star-icon page of starred entries; entries keep the same
+// values as their source row. These shortcuts mirror the video-relevant
+// entries in the user's saved MENUS.CFG.
+const SHORTCUT_SOURCES: Array<[VideoTabId, number, string]> = [
+  ["record", 0, "rawVideo"],
+  ["record", 0, "resolution"],
+  ["record", 0, "aspect"],
+  ["record", 0, "dataFormat"],
+  ["record", 3, "recKey"],
+  ["record", 3, "recNotify"],
+  ["look", 0, "shutterFineTune"],
+  ["monitor", 0, "globalDraw"],
+  ["media", 0, "sdFrequency"],
+];
+
+const myMenuRows = SHORTCUT_SOURCES.flatMap(([tabId, pageIndex, rowId]) => {
+  const source = TABS.find((item) => item.id === tabId)?.pages[pageIndex].rows.find((row) => row.id === rowId);
+  return source ? [{ ...source }] : [];
+});
+
+TABS.push({
+  id: "mymenu",
+  title: "My Menu",
+  help: "Live shortcuts. These mirror the starred setting pages; change a value here and it changes the source setting.",
+  pages: [{ label: "SHORTCUTS", rows: myMenuRows }],
+});
+
 const TAB_ICON: Record<VideoTabId, ReactNode> = {
   exposure: <Video size={20} strokeWidth={1.7} />,
   look: <span className="mcam-cp-mark">CP</span>,
@@ -512,8 +547,11 @@ function optionsFor(row: VideoRowDef, values: Record<string, string>): DisplayCh
     ];
     return modes;
   }
+  if (row.id === "resolution") {
+    return RESOLUTION_WIDTHS.map((value) => ({ value, label: value }));
+  }
   if (row.id === "aspect") {
-    return ["16:9", "3:2", "4:3"].map((value) => ({ value, label: value }));
+    return ASPECT_RATIOS.map((value) => ({ value, label: value }));
   }
   if (row.id === "fps") {
     return ["24", "25", "30", "60"].map((value) => ({
@@ -523,7 +561,7 @@ function optionsFor(row: VideoRowDef, values: Record<string, string>): DisplayCh
     }));
   }
   if (row.id === "dataFormat") {
-    return ["14-bit lossless", "12-bit lossless", "14-bit", "12-bit", "10-bit", "11...8-bit lossless"].map((value) => ({ value, label: value }));
+    return DATA_FORMATS.map((value) => ({ value, label: value }));
   }
   if (row.id === "recTrigger") {
     return REC_TRIGGERS.map((value) => ({ value, label: value }));
@@ -638,26 +676,12 @@ export function CanonVideoMenu({ scene }: { scene: SceneId }) {
     setNote("");
   };
 
-  const resolution =
-    values.sensor === "full"
-      ? values.aspect === "16:9"
-        ? values.fps === "60"
-          ? "1832 × 616"
-          : values.fps === "30"
-            ? "1600 × 900"
-            : "1832 × 1024"
-        : values.aspect === "3:2"
-          ? values.fps === "30"
-            ? "1600 × 1067"
-            : "1832 × 1221"
-          : values.fps === "30"
-            ? "1600 × 1200"
-            : "1620 × 1215"
-      : values.aspect === "16:9"
-        ? "1832 × 1024"
-        : values.aspect === "3:2"
-          ? "1832 × 1221"
-          : "1620 × 1215";
+  const resolution = (() => {
+    const width = Number(values.resolution);
+    const [ratioWidth, ratioHeight] = values.aspect.split(":").map(Number);
+    const h = Math.round(width * (ratioHeight / ratioWidth));
+    return `${width} × ${values.fps === "60" ? Math.round(h * 0.6) : h}`;
+  })();
 
   const focusedDef = currentPage.rows.find((row) => row.id === focusRow);
   const bottomHelp =
@@ -743,6 +767,7 @@ export function CanonVideoMenu({ scene }: { scene: SceneId }) {
   }, [openRow, optionCursor, focusRow, currentPage, values, page, tab]);
 
   const displayValue = (row: VideoRowDef) => {
+    if (row.id === "resolution") return resolution;
     if (row.id === "sensor") {
       return values.sensor === "full"
         ? "FULL WIDTH"
@@ -868,7 +893,7 @@ export function CanonVideoMenu({ scene }: { scene: SceneId }) {
                           className={`mcam-option ${extraClass ? `mcam-option--${extraClass}` : ""} ${
                             isCursor ? "is-cursor" : ""
                           } ${option.locked ? "is-locked" : ""} ${option.detail ? "has-detail" : ""}`}
-                          onMouseEnter={() => setOptionCursor(optionIndex)}
+                          onPointerMove={() => setOptionCursor(optionIndex)}
                           onClick={() => chooseValue(row, option.value)}
                         >
                           <span className="mcam-option-main">

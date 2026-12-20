@@ -6643,3 +6643,12 @@ input[type="range"]:disabled {
   border-radius: 999px;
   background: #01ad01;
 }
+
+/* Mouse movement feeds the same cursor state; a stationary pointer that
+   happens to be over the newly opened menu must not create a second hover
+   highlight separate from the green indicator. */
+.mcam-full .mcam-option:hover:not(.is-cursor) {
+  border-color: transparent;
+  border-bottom-color: rgba(255, 255, 255, 0.085);
+  background: transparent;
+}
