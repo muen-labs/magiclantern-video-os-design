@@ -5,7 +5,7 @@ same orange Canon pattern as the R5C regular MENU reference: icon tabs, numbered
 pages, label/value rows, **direct toggles**, and one inline expanding accordion for
 choice rows. Stills-only menu groups are not copied into this structure.
 
-## RAW video / Screen guides redesign
+## RAW video / Screen Cropmarks redesign
 
 - **Recording → RAW VIDEO** is deliberately four rows: RAW video toggle,
   Frame rate (24p/25p/30p only), read-only **Frame: Open gate3:2 · 1832 × 1222 px** (pixel dimensions in muted gray), read-only
@@ -14,13 +14,13 @@ choice rows. Stills-only menu groups are not copied into this structure.
   (13 widths incl.1832), Aspect ratio (18) and Data format (6) as overrides
   for experiments. They are not on the simple page. My Menu shortcuts still
   point at the same underlying values on the Advanced RAW page.
-- **Screen → GUIDES** (monitor-icon tab, renamed from Monitoring): 4:3 guide,
-  16:9 guide, 2.39:1 guide each have `OFF / Red / Yellow / Green / Blue`;
+- **Screen → CROPMARKS** (monitor-icon tab, renamed from Monitoring; page1):
+  4:3 cropmark, 16:9 cropmark, 2.39:1 cropmark each have `OFF / Red / Yellow / Green / Blue`;
   **3×3 grid** is a toggle. Colour labels/preview lines use those colours.
-- **Preview guides** shows the guides full-screen over the live background,
+- **Preview cropmarks** shows the cropmarks full-screen over the live background,
   without menu chrome, with a "Screen only · never recorded" bar. Esc/Enter
   returns. The top-right X also opens the preview.
-- The guide layer is display-only (viewfinder composition). The recorded
+- The legacy Cropmarks toggle was removed from Scopes; this page is the single Cropmarks control. The cropmark layer is display-only (viewfinder composition). The recorded
   frame stays full open-gate1832×1222; crop later in post.
 - On the 70D ML raw framing preview can redraw slowly for tall frames. This
   prototype uses a static mock preview; actual guide rendering should not go
@@ -51,7 +51,7 @@ Seven tabs, **16 pages, 89 rows** (86 shown by default + 3 Benchmarks rows gated
 | **Look** | Image look | Canon Picture Style; `src/lv-img-engio.c` Movie/image fine-tuning: Vignetting, Black Level, Shutter fine-tuning. |
 | **Recording / Media Setup** | **RAW VIDEO · ADVANCED RAW** · Aux · MLV Advanced · Movie Tools | `modules/raw_video/mlv_lite` RAW video rows: Resolution (12 ML widths plus the saved 1832 fine value), Aspect ratio (18 ML choices), Data format (6 ML choices), Frame Rate, Preview, Pre-record, Rec trigger, H.264 proxy, Digital dolly, Card warm-up, Use SRM memory, Small hacks, Show graph, Sync beep, Show EDMAC, Playback. `src/movtweaks.c` + `src/lens.c` + `src/bitrate.c`: REC key, Allowed actions, Require long press, Movie Restart, REC/STBY notify, Force LiveView, Shutter Lock, Movie Logging, Time Indicator. |
 | **Audio** | MLV Sound | `modules/raw_video/mlv_snd`: Enable sound, Sampling rate, Audio delay. |
-| **Screen** | **GUIDES** · Exposure aids · Scopes · Detail tuning | New view-only guide layer: 4:3,16:9,2.39:1 (OFF or Red/Yellow/Green/Blue each) +3×3 grid; **Preview guides** action. The guide layer is a screen overlay, never recorded. `src/zebra.c` rows remain for the exposure aids. |
+| **Screen** | **CROPMARKS** · Exposure aids · Scopes · Detail tuning | New view-only cropmark layer (page1): 4:3,16:9,2.39:1 (OFF or Red/Yellow/Green/Blue each) +3×3 grid; **Preview cropmarks** action. Display-only; never recorded. |
 | **Media & Playback** | Media | `modules/sd_clock/sd_uhs`: SD Frequency, Access Mode. `modules/bench/bench.c` Card Benchmarks behind a `Benchmarks` toggle: Quick R/W (1 min), Buffer R/W (5 min), Buffer write (inf); CF+SD is hidden on the single-slot 70D. `Playback` action from RAW video (`mlv_play`). |
 | **My Menu** | Shortcuts | ML star tab (`ICON_ML_MYMENU`). Nine live shortcuts mirror the video-relevant starred entries in the user's `MENUS.CFG`: RAW video, Resolution, Aspect ratio, Data format, REC key, REC/STBY notify, Shutter fine-tuning, Global Draw, SD Frequency. |
 

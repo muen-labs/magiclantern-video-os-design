@@ -406,16 +406,16 @@ const TABS: VideoTabDef[] = [
   {
     id: "monitor",
     title: "Screen",
-    help: "4 pages: framing guides, exposure aids, scopes, detail tuning. Guides are display-only and never recorded.",
+    help: "4 pages: cropmarks, exposure aids, scopes, detail tuning. Cropmarks are display-only and never recorded.",
     pages: [
       {
-        label: "GUIDES",
+        label: "CROPMARKS",
         rows: [
-          { id: "guide43", label: "4:3 guide", kind: "choice", options: [...GUIDE_COLOURS], help: "Display a 4:3 framing rectangle. Pick Red, Yellow, Green or Blue, or turn it OFF. Never recorded." },
-          { id: "guide169", label: "16:9 guide", kind: "choice", options: [...GUIDE_COLOURS], help: "Display a 16:9 framing rectangle. Pick Red, Yellow, Green or Blue, or turn it OFF. Never recorded." },
-          { id: "guide239", label: "2.39:1 guide", kind: "choice", options: [...GUIDE_COLOURS], help: "Display a 2.39:1 cinema framing rectangle. Pick Red, Yellow, Green or Blue, or turn it OFF. Never recorded." },
+          { id: "guide43", label: "4:3 cropmark", kind: "choice", options: [...GUIDE_COLOURS], help: "Display a 4:3 cropmark. Pick Red, Yellow, Green or Blue, or turn it OFF. Never recorded." },
+          { id: "guide169", label: "16:9 cropmark", kind: "choice", options: [...GUIDE_COLOURS], help: "Display a 16:9 cropmark. Pick Red, Yellow, Green or Blue, or turn it OFF. Never recorded." },
+          { id: "guide239", label: "2.39:1 cropmark", kind: "choice", options: [...GUIDE_COLOURS], help: "Display a 2.39:1 cinema cropmark. Pick Red, Yellow, Green or Blue, or turn it OFF. Never recorded." },
           { id: "grid3x3", label: "3×3 grid", kind: "toggle", help: "Rule-of-thirds grid across the full open-gate frame. Display-only; never recorded." },
-          { id: "previewGuides", label: "Preview guides", kind: "action", help: "Open the full-screen guide preview. This is a display aid only; none of the guide lines are recorded." },
+          { id: "previewGuides", label: "Preview cropmarks", kind: "action", help: "Open the full-screen cropmark preview. This is a display aid only; none of the cropmark lines are recorded." },
         ],
       },
       {
@@ -896,7 +896,7 @@ export function CanonVideoMenu({ scene }: { scene: SceneId }) {
         <div className="mcam-scrim" aria-hidden="true" />
         <FramingGuides values={values} />
         <div className="mcam-guide-preview-bar">
-          <span className="mcam-guide-preview-title">Framing guides</span>
+          <span className="mcam-guide-preview-title">Cropmarks preview</span>
           <span className="mcam-guide-preview-note">Screen only · never recorded</span>
           <button type="button" className="mcam-guide-preview-back" onClick={() => setGuidePreview(false)}>
             Back to menu
@@ -929,8 +929,8 @@ export function CanonVideoMenu({ scene }: { scene: SceneId }) {
         <button
           type="button"
           className="mcam-x"
-          aria-label="Preview framing guides"
-          title="Preview framing guides without the menu"
+          aria-label="Preview cropmarks"
+          title="Preview cropmarks without the menu"
           onClick={() => setGuidePreview(true)}
         >
           <X size={22} strokeWidth={1.6} />

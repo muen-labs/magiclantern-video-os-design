@@ -24,14 +24,17 @@ mapping, inclusion/exclusion rules and the remaining gaps.
 - **Exposure** — WB, ISO, shutter, aperture, Expo Lock/Presets, movie Auto ISO
   limits, A-ISO smoothness, Expo Override, Gradual Exposure, HDR video.
 - **Look** — Picture Style, Vignetting, Black level, Shutter fine-tuning.
-- **Recording / Media Setup** — 4 pages: Format (RAW video, Sensor Mode,
-  **Resolution, Aspect ratio, Data format**, Frame Rate); Aux (Preview,
-  Pre-record, Rec trigger, H.264 proxy, Digital dolly); MLV Advanced; Movie
-  Tools (REC key, Movie Restart, Shutter Lock, Movie Logging, time indicator…).
+- **Recording / Media Setup** — 5 pages. **RAW VIDEO** is now one decision:
+  RAW video ON/OFF, Frame rate **24p / 25p / 30p**, fixed **Open gate 3:2 ·
+  1832×1222 ·14-bit lossless**. **ADVANCED RAW** keeps ML's legacy Sensor
+  Mode, Resolution, Aspect ratio and Data format overrides. Then Aux, MLV
+  Advanced and Movie Tools.
 - **Audio** — mlv_snd sound enable, sample rate, audio delay.
-- **Monitoring** — 3 pages: exposure aids, scopes, detail tuning. Zebras,
-  Focus Peak, Magic Zoom, Histogram, Waveform, False color and others are
-  **direct orange switches** that flip on one click.
+- **Screen** (the monitor-icon tab, formerly Monitoring) — 4 pages.
+  **CROPMARKS** page1 has4:3,16:9 and2.39:1 cropmarks, each selectable
+  OFF/Red/Yellow/Green/Blue, plus a3×3 grid toggle and **Preview cropmarks**.
+  Cropmarks are display-only and never recorded. Then exposure aids, scopes,
+  detail tuning.
 - **Media & Playback** — Playback action, SD Frequency, Access Mode, and an
   opt-in Benchmarks toggle. Turning it ON adds ML's Card Benchmarks actions:
   Quick R/W benchmark (1 min), Buffer R/W benchmark (5 min), and Buffer write
