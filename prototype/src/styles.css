@@ -6612,3 +6612,34 @@ input[type="range"]:disabled {
 .mcam-full .mcam-option.is-selected::before {
   left: -12px;
 }
+
+/* D-pad cursor for the choice list. One state drives BOTH the row
+   background and the green indicator; it is no longer tied to the applied
+   value or :hover. Enter applies, Esc closes without applying. */
+.mcam-full .mcam-option.is-cursor {
+  border-color: transparent;
+  border-bottom-color: rgba(255, 255, 255, 0.085);
+  background: rgba(255, 255, 255, 0.07);
+  color: #fff;
+}
+
+.mcam-full .mcam-option.is-cursor:last-child {
+  border-bottom: 0;
+}
+
+.mcam-full .mcam-option.is-cursor .mcam-option-detail {
+  color: #a8a8a8;
+}
+
+.mcam-full .mcam-option.is-cursor::before {
+  content: "";
+  position: absolute;
+  left: -12px;
+  top: 50%;
+  width: 4px;
+  height: 20px;
+  transform: translateY(-50%);
+  border: 0;
+  border-radius: 999px;
+  background: #01ad01;
+}

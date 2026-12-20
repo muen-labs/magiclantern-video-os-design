@@ -546,6 +546,7 @@ export function CanonVideoMenu({ scene }: { scene: SceneId }) {
   const [page, setPage] = useState(0);
   const [focusRow, setFocusRow] = useState("sensor");
   const [openRow, setOpenRow] = useState<string | null>("sensor");
+  const [optionCursor, setOptionCursor] = useState(0);
   const [note, setNote] = useState("");
   const listRef = useRef<HTMLDivElement>(null);
 
@@ -562,6 +563,7 @@ export function CanonVideoMenu({ scene }: { scene: SceneId }) {
     setTabId(next);
     setPage(0);
     setOpenRow(null);
+    setOptionCursor(0);
     setFocusRow(nextTab.pages[0].rows[0].id);
     setNote("");
   };
@@ -569,7 +571,17 @@ export function CanonVideoMenu({ scene }: { scene: SceneId }) {
   const choosePage = (next: number) => {
     setPage(next);
     setOpenRow(null);
+    setOptionCursor(0);
     setFocusRow(tab.pages[next].rows[0].id);
+    setNote("");
+  };
+
+  const openChoice = (row: VideoRowDef) => {
+    const options = optionsFor(row, values);
+    const appliedIndex = options.findIndex((option) => option.value === values[row.id]);
+    setOptionCursor(appliedIndex >= 0 ? appliedIndex : 0);
+    setFocusRow(row.id);
+    setOpenRow(row.id);
     setNote("");
   };
 
@@ -581,7 +593,11 @@ export function CanonVideoMenu({ scene }: { scene: SceneId }) {
       setNote(row.help);
       return;
     }
-    setOpenRow((current) => (current === row.id ? null : row.id));
+    if (row.kind === "choice" && openRow !== row.id) {
+      openChoice(row);
+      return;
+    }
+    setOpenRow(null);
   };
 
   const chooseValue = (row: VideoRowDef, value: string) => {
@@ -655,6 +671,83 @@ export function CanonVideoMenu({ scene }: { scene: SceneId }) {
     (openRow ? currentPage.rows.find((row) => row.id === openRow)?.help : focusedDef?.help) ||
     tab.help;
 
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      const target = event.target as HTMLElement | null;
+      if (
+        target &&
+        (target.tagName === "INPUT" ||
+          target.tagName === "TEXTAREA" ||
+          target.tagName === "SELECT" ||
+          target.isContentEditable)
+      ) {
+        return;
+      }
+
+      const row = openRow ? currentPage.rows.find((item) => item.id === openRow) : undefined;
+
+      if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+        event.preventDefault();
+        const delta = event.key === "ArrowDown" ? 1 : -1;
+        if (row?.kind === "choice") {
+          // D-pad moves ONE cursor: its row background and the rounded green
+          // marker travel together. The displayed value changes only on Enter.
+          const count = optionsFor(row, values).length;
+          setOptionCursor((cursor) => Math.max(0, Math.min(count - 1, cursor + delta)));
+        } else {
+          const count = currentPage.rows.length;
+          const index = currentPage.rows.findIndex((item) => item.id === focusRow);
+          if (count === 0) return;
+          const next = (index + delta + count) % count;
+          const nextRow = currentPage.rows[next];
+          setFocusRow(nextRow.id);
+          setOpenRow(null);
+          setNote("");
+          requestAnimationFrame(() => {
+            listRef.current?.querySelector(`[data-row="${nextRow.id}"]`)?.scrollIntoView({
+              block: "nearest",
+            });
+          });
+        }
+        return;
+      }
+
+      if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+        if (row) return;
+        if (tab.pages.length < 2) return;
+        event.preventDefault();
+        const delta = event.key === "ArrowRight" ? 1 : -1;
+        choosePage((page + delta + tab.pages.length) % tab.pages.length);
+        return;
+      }
+
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        if (row?.kind === "choice") {
+          const option = optionsFor(row, values)[optionCursor];
+          if (option) chooseValue(row, option.value);
+          return;
+        }
+        const focused = currentPage.rows.find((item) => item.id === focusRow);
+        if (!focused) return;
+        if (focused.kind === "toggle") toggleValue(focused);
+        else toggleRow(focused);
+        return;
+      }
+
+      if (event.key === "Escape" || event.key === "Backspace") {
+        if (row) {
+          event.preventDefault();
+          setOpenRow(null);
+          setNote("");
+        }
+      }
+    };
+
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [openRow, optionCursor, focusRow, currentPage, values, page, tab]);
+
   const displayValue = (row: VideoRowDef) => {
     if (row.id === "sensor") {
       return values.sensor === "full"
@@ -725,6 +818,7 @@ export function CanonVideoMenu({ scene }: { scene: SceneId }) {
           return (
             <div
               className={`mcam-field ${isFocus ? "is-focused" : ""} ${isOpen ? "is-open" : ""}`}
+              data-row={row.id}
               key={row.id}
             >
               <button
@@ -766,18 +860,21 @@ export function CanonVideoMenu({ scene }: { scene: SceneId }) {
               {isChoiceOpen ? (
                 <div className="mcam-accordion">
                   <div className="mcam-options">
-                    {optionsFor(row, values).map((option) => {
+                    {optionsFor(row, values).map((option, optionIndex) => {
                       const selected = values[row.id] === option.value;
+                      const isCursor = optionCursor === optionIndex;
                       const extraClass = row.id === "sensor" ? option.value : "";
                       return (
                         <button
                           key={option.value}
                           type="button"
                           aria-pressed={selected}
+                          aria-current={isCursor ? "true" : undefined}
                           aria-disabled={option.locked || undefined}
                           className={`mcam-option ${extraClass ? `mcam-option--${extraClass}` : ""} ${
-                            selected ? "is-selected" : ""
+                            isCursor ? "is-cursor" : ""
                           } ${option.locked ? "is-locked" : ""} ${option.detail ? "has-detail" : ""}`}
+                          onMouseEnter={() => setOptionCursor(optionIndex)}
                           onClick={() => chooseValue(row, option.value)}
                         >
                           <span className="mcam-option-main">

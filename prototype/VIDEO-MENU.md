@@ -33,7 +33,13 @@ Seven tabs, 14 pages, 78 rows. Paths below are relative to the firmware checkout
   the active field remains, as on the R5C. The parent row has no inline helper.
 - ML-style helper text lives in the **bottom help bar**: it shows the help for
   the focused row (or the open choice) and turns amber for warnings.
-- The selected option is marked by the simplified menu's **rounded vertical
+- **D-pad interaction (keyboard on the web prototype):** ↑/↓ moves one
+  cursor. The option row background and its rounded green indicator are both
+  driven by that single cursor state and move together. Enter/Space applies;
+  Esc/Backspace closes without applying. While a choice is closed, ↑/↓ moves
+  the orange row focus, ←/→ changes page and Enter/Space opens or toggles.
+  Pointer hover moves the same cursor state for mouse testing.
+- The cursor option is marked by the simplified menu's **rounded vertical
   green indicator placed just outside the dropdown's orange left border**.
   The dropdown frame has 24px of left padding: its border extends left while
   the option text stays aligned exactly on the value-column x-axis. The

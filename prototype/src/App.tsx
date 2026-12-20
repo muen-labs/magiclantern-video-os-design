@@ -399,7 +399,7 @@ export default function App() {
             </span>
             <span className="screen-caption-note">
               {workspace === "video" ? (
-                "Click an icon tab; click a choice row to expand it; orange switches flip on click."
+                "D-pad ↑↓ moves the cursor · Enter opens/applies · Esc backs out · mouse also works."
               ) : workspace === "canon" ? (
                 "Click a rail cell or A again to close · gear opens pages"
               ) : workspace === "capture" ? (
@@ -540,16 +540,19 @@ export default function App() {
           {workspace === "video" ? (
             <>
               <span className="review-hint-group">
-                <kbd>Click</kbd> Change a tab or page
+                <kbd>↑ ↓</kbd> Move D-pad cursor
               </span>
               <span className="review-hint-group">
-                <kbd>Click</kbd> Expand a choice row
+                <kbd>← →</kbd> Change page
               </span>
               <span className="review-hint-group">
-                <kbd>Click</kbd> Flip a switch
+                <kbd>Enter</kbd> Open / apply
+              </span>
+              <span className="review-hint-group">
+                <kbd>Esc</kbd> Back out
               </span>
               <span className="review-note">
-                Video-only ML menu · Canon regular-MENU layout · orange marks the active tab and row
+                Background + green indicator follow one D-pad cursor · mouse also works
               </span>
             </>
           ) : isMenuStudy ? (

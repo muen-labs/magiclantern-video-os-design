@@ -37,9 +37,12 @@ mapping, inclusion/exclusion rules and the remaining gaps.
   a shortcut does not merely navigate — it is the same live value.
 
 Click an icon tab to switch topic and a page number to switch that topic's page.
-Click a choice row to expand it underneath; click a value to apply it. Toggle
-rows flip immediately — no Q press. `1:1 CROP` and `1×3 ANAMORPHIC` remain
-experimental/unavailable on this branch, with their reason shown in the footer.
+Use the D-pad keys: ↑/↓ moves the cursor, Enter opens/applies, Esc backs out,
+and ←/→ changes page. The option background and green indicator follow the
+same D-pad cursor; mouse hover uses that same state. Toggle rows flip
+immediately — no Q press. `1:1 CROP` and `1×3 ANAMORPHIC` remain
+experimental/unavailable by default; append `?experimental=1`, with the reason
+shown in the footer.
 
 ## 70D RAW menu study — earlier comparison
 
