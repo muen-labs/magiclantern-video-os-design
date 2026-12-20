@@ -8,6 +8,7 @@ interface MlNativeHudProps {
   scene: SceneId;
   recording: boolean;
   vuSize?: VuMeterSize;
+  temperatureC?: number;
 }
 
 const SCENE_SRC: Record<SceneId, string> = { forest, ridge };
@@ -17,7 +18,7 @@ const SCENE_SRC: Record<SceneId, string> = { forest, ridge };
 // right, thin AF corner brackets, and one condensed status line at the foot.
 // Only the VU fill/peak colour is deliberately changed, to orange.
 
-export function MlNativeHud({ scene, recording, vuSize = "standard" }: MlNativeHudProps) {
+export function MlNativeHud({ scene, recording, vuSize = "standard", temperatureC = 26 }: MlNativeHudProps) {
   const levels = recording
     ? [
         { label: "L INT", value: "−35", pct: 29 },
@@ -51,10 +52,20 @@ export function MlNativeHud({ scene, recording, vuSize = "standard" }: MlNativeH
 
         <div className="mln-top-status">
           <span className="mln-raw">RAW</span>
-          {/* ALO is hidden: this shoot uses RAW with Canon ALO set to OFF. */}
-          <span>26°C</span>
-          <span>23.971</span>
-          <span className={`mln-timer ${recording ? "is-recording" : ""}`}>{recording ? <i className="mln-rec-dot" aria-hidden="true" /> : null}{recording ? "00:04" : "00:00"}</span>
+          {/* ALO, temperature and FPS are hidden in normal use. Temperature
+              returns only as an overheating warning (ML: 50°C orange, 60°C red). */}
+          {temperatureC >= 50 ? (
+            <span className={`mln-temp-warning ${temperatureC >= 60 ? "is-hot" : ""}`}>{temperatureC}°C</span>
+          ) : null}
+          {recording ? (
+            <span className="mln-state is-recording" aria-label="Recording">
+              <i className="mln-rec-dot" aria-hidden="true" />
+              <span>REC</span>
+              <span className="mln-rec-time">00:04</span>
+            </span>
+          ) : (
+            <span className="mln-state is-standby">STBY</span>
+          )}
         </div>
       </div>
 

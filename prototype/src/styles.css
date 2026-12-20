@@ -6940,29 +6940,32 @@ input[type="range"]:disabled {
 /* Deliberately monochrome, even in RAW mode. */
 .mln-raw { color: #f0f0f0; }
 
-.mln-timer {
+.mln-state {
   display: inline-flex;
   align-items: center;
-  justify-content: flex-end;
   gap: 7px;
-  min-width: 62px;
-  color: #a6a6a6;
   font-size: 18px;
   font-variant-numeric: tabular-nums;
-  letter-spacing: -0.07em;
+  letter-spacing: -0.055em;
 }
 
-.mln-timer.is-recording { color: #f7f7f7; }
+.mln-state.is-standby { color: #39d75a; }
+
+.mln-state.is-recording { color: #f7f7f7; }
 
 .mln-rec-dot {
   display: block;
   width: 10px;
   height: 10px;
-  margin-right: auto;
   border-radius: 50%;
   background: #ff3b30;
   box-shadow: 0 0 7px rgba(255, 59, 48, 0.72);
 }
+
+.mln-rec-time { min-width: 60px; text-align: right; }
+
+.mln-temp-warning { color: #ff9e2c; }
+.mln-temp-warning.is-hot { color: #ff493f; }
 
 .mln-brackets {
   position: absolute;

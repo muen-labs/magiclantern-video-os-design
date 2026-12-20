@@ -155,8 +155,10 @@ overlay; it is not part of the default screen.
 based on the user's native Magic Lantern HUD camera photo:
 
 - 720 × 480; dark top status strip with **two audio VU meters**, dot row,
-  white `RAW`, temperature, FPS and red-dot recording timer. The ALO token is
-  hidden for this RAW workflow (Canon ALO set to OFF).
+  white `RAW`, and an R5C-style state: green `STBY` in standby, red dot + `REC`
+  + timecode while recording. ALO and FPS are hidden for this RAW workflow.
+  Temperature is hidden normally and only appears as a warning from 50°C
+  (orange) / 60°C (red).
 - Four white AF corner brackets over the unscaled live image.
 - Dark bottom status strip: movie mode, readout, lens, aperture, ISOA, WB,
   distance, AF and battery percentage.
@@ -168,7 +170,7 @@ based on the user's native Magic Lantern HUD camera photo:
   shows no dot, a dim 00:00 and standby levels. `RAW` is deliberately white,
   not ML's green status colour.
 
-![ML HUD reconstruction with orange VU meters and red-dot timecode](screenshots/v17-02-ml-hud-red-dot-orange-vu-closeup.png)
+![ML HUD reconstruction with orange VU meters and red-dot timecode](screenshots/v19-ml-hud-recording-r5c-status.png)
 
 `src/components/MlLiveViewCapture.tsx` is retained as the older EOS M card-HUD
 study; it is no longer the active CAMERA 1:1 component. Its geometry notes:
