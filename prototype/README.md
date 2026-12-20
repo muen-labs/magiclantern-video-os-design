@@ -40,10 +40,11 @@ mapping, inclusion/exclusion rules and the remaining gaps.
   the same for Histogram → Histogram type and Waveform → Waveform size.
   Child rows appear only while their parent toggle is ON. The accepted
   **CAMERA 1:1 / MlNativeHud** now has an `ML OVERLAY → VECTORSCOPE` preview
-  toggle. It places the reference at the native overlay's 256×256 position
-  (left 32 / top 64): transparent orange circle and crosshair, large yellow
-  BM-video-assist-style R/M/B/C/G/Y labels beside small target brackets, a
-  warm skin-tone guide between R and Y, no opaque backing and no `VEC` label.
+  toggle. It places the Premiere-style reference at the native overlay's
+  256×256 position (left 32 / top 64): white circle, skin-tone axis, hexagon
+  linking the inner targets, white R/M/B/C/G/Y labels, white centre reticle,
+  and two tilted hollow color boxes per hue (larger outer, smaller inner).
+  No opaque backing and no `VEC` label.
 - **Media & Playback** — Playback action, SD Frequency, Access Mode, and an
   opt-in Benchmarks toggle. Turning it ON adds ML's Card Benchmarks actions:
   Quick R/W benchmark (1 min), Buffer R/W benchmark (5 min), and Buffer write

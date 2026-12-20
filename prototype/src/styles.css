@@ -7028,8 +7028,8 @@ input[type="range"]:disabled {
 .mln-corner--br { bottom: 0; right: 0; border-bottom-width: 2px; border-right-width: 2px; }
 
 /* Native ML overlay preview: same 256×256 footprint and left/top placement as
-   vectorscope.c. Transparent orange graticule + solid colored hue targets +
-   warm skin-tone guide between R/Y; no opaque backing and no label. */
+   vectorscope.c. Transparent Premiere-style white reference with two tilted
+   hollow color boxes per hue and white lines linking the inner targets. */
 .mln-vectorscope {
   position: absolute;
   z-index: 2;
@@ -7047,47 +7047,56 @@ input[type="range"]:disabled {
   overflow: visible;
 }
 
-.mln-vector-graticule {
+.mln-vector-ring,
+.mln-vector-link,
+.mln-vector-skin {
   fill: none;
-  stroke: #f08a24;
-  stroke-width: 0.3;
-  stroke-opacity: 0.94;
-}
-
-.mln-vector-axes line {
-  stroke: #f08a24;
-  stroke-width: 0.22;
-  stroke-opacity: 0.62;
+  stroke: #ffffff;
+  stroke-width: 0.25;
+  stroke-opacity: 0.9;
 }
 
 .mln-vector-skin {
-  stroke: #d97f6a;
-  stroke-width: 0.3;
-  stroke-opacity: 0.95;
+  stroke-width: 0.28;
 }
 
-.mln-vector-target path {
+.mln-vector-box {
   fill: none;
-  stroke-width: 0.34;
-  stroke-linecap: square;
+  stroke-width: 0.28;
+  stroke-linejoin: round;
 }
 
-.mln-vector-target text {
+.mln-vector-box--inner {
+  stroke-width: 0.24;
+}
+
+.mln-vector-label {
+  fill: #ffffff;
   font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  font-size: 5.5px;
-  font-weight: 900;
+  font-size: 5px;
+  font-weight: 800;
   letter-spacing: -0.05em;
   text-anchor: middle;
   paint-order: stroke fill;
-  stroke: rgba(3, 10, 14, 0.82);
-  stroke-width: 0.48;
+  stroke: rgba(3, 8, 12, 0.72);
+  stroke-width: 0.28;
 }
 
 .mln-vector-trace circle {
-  fill: rgba(83, 178, 255, 0.26);
-  stroke: rgba(180, 224, 255, 0.9);
-  stroke-width: 0.24;
+  fill: rgba(255, 255, 255, 0.2);
+  stroke: rgba(255, 255, 255, 0.56);
+  stroke-width: 0.18;
   filter: blur(0.42px);
+}
+
+.mln-vector-reticle path {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 0.28;
+}
+
+.mln-vector-reticle circle {
+  fill: #ffffff;
 }
 
 .mln-settings-button {
