@@ -6934,8 +6934,11 @@ input[type="range"]:disabled {
   background: #666;
 }
 
-/* Canon70D: blocks light white; the highest peak flashes orange and holds. */
+/* Canon70D: white up to −12 dB, yellow above −12 dB, red at 0 dB.
+   The highest peak block overrides with orange for the peak-hold window. */
 .mln-canon-squares i.is-lit { background: #f3f3f3; }
+.mln-canon-squares i.is-yellow { background: #ffd83b; }
+.mln-canon-squares i.is-red { background: #ff493f; }
 .mln-canon-squares i.is-peak {
   background: #ff8b1f;
   box-shadow: 0 0 4px rgba(255, 139, 31, 0.55);
@@ -7043,18 +7046,18 @@ input[type="range"]:disabled {
   justify-content: center;
   width: 25px;
   height: 24px;
-  border: 1px solid #ff8b1f;
-  border-radius: 4px;
-  background: rgba(10, 10, 10, 0.68);
+  border: 0;
+  border-radius: 0;
+  background: transparent;
   color: #ff9a2c;
-  box-shadow: 0 0 7px rgba(255, 139, 31, 0.18);
+  filter: drop-shadow(0 0 3px rgba(255, 139, 31, 0.3));
 }
 
 .mln-settings-button:hover .mln-settings-glyph,
 .mln-settings-button:focus-visible .mln-settings-glyph {
-  background: #241606;
+  background: transparent;
   color: #ffb04d;
-  box-shadow: 0 0 0 1px #ff9a2c, 0 0 10px rgba(255, 139, 31, 0.32);
+  filter: drop-shadow(0 0 5px rgba(255, 139, 31, 0.55));
 }
 .mln-settings-button:focus-visible { outline: none; }
 

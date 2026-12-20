@@ -75,12 +75,15 @@ export function MlNativeHud({ scene, recording, vuSize = "standard", temperature
                 <div className="mln-canon-row" key={meter.label}>
                   <span className="mln-canon-channel">{meter.label}</span>
                   <span className="mln-canon-squares">
-                    {Array.from({ length: VU_SEGMENTS }, (_, index) => (
-                      <i
-                        key={index}
-                        className={index === heldPeaks[rowIndex] ? "is-peak" : index < count ? "is-lit" : undefined}
-                      />
-                    ))}
+                    {Array.from({ length: VU_SEGMENTS }, (_, index) => {
+                      const levelClass = index >= VU_SEGMENTS - 1 ? "is-red" : index >= 14 ? "is-yellow" : "is-lit";
+                      return (
+                        <i
+                          key={index}
+                          className={index === heldPeaks[rowIndex] ? "is-peak" : index < count ? levelClass : undefined}
+                        />
+                      );
+                    })}
                   </span>
                 </div>
               );
