@@ -12,6 +12,8 @@ interface MlNativeHudProps {
   vuSize?: VuMeterSize;
   temperatureC?: number;
   batteryPercent?: number;
+  vuMode?: "auto" | "full";
+  vuHot?: boolean;
   onOpenSettings?: () => void;
 }
 
@@ -22,19 +24,27 @@ const SCENE_SRC: Record<SceneId, string> = { forest, ridge };
 // right, thin AF corner brackets, and one condensed status line at the foot.
 // Only the VU fill/peak colour is deliberately changed, to orange.
 
-export function MlNativeHud({ scene, recording, vuSize = "standard", temperatureC = 26, batteryPercent = 58, onOpenSettings }: MlNativeHudProps) {
+export function MlNativeHud({ scene, recording, vuSize = "standard", temperatureC = 26, batteryPercent = 58, vuMode = "auto", vuHot = false, onOpenSettings }: MlNativeHudProps) {
   // ML audio-common.c: solid bar from fast level, detached 16px peak block,
   // dB maps linearly from -40..0. Bar colors below are ML's thresholds; the
   // two blue peak levels are intentionally substituted with orange.
-  const levels = recording
+  const levels = vuHot
     ? [
-        { label: "L INT", value: "−35", fast: -38, peak: -35 },
-        { label: "R INT", value: "−34", fast: -36, peak: -34 },
+        { label: "L INT", value: "−01", fast: -2, peak: -1 },
+        { label: "R INT", value: "−03", fast: -4, peak: -3 },
       ]
-    : [
-        { label: "L INT", value: "−25", fast: -30, peak: -25 },
-        { label: "R INT", value: "−20", fast: -28, peak: -20 },
-      ];
+    : recording
+      ? [
+          { label: "L INT", value: "−35", fast: -38, peak: -35 },
+          { label: "R INT", value: "−34", fast: -36, peak: -34 },
+        ]
+      : [
+          { label: "L INT", value: "−25", fast: -30, peak: -25 },
+          { label: "R INT", value: "−20", fast: -28, peak: -20 },
+        ];
+  // Auto mode keeps the top-left clear while the signal is quiet. ML calls
+  // red from -3 dB upward (both bar and peak); only then do the meters appear.
+  const showVu = vuMode === "full" || vuHot;
   const meterPct = (db: number) => Math.max(0, Math.min(100, ((db + 40) / 40) * 100));
   const barColour = (db: number) => db < -25 ? "#efefef" : db < -12 ? "#168b32" : db < -3 ? "#ffd83b" : "#aa4734";
   const peakColour = (db: number) => db < -12 ? "#ff8b1f" : db < -3 ? "#ffe044" : "#ff493f";
@@ -48,22 +58,25 @@ export function MlNativeHud({ scene, recording, vuSize = "standard", temperature
       <div className="mln-image" style={{ backgroundImage: `url(${SCENE_SRC[scene]})` }} />
 
       <div className="mln-topbar">
-        <div className="mln-audio" aria-label="Audio VU meters">
-          {levels.map((meter, index) => (
-            <Fragment key={meter.label}>
-              <div className="mln-meter-row">
-                <span className="mln-meter-label">{meter.label} {meter.value}</span>
-                <span className="mln-meter-track">
-                  <span className="mln-meter-fill" style={{ width: `${meterPct(meter.fast)}%`, background: barColour(meter.fast) }} />
-                  <span className="mln-meter-peak" style={{ left: `${meterPct(meter.peak)}%`, background: peakColour(meter.peak) }} />
-                </span>
-              </div>
-              {index === 0 ? <span className="mln-meter-ticks" aria-hidden="true" /> : null}
-            </Fragment>
-          ))}
-        </div>
-
-        <span className="mln-dots" aria-hidden="true">{Array.from({ length: 6 }, (_, index) => <i key={index} />)}</span>
+        {showVu ? (
+          <>
+            <div className="mln-audio" aria-label="Audio VU meters">
+              {levels.map((meter, index) => (
+                <Fragment key={meter.label}>
+                  <div className="mln-meter-row">
+                    <span className="mln-meter-label">{meter.label} {meter.value}</span>
+                    <span className="mln-meter-track">
+                      <span className="mln-meter-fill" style={{ width: `${meterPct(meter.fast)}%`, background: barColour(meter.fast) }} />
+                      <span className="mln-meter-peak" style={{ left: `${meterPct(meter.peak)}%`, background: peakColour(meter.peak) }} />
+                    </span>
+                  </div>
+                  {index === 0 ? <span className="mln-meter-ticks" aria-hidden="true" /> : null}
+                </Fragment>
+              ))}
+            </div>
+            <span className="mln-dots" aria-hidden="true">{Array.from({ length: 6 }, (_, index) => <i key={index} />)}</span>
+          </>
+        ) : null}
 
         <div className="mln-top-status">
           <span className="mln-raw">RAW</span>

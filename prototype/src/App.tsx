@@ -199,6 +199,8 @@ export default function App() {
   const [recording, setRecording] = useState(false);
   const [vuSize, setVuSize] = useState<VuMeterSize>("standard");
   const [batteryPercent, setBatteryPercent] = useState(58);
+  const [vuMode, setVuMode] = useState<"auto" | "full">("auto");
+  const [vuHot, setVuHot] = useState(false);
   const [elapsedMs, setElapsedMs] = useState(0);
   const [sdConfirmOpen, setSdConfirmOpen] = useState(false);
   const [scale, setScale] = useState(1.25);
@@ -443,7 +445,7 @@ export default function App() {
               ) : workspace === "canon" ? (
                 <CanonQuickHud scene={scene} />
               ) : workspace === "capture" ? (
-                <MlNativeHud scene={scene} recording={recording} vuSize={vuSize} batteryPercent={batteryPercent} onOpenSettings={() => setWorkspace("video")} />
+                <MlNativeHud scene={scene} recording={recording} vuSize={vuSize} batteryPercent={batteryPercent} vuMode={vuMode} vuHot={vuHot} onOpenSettings={() => setWorkspace("video")} />
               ) : view === "record" ? (
                 <>
                   <LiveView
@@ -538,6 +540,17 @@ export default function App() {
                     {size === "compact" ? "S" : size === "standard" ? "M" : "L"}
                   </button>
                 ))}
+              </div>
+              <div className="scene-buttons" role="group" aria-label="Audio VU display mode">
+                {(["auto", "full"] as const).map((mode) => (
+                  <button key={mode} type="button" className={`scene-button ${vuMode === mode ? "is-selected" : ""}`} aria-pressed={vuMode === mode} onClick={() => setVuMode(mode)}>
+                    VU {mode === "auto" ? "RED ONLY" : "FULL"}
+                  </button>
+                ))}
+              </div>
+              <div className="scene-buttons" role="group" aria-label="Audio level preview">
+                <button type="button" className={`scene-button ${!vuHot ? "is-selected" : ""}`} aria-pressed={!vuHot} onClick={() => setVuHot(false)}>QUIET</button>
+                <button type="button" className={`scene-button ${vuHot ? "is-selected" : ""}`} aria-pressed={vuHot} onClick={() => setVuHot(true)}>RED ZONE</button>
               </div>
               <span className="mlc-state-label">BATT</span>
               <div className="scene-buttons" role="group" aria-label="Battery charge preview">
