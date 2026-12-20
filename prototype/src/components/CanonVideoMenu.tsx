@@ -40,12 +40,6 @@ interface DisplayChoice {
   locked?: boolean;
 }
 
-// Unverified sensor modes are omitted from the menu by default. Append
-// ?experimental=1 to the prototype URL to reveal them for testing.
-const SHOW_UNVERIFIED_SENSOR_MODES =
-  typeof window !== "undefined" &&
-  new URLSearchParams(window.location.search).get("experimental") === "1";
-
 const PRE_RECORD = ["OFF", "1 second", "2 seconds", "3 seconds", "4 seconds", "5 seconds", "6 seconds", "7 seconds", "8 seconds", "9 seconds", "10 seconds"];
 const REC_TRIGGERS = ["OFF", "Half-shutter: start/pause", "Half-shutter: hold", "Half-shutter: pre only"];
 
@@ -516,7 +510,7 @@ function optionsFor(row: VideoRowDef, values: Record<string, string>): DisplayCh
       { value: "crop", label: "1:1 CROP · 3×", detail: "requires crop_new", locked: true },
       { value: "anamorphic", label: "1×3 ANAMORPHIC", detail: "read all lines · bin 3 cols · requires crop_new", locked: true },
     ];
-    return SHOW_UNVERIFIED_SENSOR_MODES ? modes : modes.filter((mode) => !mode.locked);
+    return modes;
   }
   if (row.id === "aspect") {
     return ["16:9", "3:2", "4:3"].map((value) => ({ value, label: value }));

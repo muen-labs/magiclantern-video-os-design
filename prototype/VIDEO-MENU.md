@@ -90,8 +90,8 @@ Left out of this video menu:
   modelled yet. They remain in ML.
 - The per-camera support guards still matter. Current firmware branch has no 70D
   `crop_rec` handler; the newer `crop_new` / Crop mood code is required for real
-  1×3 and 1:1. Unverified sensor modes are **hidden from the normal menu** and
-  appear as locked choices only when the prototype is loaded with `?experimental=1`.
+  1×3 and 1:1. Unverified sensor modes remain **visible but greyed/locked** for
+  testing; only FULL WIDTH is currently selectable.
 - Auto resolution is derived from sensor/frame/rate instead of exposing ML's 12-width
   list (640 through 5796). 24/25p: 1832×1024 (16:9), 1832×1221 (3:2), 1620×1215 (4:3);
   30p: 1600×900 / 1600×1067 / 1600×1200. 60p is only 16:9 line-skipped 1832×616.
