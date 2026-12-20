@@ -198,6 +198,7 @@ export default function App() {
   const [overlaySheetOpen, setOverlaySheetOpen] = useState(false);
   const [recording, setRecording] = useState(false);
   const [vuSize, setVuSize] = useState<VuMeterSize>("standard");
+  const [batteryPercent, setBatteryPercent] = useState(58);
   const [elapsedMs, setElapsedMs] = useState(0);
   const [sdConfirmOpen, setSdConfirmOpen] = useState(false);
   const [scale, setScale] = useState(1.25);
@@ -442,7 +443,7 @@ export default function App() {
               ) : workspace === "canon" ? (
                 <CanonQuickHud scene={scene} />
               ) : workspace === "capture" ? (
-                <MlNativeHud scene={scene} recording={recording} vuSize={vuSize} />
+                <MlNativeHud scene={scene} recording={recording} vuSize={vuSize} batteryPercent={batteryPercent} />
               ) : view === "record" ? (
                 <>
                   <LiveView
@@ -535,6 +536,20 @@ export default function App() {
                     onClick={() => setVuSize(size)}
                   >
                     {size === "compact" ? "S" : size === "standard" ? "M" : "L"}
+                  </button>
+                ))}
+              </div>
+              <span className="mlc-state-label">BATT</span>
+              <div className="scene-buttons" role="group" aria-label="Battery charge preview">
+                {[58, 20, 8].map((percent) => (
+                  <button
+                    key={percent}
+                    type="button"
+                    className={`scene-button ${batteryPercent === percent ? "is-selected" : ""}`}
+                    aria-pressed={batteryPercent === percent}
+                    onClick={() => setBatteryPercent(percent)}
+                  >
+                    {percent}%
                   </button>
                 ))}
               </div>

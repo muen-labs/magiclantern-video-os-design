@@ -9,6 +9,7 @@ interface MlNativeHudProps {
   recording: boolean;
   vuSize?: VuMeterSize;
   temperatureC?: number;
+  batteryPercent?: number;
 }
 
 const SCENE_SRC: Record<SceneId, string> = { forest, ridge };
@@ -18,7 +19,7 @@ const SCENE_SRC: Record<SceneId, string> = { forest, ridge };
 // right, thin AF corner brackets, and one condensed status line at the foot.
 // Only the VU fill/peak colour is deliberately changed, to orange.
 
-export function MlNativeHud({ scene, recording, vuSize = "standard", temperatureC = 26 }: MlNativeHudProps) {
+export function MlNativeHud({ scene, recording, vuSize = "standard", temperatureC = 26, batteryPercent = 58 }: MlNativeHudProps) {
   const levels = recording
     ? [
         { label: "L INT", value: "−35", pct: 29 },
@@ -30,6 +31,8 @@ export function MlNativeHud({ scene, recording, vuSize = "standard", temperature
       ];
 
   const footer = ["Mv", "3x3", "24mm", "f/2.8", "N/A", "ISOA1600", "5000K", "22cm", "AF", "-1.0"];
+  const battery = Math.max(0, Math.min(100, Math.round(batteryPercent)));
+  const batteryState = battery <= 10 ? "is-critical" : battery <= 20 ? "is-low" : "";
 
   return (
     <div className={`mln-screen mln-vu-${vuSize}`} data-recording={recording}>
@@ -82,8 +85,10 @@ export function MlNativeHud({ scene, recording, vuSize = "standard", temperature
 
       <div className="mln-bottombar">
         {footer.map((item) => <span key={item}>{item}</span>)}
-        <span className="mln-battery" aria-label="Battery 58 percent"><i /></span>
-        <span>58%</span>
+        <span className={`mln-battery-group ${batteryState}`} aria-label={`Battery ${battery} percent${battery <= 10 ? ", critically low" : battery <= 20 ? ", low" : ""}`}>
+          <span className="mln-battery"><i style={{ width: `${battery}%` }} /></span>
+          <span>{battery}%</span>
+        </span>
       </div>
     </div>
   );

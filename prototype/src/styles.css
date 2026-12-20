@@ -7025,30 +7025,42 @@ input[type="range"]:disabled {
   white-space: nowrap;
 }
 
+.mln-battery-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #f2f2f2;
+}
+
+.mln-battery-group.is-low { color: #ffd23f; }
+.mln-battery-group.is-critical { color: #ff493f; }
+
 .mln-battery {
   position: relative;
-  display: inline-block;
-  flex: 0 0 12px;
-  width: 12px;
-  height: 17px;
+  display: block;
+  flex: 0 0 30px;
+  width: 30px;
+  height: 15px;
+  padding: 2px;
   box-sizing: border-box;
-  border: 2px solid #f2f2f2;
-  margin-left: auto;
+  border: 2px solid currentColor;
+  border-radius: 2px;
 }
+
 .mln-battery::before {
   content: "";
   position: absolute;
-  top: -4px;
-  left: 2px;
-  width: 4px;
-  height: 2px;
-  background: #f2f2f2;
+  top: 3px;
+  right: -5px;
+  width: 3px;
+  height: 6px;
+  border-radius: 0 1px 1px 0;
+  background: currentColor;
 }
+
 .mln-battery i {
-  position: absolute;
-  left: 1px;
-  right: 1px;
-  bottom: 1px;
-  height: 58%;
-  background: #f2f2f2;
+  display: block;
+  height: 100%;
+  background: currentColor;
+  transition: width 180ms ease;
 }

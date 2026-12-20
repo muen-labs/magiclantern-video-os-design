@@ -162,7 +162,9 @@ based on the user's native Magic Lantern HUD camera photo:
   (orange) / 60°C (red).
 - Four white AF corner brackets over the unscaled live image.
 - Dark bottom status strip: movie mode, readout, lens, aperture, ISOA, WB,
-  distance, AF and battery percentage.
+  distance, AF and a **horizontal battery indicator** whose fill tracks charge. The
+  icon and percentage go yellow at **20% or below**, red at **10% or below**.
+  Prototype-only `BATT 58% / 20% / 8%` buttons preview the warning states.
 - **Audio VU meters are orange** by request: segmented orange fill, warm peak
   marker and a faint glow. They have three live sizes above the screen:
   `S` (compact), `M` (standard) and `L` (large), controlled with CSS vars.
