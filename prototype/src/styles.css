@@ -6800,3 +6800,202 @@ input[type="range"]:disabled {
 .mcam-full .mcam-field.is-child.is-focused .mcam-row-label {
   color: #111;
 }
+
+/* Native ML HUD reconstruction from the user's camera photo.
+   The structural pixels stay faithful; the two audio VU meters are orange. */
+.mln-screen {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #111;
+  color: #f0f0f0;
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+.mln-image {
+  position: absolute;
+  inset: 0;
+  background-position: center;
+  background-size: cover;
+  filter: brightness(0.93) saturate(0.82) contrast(0.96);
+}
+
+.mln-topbar {
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  left: 0;
+  width: 720px;
+  height: 45px;
+  box-sizing: border-box;
+  padding: 4px 9px 0 8px;
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  background: #1a1a1a;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.2);
+  font-size: 11px;
+  font-weight: 750;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  white-space: nowrap;
+}
+
+.mln-audio {
+  flex: 0 0 92px;
+  width: 92px;
+  padding-top: 1px;
+}
+
+.mln-meter-row {
+  display: flex;
+  align-items: center;
+  height: 12px;
+}
+
+.mln-meter-label {
+  flex: 0 0 43px;
+  width: 43px;
+  color: #f3eadf;
+  font-size: 8px;
+  letter-spacing: -0.05em;
+}
+
+.mln-meter-track {
+  position: relative;
+  flex: 0 0 47px;
+  width: 47px;
+  height: 8px;
+  overflow: hidden;
+  border: 1px solid #5a5148;
+  background: #120d09;
+  box-sizing: border-box;
+}
+
+.mln-meter-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: repeating-linear-gradient(to right, #ff8b1f 0 3px, #d7650c 3px 4px);
+  box-shadow: 0 0 7px rgba(255, 133, 26, 0.28);
+}
+
+.mln-meter-peak {
+  position: absolute;
+  top: 0;
+  width: 2px;
+  height: 100%;
+  background: #ffd79d;
+  box-shadow: 0 0 4px rgba(255, 197, 120, 0.65);
+}
+
+.mln-dots {
+  padding-top: 7px;
+  color: #e7e7e7;
+  font-size: 12px;
+  line-height: 1;
+  letter-spacing: 0.8px;
+}
+
+.mln-top-status {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  height: 27px;
+  color: #efefef;
+  font-size: 16px;
+  font-weight: 750;
+  letter-spacing: -0.06em;
+}
+
+.mln-raw { color: #34e04f; }
+
+.mln-timer {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 25px;
+  background: #4a4a4a;
+  color: #bcbcbc;
+  font-size: 16px;
+  letter-spacing: -0.07em;
+}
+
+.mln-timer.is-recording {
+  background: #22e237;
+  color: #f9fff7;
+}
+
+.mln-brackets {
+  position: absolute;
+  z-index: 2;
+  top: 76px;
+  left: 42px;
+  right: 42px;
+  bottom: 64px;
+  pointer-events: none;
+}
+
+.mln-corner {
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  border: 0 solid rgba(246, 246, 246, 0.88);
+  filter: drop-shadow(0 0 1px rgba(0, 0, 0, 0.5));
+}
+.mln-corner--tl { top: 0; left: 0; border-top-width: 2px; border-left-width: 2px; }
+.mln-corner--tr { top: 0; right: 0; border-top-width: 2px; border-right-width: 2px; }
+.mln-corner--bl { bottom: 0; left: 0; border-bottom-width: 2px; border-left-width: 2px; }
+.mln-corner--br { bottom: 0; right: 0; border-bottom-width: 2px; border-right-width: 2px; }
+
+.mln-bottombar {
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  bottom: 0;
+  width: 720px;
+  height: 30px;
+  box-sizing: border-box;
+  padding: 0 9px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  background: #191919;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  color: #f2f2f2;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.055em;
+  white-space: nowrap;
+}
+
+.mln-battery {
+  position: relative;
+  display: inline-block;
+  flex: 0 0 12px;
+  width: 12px;
+  height: 17px;
+  box-sizing: border-box;
+  border: 2px solid #f2f2f2;
+  margin-left: auto;
+}
+.mln-battery::before {
+  content: "";
+  position: absolute;
+  top: -4px;
+  left: 2px;
+  width: 4px;
+  height: 2px;
+  background: #f2f2f2;
+}
+.mln-battery i {
+  position: absolute;
+  left: 1px;
+  right: 1px;
+  bottom: 1px;
+  height: 58%;
+  background: #f2f2f2;
+}

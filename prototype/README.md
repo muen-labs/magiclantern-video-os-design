@@ -151,23 +151,26 @@ overlay; it is not part of the default screen.
 
 ## Camera 1:1 reference view
 
-`src/components/MlLiveViewCapture.tsx` rebuilds the current native HUD at 1:1:
+`src/components/MlNativeHud.tsx` is the active **CAMERA 1:1** reconstruction,
+based on the user's native Magic Lantern HUD camera photo:
 
-- **HUD geometry from `videoos_hud.c`:** 720 × 480, bottom cards at
-  x = 12 / 188 / 364 / 540, y = 394, each 170 × 76, with a 1px outline and
-  label/value at x+12, y+10/+33.
-- **Native top bar:** 32px tall at y=2 with the audio meter, level ticks and
-  native status values. IDLE uses the values in camera photo 01; RECORDING uses
-  photo 02.
-- **Real overlap reproduced:** the ML RGB histogram is drawn at its native
-  128 × 54 position (x=590, y=378), so it covers WHITE BALANCE exactly as on
-  camera.
-- **Empty APERTURE:** the camera reported no aperture with the mounted lens, so
-  the card and editor value are empty as in the photo.
-- **Interactive:** click a card to open the 440 × 236 centre editor; −/+ change
-  the illustrative value. Esc or clicking outside closes it.
+- 720 × 480; dark top status strip with **two audio VU meters**, dot row,
+  green `RAW`, `Alo`, temperature, FPS and recording timer.
+- Four white AF corner brackets over the unscaled live image.
+- Dark bottom status strip: movie mode, readout, lens, aperture, ISOA, WB,
+  distance, AF and battery percentage.
+- **Audio VU meters are orange** by request: segmented orange fill, warm peak
+  marker and a faint glow. The rest of the native monochrome HUD is unchanged.
+- The two camera states remain switchable above the screen: RECORDING shows
+  green `00:04` and the lower recording levels; IDLE shows `00:00` and standby
+  levels.
 
-![Native ML LiveView capture reference](screenshots/v4-02-ml-liveview-capture-720.png)
+![ML HUD reconstruction with orange VU meters](screenshots/v16-03-ml-hud-orange-vu-closeup.png)
+
+`src/components/MlLiveViewCapture.tsx` is retained as the older EOS M card-HUD
+study; it is no longer the active CAMERA 1:1 component. Its geometry notes:
+720 × 480, bottom cards at x = 12 / 188 / 364 / 540, y = 394, each 170 × 76,
+with a 1px outline and histogram overlap at x=590, y=378.
 
 The text metrics are approximated from the photos (the camera uses ML's native
 Montserrat/mono rasterisation). The card and overlay geometry is exact, and the

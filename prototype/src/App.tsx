@@ -8,7 +8,7 @@ import { CanonVideoMenu } from "./components/CanonVideoMenu";
 import { Dashboard } from "./components/Dashboard";
 import { LiveView, SCENES } from "./components/LiveView";
 import { MenuModeStudy } from "./components/MenuModeStudy";
-import { MlLiveViewCapture } from "./components/MlLiveViewCapture";
+import { MlNativeHud } from "./components/MlNativeHud";
 import { OverlaySheet } from "./components/OverlaySheet";
 import { RecordHud } from "./components/RecordHud";
 import { RecordPicker } from "./components/RecordPicker";
@@ -392,7 +392,7 @@ export default function App() {
                 : workspace === "canon"
                   ? "CANON DIRECT · ML QUICK HUD"
                   : workspace === "capture"
-                  ? "ML LIVEVIEW · CAMERA 1:1"
+                  ? "ML HUD · SCREENSHOT RECONSTRUCTION"
                   : view === "record"
                     ? "RECORD PAGE"
                     : "VIDEO SETTINGS"}
@@ -404,8 +404,8 @@ export default function App() {
                 "Click a rail cell or A again to close · gear opens pages"
               ) : workspace === "capture" ? (
                 recording
-                  ? "Camera photo 02 state · recording · ISO 3000"
-                  : "Camera photo 01 state · idle · ISO 2500"
+                  ? "ML HUD reconstruction · recording · orange VU meters"
+                  : "ML HUD reconstruction · idle · orange VU meters"
               ) : view === "record" ? (
                 recording ? (
                   <>
@@ -441,7 +441,7 @@ export default function App() {
               ) : workspace === "canon" ? (
                 <CanonQuickHud scene={scene} />
               ) : workspace === "capture" ? (
-                <MlLiveViewCapture scene={scene} recording={recording} />
+                <MlNativeHud scene={scene} recording={recording} />
               ) : view === "record" ? (
                 <>
                   <LiveView
@@ -594,7 +594,7 @@ export default function App() {
                 <kbd>Click</kbd> Open a card editor
               </span>
               <span className="review-note">
-                Reconstructed from the EOS M camera photos · 720 × 480 · HUD geometry from videoos_hud.c
+                Reconstructed from your ML HUD screenshot · 720 × 480 · orange VU meters
               </span>
             </>
           ) : (
@@ -622,7 +622,7 @@ export default function App() {
         <span>EOS M Video OS study</span>
         <span>
           {workspace === "capture"
-            ? "ML LiveView capture reference · from two EOS M photos"
+            ? "ML native HUD reconstruction · screenshot reference · orange VU"
             : workspace === "canon"
               ? "Canon Cinema-inspired ML LiveView HUD · clickable quick settings"
               : workspace === "video"
