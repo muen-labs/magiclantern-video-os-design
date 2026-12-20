@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { createLucideIcon, ChevronDown, Film, Star, TvMinimal, Video, Volume2, X } from "lucide-react";
+import { createLucideIcon, ChevronDown, Film, Star, TvMinimal, Video, Volume2 } from "lucide-react";
 import { cardSd } from "@lucide/lab";
 import { SCENES } from "./LiveView";
 import type { SceneId } from "../model";
@@ -54,14 +54,7 @@ const PRE_RECORD = ["OFF", "1 second", "2 seconds", "3 seconds", "4 seconds", "5
 const RESOLUTION_WIDTHS = ["640", "960", "1280", "1600", "1832", "1920", "2240", "2560", "2880", "3072", "3520", "4096", "5796"];
 const ASPECT_RATIOS = ["5:1", "4:1", "3:1", "2.67:1", "2.50:1", "2.39:1", "2.35:1", "2.20:1", "2:1", "1.85:1", "16:9", "5:3", "3:2", "4:3", "1.2:1", "1.175:1", "1:1", "1:2"];
 const DATA_FORMATS = ["14-bit", "12-bit", "10-bit", "14-bit lossless", "12-bit lossless", "11...8-bit lossless"];
-const GUIDE_COLOURS = ["OFF", "Red", "Yellow", "Green", "Blue"] as const;
-const GUIDE_HEX: Record<string, string> = {
-  Red: "#ff5147",
-  Yellow: "#ffd60a",
-  Green: "#35d65a",
-  Blue: "#42a5ff",
-};
-const GUIDE_ROWS = new Set(["guide43", "guide169", "guide239"]);
+const CROP_BITMAPS = ["CineSco2.bmp", "CrssMtr2.bmp", "Passport.bmp", "PhiPhoto.bmp", "PhiVideo.bmp"];
 const REC_TRIGGERS = ["OFF", "Half-shutter: start/pause", "Half-shutter: hold", "Half-shutter: pre only"];
 
 const INITIAL_VALUES: Record<string, string> = {
@@ -71,9 +64,10 @@ const INITIAL_VALUES: Record<string, string> = {
   aspect: "3:2",
   fps: "24",
   dataFormat: "14-bit lossless",
-  guide43: "OFF",
-  guide169: "Yellow",
-  guide239: "OFF",
+  cropMarks: "OFF",
+  cropBitmap: "CineSco2.bmp",
+  cropPhoto: "ON",
+  cropPlay: "OFF",
   preview: "Real-time",
   preRecord: "OFF",
   recTrigger: "OFF",
@@ -404,10 +398,10 @@ const TABS: VideoTabDef[] = [
       {
         label: "CROPMARKS",
         rows: [
-          { id: "guide43", label: "4:3 cropmark", kind: "choice", options: [...GUIDE_COLOURS], help: "Display a 4:3 cropmark. Pick Red, Yellow, Green or Blue, or turn it OFF. Never recorded." },
-          { id: "guide169", label: "16:9 cropmark", kind: "choice", options: [...GUIDE_COLOURS], help: "Display a 16:9 cropmark. Pick Red, Yellow, Green or Blue, or turn it OFF. Never recorded." },
-          { id: "guide239", label: "2.39:1 cropmark", kind: "choice", options: [...GUIDE_COLOURS], help: "Display a 2.39:1 cinema cropmark. Pick Red, Yellow, Green or Blue, or turn it OFF. Never recorded." },
-          { id: "previewGuides", label: "Preview cropmarks", kind: "action", help: "Open the full-screen cropmark preview. This is a display aid only; none of the cropmark lines are recorded." },
+          { id: "cropMarks", label: "Cropmarks", kind: "toggle", help: "Show a stock bitmap from ML/CROPMKS. Never recorded." },
+          { id: "cropBitmap", label: "Bitmap", kind: "choice", options: CROP_BITMAPS, help: "Cropmark/grid BMP from ML/CROPMKS. The stock folder ships these five bitmaps.", showIf: "cropMarks" },
+          { id: "cropPhoto", label: "Show in photo mode", kind: "toggle", help: "Show cropmarks outside movie mode. ON displays them in still photo mode.", showIf: "cropMarks" },
+          { id: "cropPlay", label: "Show in PLAY mode", kind: "toggle", help: "Also show cropmarks while playing back images.", showIf: "cropMarks" },
         ],
       },
       {
@@ -595,13 +589,6 @@ function optionsFor(row: VideoRowDef, values: Record<string, string>): DisplayCh
       label: `${value}p`,
     }));
   }
-  if (GUIDE_ROWS.has(row.id)) {
-    return GUIDE_COLOURS.map((value) => ({
-      value,
-      label: value,
-      color: GUIDE_HEX[value],
-    }));
-  }
   if (row.id === "dataFormat") {
     return DATA_FORMATS.map((value) => ({ value, label: value }));
   }
@@ -614,36 +601,6 @@ function optionsFor(row: VideoRowDef, values: Record<string, string>): DisplayCh
   return (row.options ?? []).map((value) => ({ value, label: value }));
 }
 
-function FramingGuides({ values }: { values: Record<string, string> }) {
-  const colour43 = GUIDE_HEX[values.guide43];
-  const colour169 = GUIDE_HEX[values.guide169];
-  const colour239 = GUIDE_HEX[values.guide239];
-  return (
-    <div className="mcam-guides" aria-hidden="true">
-      <svg viewBox="0 0 720 480" preserveAspectRatio="none">
-        {colour43 ? (
-          <g style={{ color: colour43 }} className="mcam-guide mcam-guide--43">
-            <rect x="41" y="1" width="638" height="478" />
-            <text x="49" y="25">4:3</text>
-          </g>
-        ) : null}
-        {colour169 ? (
-          <g style={{ color: colour169 }} className="mcam-guide mcam-guide--169">
-            <rect x="1" y="38.5" width="718" height="403" />
-            <text x="9" y="57">16:9</text>
-          </g>
-        ) : null}
-        {colour239 ? (
-          <g style={{ color: colour239 }} className="mcam-guide mcam-guide--239">
-            <rect x="1" y="90" width="718" height="300" />
-            <text x="9" y="108">2.39:1</text>
-          </g>
-        ) : null}
-      </svg>
-    </div>
-  );
-}
-
 export function CanonVideoMenu({ scene }: { scene: SceneId }) {
   const [values, setValues] = useState<Record<string, string>>({ ...INITIAL_VALUES });
   const [tabId, setTabId] = useState<VideoTabId>("record");
@@ -652,7 +609,6 @@ export function CanonVideoMenu({ scene }: { scene: SceneId }) {
   const [openRow, setOpenRow] = useState<string | null>(null);
   const [optionCursor, setOptionCursor] = useState(0);
   const [note, setNote] = useState("");
-  const [guidePreview, setGuidePreview] = useState(false);
   const listRef = useRef<HTMLDivElement>(null);
 
   const tab = TABS.find((item) => item.id === tabId) ?? TABS[2];
@@ -696,10 +652,6 @@ export function CanonVideoMenu({ scene }: { scene: SceneId }) {
     setNote("");
     if (row.kind === "action" || row.kind === "info") {
       setOpenRow(null);
-      if (row.id === "previewGuides") {
-        setGuidePreview(true);
-        return;
-      }
       setNote(row.help);
       return;
     }
@@ -782,14 +734,6 @@ export function CanonVideoMenu({ scene }: { scene: SceneId }) {
         return;
       }
 
-      if (guidePreview) {
-        if (event.key === "Escape" || event.key === "Enter" || event.key === " ") {
-          event.preventDefault();
-          setGuidePreview(false);
-        }
-        return;
-      }
-
       const row = openRow ? visibleRows.find((item) => item.id === openRow) : undefined;
 
       if (event.key === "ArrowDown" || event.key === "ArrowUp") {
@@ -863,7 +807,7 @@ export function CanonVideoMenu({ scene }: { scene: SceneId }) {
 
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [openRow, optionCursor, focusRow, visibleRows, currentPage, values, page, tab, guidePreview]);
+  }, [openRow, optionCursor, focusRow, visibleRows, currentPage, values, page, tab]);
 
   const displayValue = (row: VideoRowDef) => {
     if (row.id === "resolution") return resolution;
@@ -890,23 +834,6 @@ export function CanonVideoMenu({ scene }: { scene: SceneId }) {
 
   const isToggleOn = (row: VideoRowDef) => row.kind === "toggle" && values[row.id] === "ON";
 
-  if (guidePreview) {
-    return (
-      <div className="mms-screen mcam-screen mcam-full mcam-guide-preview">
-        <div className="mcam-live" style={{ backgroundImage: `url(${SCENES[scene].src})` }} aria-hidden="true" />
-        <div className="mcam-scrim" aria-hidden="true" />
-        <FramingGuides values={values} />
-        <div className="mcam-guide-preview-bar">
-          <span className="mcam-guide-preview-title">Cropmarks preview</span>
-          <span className="mcam-guide-preview-note">Screen only · never recorded</span>
-          <button type="button" className="mcam-guide-preview-back" onClick={() => setGuidePreview(false)}>
-            Back to menu
-          </button>
-        </div>
-      </div>
-    );
-  }
-
   return (
     <div className="mms-screen mcam-screen mcam-full">
       <div className="mcam-live" style={{ backgroundImage: `url(${SCENES[scene].src})` }} aria-hidden="true" />
@@ -927,15 +854,6 @@ export function CanonVideoMenu({ scene }: { scene: SceneId }) {
             {TAB_ICON[item.id]}
           </button>
         ))}
-        <button
-          type="button"
-          className="mcam-x"
-          aria-label="Preview cropmarks"
-          title="Preview cropmarks without the menu"
-          onClick={() => setGuidePreview(true)}
-        >
-          <X size={22} strokeWidth={1.6} />
-        </button>
       </div>
 
       <div className="mcam-pagebar">
@@ -983,7 +901,6 @@ export function CanonVideoMenu({ scene }: { scene: SceneId }) {
                   <span className="mcam-row-label">{row.label}</span>
                   <span
                     className={`mcam-row-value ${isToggleOn(row) ? "is-on" : ""}`}
-                    style={!isFocus && GUIDE_HEX[values[row.id]] ? { color: GUIDE_HEX[values[row.id]] } : undefined}
                   >
                     {displayValue(row)}
                     {row.id === "captureInfo" ? (

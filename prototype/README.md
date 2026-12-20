@@ -32,8 +32,10 @@ mapping, inclusion/exclusion rules and the remaining gaps.
   Advanced and Movie Tools.
 - **Audio** — mlv_snd sound enable, sample rate, audio delay.
 - **Screen** (the monitor-icon tab, formerly Monitoring) — 3 pages.
-  **CROPMARKS** page1 has4:3,16:9 and2.39:1 cropmarks, each selectable
-  OFF/Red/Yellow/Green/Blue and **Preview cropmarks**.
+  **CROPMARKS** page1 mirrors stock ML: a **Cropmarks** master toggle,
+  five stock **Bitmap** choices (`CineSco2.bmp`, `CrssMtr2.bmp`,
+  `Passport.bmp`, `PhiPhoto.bmp`, `PhiVideo.bmp`), **Show in photo mode**
+  and **Show in PLAY mode**. The child rows appear while Cropmarks is ON.
   **OVERLAYS** page2 groups each tuneable overlay’s children directly under
   its master toggle: Zebras → overexposure/underexposure/colour space/
   when-recording, Focus peaking → Peaking threshold. **SCOPES** page3 does
