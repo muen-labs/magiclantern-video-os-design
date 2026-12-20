@@ -6870,6 +6870,8 @@ input[type="range"]:disabled {
   --mln-vu-gap: 2px;
 }
 
+.mln-audio { position: relative; }
+
 .mln-canon-scale {
   position: relative;
   margin-left: var(--mln-vu-label-w);
@@ -6882,20 +6884,24 @@ input[type="range"]:disabled {
 }
 .mln-canon-scale span { position: absolute; white-space: nowrap; }
 
-/* Canon's fixed attention target: -12 dB (70% along the -40..0 scale).
-   Shooters trim gain so the loudest peaks just reach this green block. */
-.mln-canon-scale::after {
-  content: "";
+/* Canon's fixed attention target: a green vertical line at -12 dB (70% along
+   the -40..0 scale). Shooters trim gain so the loudest peaks just reach it. */
+.mln-canon-target-line {
+  --mln-target-x: 90.4px;
   position: absolute;
-  left: 70%;
-  bottom: -1px;
-  width: 5px;
-  height: 4px;
+  z-index: 2;
+  top: 8px;
+  bottom: 0;
+  left: var(--mln-target-x);
+  width: 1.5px;
   transform: translateX(-50%);
-  border-radius: 0.5px;
   background: #36eb70;
-  box-shadow: 0 0 3px rgba(54, 235, 112, 0.45);
+  box-shadow: 0 0 3px rgba(54, 235, 112, 0.55);
+  pointer-events: none;
 }
+
+.mln-vu-compact .mln-canon-target-line { --mln-target-x: 66px; }
+.mln-vu-large .mln-canon-target-line { --mln-target-x: 117.6px; }
 .mln-canon-scale-start { left: 0; }
 .mln-canon-scale-12 { left: 70%; transform: translateX(-50%); }
 .mln-canon-scale-0 { right: 0; }

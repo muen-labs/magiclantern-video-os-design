@@ -88,6 +88,7 @@ export function MlNativeHud({ scene, recording, vuSize = "standard", temperature
                 </div>
               );
             })}
+            <span className="mln-canon-target-line" aria-hidden="true" />
           </div>
         ) : null}
 
