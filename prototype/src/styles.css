@@ -6941,12 +6941,18 @@ input[type="range"]:disabled {
 .mln-raw { color: #f0f0f0; }
 
 .mln-state {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
   display: inline-flex;
   align-items: center;
   gap: 7px;
+  height: 23px;
   font-size: 18px;
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.055em;
+  white-space: nowrap;
 }
 
 .mln-state.is-standby { color: #39d75a; }

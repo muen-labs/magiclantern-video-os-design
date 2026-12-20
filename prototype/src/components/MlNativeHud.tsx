@@ -57,16 +57,17 @@ export function MlNativeHud({ scene, recording, vuSize = "standard", temperature
           {temperatureC >= 50 ? (
             <span className={`mln-temp-warning ${temperatureC >= 60 ? "is-hot" : ""}`}>{temperatureC}°C</span>
           ) : null}
-          {recording ? (
-            <span className="mln-state is-recording" aria-label="Recording">
-              <i className="mln-rec-dot" aria-hidden="true" />
-              <span>REC</span>
-              <span className="mln-rec-time">00:04</span>
-            </span>
-          ) : (
-            <span className="mln-state is-standby">STBY</span>
-          )}
         </div>
+
+        {recording ? (
+          <span className="mln-state is-recording" aria-label="Recording">
+            <i className="mln-rec-dot" aria-hidden="true" />
+            <span>REC</span>
+            <span className="mln-rec-time">00:04</span>
+          </span>
+        ) : (
+          <span className="mln-state is-standby">STBY</span>
+        )}
       </div>
 
       <div className="mln-brackets" aria-hidden="true">
