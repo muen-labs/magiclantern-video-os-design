@@ -54,7 +54,17 @@ const PRE_RECORD = ["OFF", "1 second", "2 seconds", "3 seconds", "4 seconds", "5
 const RESOLUTION_WIDTHS = ["640", "960", "1280", "1600", "1832", "1920", "2240", "2560", "2880", "3072", "3520", "4096", "5796"];
 const ASPECT_RATIOS = ["5:1", "4:1", "3:1", "2.67:1", "2.50:1", "2.39:1", "2.35:1", "2.20:1", "2:1", "1.85:1", "16:9", "5:3", "3:2", "4:3", "1.2:1", "1.175:1", "1:1", "1:2"];
 const DATA_FORMATS = ["14-bit", "12-bit", "10-bit", "14-bit lossless", "12-bit lossless", "11...8-bit lossless"];
-const CROP_BITMAPS = ["CineSco2.bmp", "CrssMtr2.bmp", "Passport.bmp", "PhiPhoto.bmp", "PhiVideo.bmp"];
+const CROP_BITMAPS = [
+  "Academy.bmp",
+  "CineSco2.bmp",
+  "Cinemascope.bmp",
+  "CrssMtr2.bmp",
+  "Passport.bmp",
+  "PhiPhoto.bmp",
+  "PhiVideo.bmp",
+  "Square.bmp",
+  "Widescreen.bmp",
+];
 const REC_TRIGGERS = ["OFF", "Half-shutter: start/pause", "Half-shutter: hold", "Half-shutter: pre only"];
 
 const INITIAL_VALUES: Record<string, string> = {
@@ -65,7 +75,7 @@ const INITIAL_VALUES: Record<string, string> = {
   fps: "24",
   dataFormat: "14-bit lossless",
   cropMarks: "OFF",
-  cropBitmap: "CineSco2.bmp",
+  cropBitmap: "Academy.bmp",
   cropPhoto: "ON",
   cropPlay: "OFF",
   preview: "Real-time",
@@ -399,7 +409,7 @@ const TABS: VideoTabDef[] = [
         label: "CROPMARKS",
         rows: [
           { id: "cropMarks", label: "Cropmarks", kind: "toggle", help: "Show a stock bitmap from ML/CROPMKS. Never recorded." },
-          { id: "cropBitmap", label: "Bitmap", kind: "choice", options: CROP_BITMAPS, help: "Cropmark/grid BMP from ML/CROPMKS. The stock folder ships these five bitmaps.", showIf: "cropMarks" },
+          { id: "cropBitmap", label: "Bitmap", kind: "choice", options: CROP_BITMAPS, help: "Cropmark/grid BMP from ML/CROPMKS. Includes stock files and our Academy, Cinemascope, Square and Widescreen guides.", showIf: "cropMarks" },
           { id: "cropPhoto", label: "Show in photo mode", kind: "toggle", help: "Show cropmarks outside movie mode. ON displays them in still photo mode.", showIf: "cropMarks" },
           { id: "cropPlay", label: "Show in PLAY mode", kind: "toggle", help: "Also show cropmarks while playing back images.", showIf: "cropMarks" },
         ],
