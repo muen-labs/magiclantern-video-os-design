@@ -86,8 +86,9 @@ measured, not the 60% compression guess in the estimate tables.
 | M19-2335 | 12-bit uncompressed | 1832×1028 | 1106 | 46.1s @23.97p | 68.1 MB/s |
 
 The checked video frame numbers are consecutive (0 → last, zero gaps). M20-0243
-is the actual open-gate maximum, already recorded uninterrupted for45s in one
-file on this card. The 12-bit-uncompressed long take proves the card can sustain
+is the actual open-gate maximum: one file on this card contains 1085 sequential
+video frames (45.3s) at that setting. This proves a45s take, not infinite
+recording headroom. The 12-bit-uncompressed long take proves the card can sustain
 about81 MB/s. There is no30p file yet: all21 clips are23.97p.
 
 This supports the shooter default below. A30p open-gate14-bit-lossless stream
@@ -112,7 +113,7 @@ no pixel/crop decisions, crop in post**.
   native1080p modes (23.976/25/29.97). 30p is included. Keep720p60 in its own
   slow-motion area; it is not an open-gate frame rate.
 - **No Size/stability picker on the main screen.** Use the maximum open gate
-  and14-bit lossless; that is already proven for45s on this card. Show a live
+  and14-bit lossless; one45s open-gate take is already on this card. Show a live
   buffer/stability indicator instead of asking the user to pick lower res.
 - **No Sensor Mode row.** Full width only; experimental crop modes stay out.
 - **Advanced RAW controls** can still expose the legacy ML list for experiment.
