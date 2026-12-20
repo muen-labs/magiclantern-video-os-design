@@ -142,6 +142,21 @@ If30p cannot sustain the open-gate maximum on the camera, the right response is
 to show a warning for that one mode, not to bring back a resolution matrix. The
 first confirmation clip should be30p,1832×1222,14-bit lossless.
 
+### Final simplification: guides, not format modes
+
+There is only **one acquisition format**: open gate3:2 at maximum width.
+Aspect ratios are not capture choices at all. A Widescreen/Cinema "mode" on
+this camera is simply the same sensor readout with rows thrown away before
+recording; it adds no pixels and no image quality. Its only benefit is a
+smaller stream, which is not the priority here.
+
+If framing guides are useful, they are **view-only overlays**: draw16:9,
+2.39:1 or a grid over the full open-gate frame to compose; never change what
+is recorded. The file stays1832×1222 and contains the pixels for every crop in
+post. Because ML's live preview/HUD is not used on this70D, guides belong in
+post or in a future external-monitor overlay — do not add a Guides row to the
+camera RAW screen now.
+
 ## 2. Current controls: what they really mean
 
 > **Decision note:** Sections 1b–1c record the agreed shooter-first direction:
