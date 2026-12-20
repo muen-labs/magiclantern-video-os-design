@@ -6598,3 +6598,17 @@ input[type="range"]:disabled {
 .mcam-full .mcam-option.is-selected::before {
   left: -36px;
 }
+
+/* Dropdown inner rows span the entire framed box: hover and separators
+   fill the 24px left inset. Text stays at the same x. */
+.mcam-full .mcam-accordion {
+  padding-left: 0;
+}
+
+.mcam-full .mcam-option {
+  padding-left: 24px;
+}
+
+.mcam-full .mcam-option.is-selected::before {
+  left: -12px;
+}

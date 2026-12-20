@@ -36,7 +36,9 @@ Seven tabs, 14 pages, 78 rows. Paths below are relative to the firmware checkout
 - The selected option is marked by the simplified menu's **rounded vertical
   green indicator placed just outside the dropdown's orange left border**.
   The dropdown frame has 24px of left padding: its border extends left while
-  the option text stays aligned exactly on the value-column x-axis.
+  the option text stays aligned exactly on the value-column x-axis. The
+  option row (and therefore its bottom separator and hover background) spans
+  the full inner width of that framed box, including the 24px inset.
   Option descriptions sit **inline to the right of the option label** at
   13px, not on a second line. There is no triangular arrow.
 - Invalid choices still report their reason in the footer, even while the
