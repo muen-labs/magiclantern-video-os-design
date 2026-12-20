@@ -609,7 +609,8 @@ kbd {
 .scope-dock {
   position: absolute;
   right: 15px;
-  bottom: 14px;
+  /* Clear the record HUD's L/R VU panel at bottom-right. */
+  bottom: 86px;
   display: flex;
   align-items: flex-end;
   gap: 5px;
@@ -690,28 +691,66 @@ kbd {
 }
 
 .scope-vector svg {
-  width: 38px;
-  height: 38px;
+  width: 64px;
+  height: 64px;
   display: block;
+  overflow: visible;
 }
 
-.scope-vector circle,
-.scope-vector line {
+.scope-vector {
+  padding: 0 2px 2px;
+  border-color: transparent;
+  background: transparent;
+}
+
+.scope-vector .scope-label {
+  color: #f2a154;
+}
+
+.scope-vector .vector-graticule {
   fill: none;
-  stroke: rgba(228, 240, 248, 0.38);
-  stroke-width: 0.7;
+  stroke: #f08a24;
+  stroke-width: 0.75;
+  stroke-opacity: 0.92;
+}
+
+.scope-vector .vector-axes line {
+  fill: none;
+  stroke: #f08a24;
+  stroke-width: 0.45;
+  stroke-opacity: 0.64;
+}
+
+.scope-vector .vector-axes .vector-skin {
+  stroke: #ff9d33;
+  stroke-width: 0.65;
+  stroke-opacity: 0.86;
+}
+
+.scope-vector .vector-target path {
+  fill: none;
+  stroke: #ff9d33;
+  stroke-width: 0.65;
+}
+
+.scope-vector .vector-target text {
+  fill: #ffad5f;
+  font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+  font-size: 3.2px;
+  font-weight: 700;
+  text-anchor: middle;
 }
 
 .scope-vector .vector-cloud {
-  fill: rgba(89, 178, 255, 0.38);
-  stroke: var(--accent-bright);
-  stroke-width: 0.8;
-  filter: blur(1.4px);
+  fill: rgba(89, 178, 255, 0.24);
+  stroke: rgba(183, 226, 255, 0.9);
+  stroke-width: 0.75;
+  filter: blur(1px);
 }
 
 .scope-vector .vector-cloud-b {
-  fill: rgba(255, 180, 84, 0.28);
-  stroke: rgba(255, 190, 107, 0.9);
+  fill: rgba(255, 180, 84, 0.2);
+  stroke: rgba(255, 202, 140, 0.86);
 }
 
 /* ------------------------------------------------------------------ */

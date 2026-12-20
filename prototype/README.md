@@ -33,12 +33,15 @@ mapping, inclusion/exclusion rules and the remaining gaps.
 - **Audio** — mlv_snd sound enable, sample rate, audio delay.
 - **Screen** (the monitor-icon tab, formerly Monitoring) — 3 pages.
   **CROPMARKS** page1 has4:3,16:9 and2.39:1 cropmarks, each selectable
-  OFF/Red/Yellow/Green/Blue, plus a3×3 grid toggle and **Preview cropmarks**.
+  OFF/Red/Yellow/Green/Blue and **Preview cropmarks**.
   **OVERLAYS** page2 groups each tuneable overlay’s children directly under
   its master toggle: Zebras → overexposure/underexposure/colour space/
   when-recording, Focus peaking → Peaking threshold. **SCOPES** page3 does
   the same for Histogram → Histogram type and Waveform → Waveform size.
-  Child rows appear only while their parent toggle is ON.
+  Child rows appear only while their parent toggle is ON. The preview
+  vectorscope is a transparent DaVinci-Resolve-style reference: orange
+  circle, axes, skin-tone line and R/M/B/C/G/Y target brackets over the
+  image, with no opaque backing.
 - **Media & Playback** — Playback action, SD Frequency, Access Mode, and an
   opt-in Benchmarks toggle. Turning it ON adds ML's Card Benchmarks actions:
   Quick R/W benchmark (1 min), Buffer R/W benchmark (5 min), and Buffer write
