@@ -8,7 +8,7 @@ choice rows. Stills-only menu groups are not copied into this structure.
 ## RAW video / Screen guides redesign
 
 - **Recording → RAW VIDEO** is deliberately four rows: RAW video toggle,
-  Frame rate (24p/25p/30p only), read-only **Frame: Open gate3:2**, read-only
+  Frame rate (24p/25p/30p only), read-only **Frame: Open gate3:2 · 1832 × 1222 px** (pixel dimensions in muted gray), read-only
   **Quality:14-bit lossless**. Output read-out is `1832 × 1222 · fps`.
 - **Recording → ADVANCED RAW** keeps ML's legacy Sensor Mode, Resolution
   (13 widths incl.1832), Aspect ratio (18) and Data format (6) as overrides

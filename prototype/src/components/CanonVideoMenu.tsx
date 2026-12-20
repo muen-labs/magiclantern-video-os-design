@@ -873,7 +873,7 @@ export function CanonVideoMenu({ scene }: { scene: SceneId }) {
     if (row.id === "captureInfo") {
       return values.resolution === "1832" && values.aspect === "3:2" && values.sensor === "full"
         ? "Open gate 3:2"
-        : `${values.aspect} · ${resolution}`;
+        : `Custom · ${values.aspect}`;
     }
     if (row.id === "qualityInfo") return values.dataFormat;
     if (row.id === "sensor") {
@@ -985,6 +985,9 @@ export function CanonVideoMenu({ scene }: { scene: SceneId }) {
                     style={!isFocus && GUIDE_HEX[values[row.id]] ? { color: GUIDE_HEX[values[row.id]] } : undefined}
                   >
                     {displayValue(row)}
+                    {row.id === "captureInfo" ? (
+                      <span className="mcam-row-meta">{" "}{resolution} px</span>
+                    ) : null}
                   </span>
                   {row.kind === "choice" ? (
                     <ChevronDown

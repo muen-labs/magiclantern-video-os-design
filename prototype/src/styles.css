@@ -6683,11 +6683,26 @@ input[type="range"]:disabled {
 }
 
 .mcam-full .mcam-row.is-info .mcam-row-value {
-  color: #b9b9b9;
+  color: #e6e6e6;
 }
 
 .mcam-full .mcam-row.is-info.is-focused .mcam-row-value {
   color: #111;
+}
+
+/* Read-only pixel dimensions sit beside the frame name in muted gray. */
+.mcam-row-meta {
+  margin-left: 12px;
+  color: #969696;
+  font-size: 16px;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.005em;
+  white-space: nowrap;
+}
+
+.mcam-row.is-focused .mcam-row-meta {
+  color: rgba(17, 17, 17, 0.62);
 }
 
 /* Display-only composition aids, drawn above the live background but below
