@@ -95,7 +95,9 @@ export function MlNativeHud({ scene, recording, vuSize = "standard", temperature
           title="ML settings"
           onClick={onOpenSettings}
         >
-          <Settings aria-hidden="true" size={21} strokeWidth={2} />
+          <span className="mln-settings-glyph">
+            <Settings aria-hidden="true" size={21} strokeWidth={2} />
+          </span>
         </button>
         {footer.map((item) => <span key={item} className={item.startsWith("ISO") ? "mln-iso" : undefined}>{item}</span>)}
         <span className={`mln-battery-group ${batteryState}`} aria-label={`Battery ${battery} percent${battery <= 10 ? ", critically low" : battery <= 20 ? ", low" : ""}`}>

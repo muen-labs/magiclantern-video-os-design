@@ -7006,25 +7006,37 @@ input[type="range"]:disabled {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  flex: 0 0 25px;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+/* Larger invisible touch target (44 × 30 CSS px at 720 × 480) around the
+   visible 25 × 24 orange gear. The surrounding area is only padding. */
+.mln-settings-glyph {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   width: 25px;
   height: 24px;
-  padding: 0;
   border: 1px solid #ff8b1f;
   border-radius: 4px;
   background: rgba(10, 10, 10, 0.68);
   color: #ff9a2c;
   box-shadow: 0 0 7px rgba(255, 139, 31, 0.18);
-  cursor: pointer;
 }
 
-.mln-settings-button:hover,
-.mln-settings-button:focus-visible {
+.mln-settings-button:hover .mln-settings-glyph,
+.mln-settings-button:focus-visible .mln-settings-glyph {
   background: #241606;
   color: #ffb04d;
-  outline: none;
   box-shadow: 0 0 0 1px #ff9a2c, 0 0 10px rgba(255, 139, 31, 0.32);
 }
+.mln-settings-button:focus-visible { outline: none; }
 
 .mln-bottombar {
   position: absolute;
