@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { ChevronDown, Film, Star, TvMinimal, Video, Volume2, X } from "lucide-react";
+import { createLucideIcon, ChevronDown, Film, Star, TvMinimal, Video, Volume2, X } from "lucide-react";
+import { cardSd } from "@lucide/lab";
 import { SCENES } from "./LiveView";
 import type { SceneId } from "../model";
 
@@ -9,6 +10,9 @@ import type { SceneId } from "../model";
 /* Stills-only menus (Shoot, trap focus, ETTR, silent, timelapse...)   */
 /* are deliberately not represented here.                              */
 /* ------------------------------------------------------------------ */
+
+// Lucide Lab's card-sd icon (the main lucide-react set has no SD-card icon).
+const CardSd = createLucideIcon("card-sd", cardSd);
 
 type VideoTabId = "exposure" | "look" | "record" | "audio" | "monitor" | "media" | "mymenu";
 type RowKind = "toggle" | "choice" | "action";
@@ -482,25 +486,6 @@ const TABS: VideoTabDef[] = [
   },
 ];
 
-function SdCardIcon() {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      width="21"
-      height="21"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.7"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M9 3h9.5A2.5 2.5 0 0 1 21 5.5v13a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 18.5V8.1c0-.5.2-1 .6-1.4l3.8-3.3A2 2 0 0 1 9 3Z" />
-      <path d="M7.2 10.6v3.6M11.8 8.2v6.8M16.4 8.2v6.8" />
-    </svg>
-  );
-}
-
 // ML's My Menu is a star-icon page of starred entries; entries keep the same
 // values as their source row. These shortcuts mirror the video-relevant
 // entries in the user's saved MENUS.CFG.
@@ -534,7 +519,7 @@ const TAB_ICON: Record<VideoTabId, ReactNode> = {
   record: <Film size={20} strokeWidth={1.7} />,
   audio: <Volume2 size={20} strokeWidth={1.7} />,
   monitor: <TvMinimal size={21} strokeWidth={1.7} />,
-  media: <SdCardIcon />,
+  media: <CardSd size={21} strokeWidth={1.7} />,
   mymenu: <Star size={19} strokeWidth={1.7} />,
 };
 

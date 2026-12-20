@@ -50,8 +50,8 @@ Seven tabs, 14 pages, 79 rows. Paths below are relative to the firmware checkout
 - Invalid choices still report their reason in the footer, even while the
   menu is open.
 - The top tab icons are: video (Exposure), custom CP (Look), film
-  (Recording / Media), volume-2 (Audio), tv-minimal (Monitoring), a custom
-  SD-card glyph (Media & Playback; rounded card, diagonal corner, three pins), and the star for My Menu shortcuts.
+  (Recording / Media), volume-2 (Audio), tv-minimal (Monitoring), the Lucide Lab
+  `card-sd` glyph (Media & Playback), and the star for My Menu shortcuts.
 - **Action rows** execute on click. Playback is the example.
 - **Tab icon** chooses the camera area; the active page number is white with a
   short orange underline and switches pages within it.
