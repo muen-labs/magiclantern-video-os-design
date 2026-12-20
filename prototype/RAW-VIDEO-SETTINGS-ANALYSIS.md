@@ -43,6 +43,35 @@ technical.
   screen should display the current Canon mode, not pretend 60p is available
   at every width/aspect.
 
+## 1a. Native modes, "1080p", and open gate — terminology check
+
+- Canon's own movie modes on the 70D are 1080p at 23.976/25/29.97 fps and
+  720p at 50/59.94 fps (plus the small 640×480 mode). That short list is the
+  camera-user mental model.
+- Canon's H.264 **1080p** mode writes 1920×1080. ML RAW does **not** pad up to
+  that: the verified 16:9 RAW maximum is **1832×1030**, about 1.89 MP. It is
+  1080p-class, not literally 1920×1080. It is still a full-width 3×3 readout,
+  not an extra "1.6× crop mode".
+- The **1.61×** is the normal APS-C focal-length multiplier (70D sensor is
+  5472×3648, Canon's crop factor ~1.6). ML reports it more precisely from the
+  current sampled width. Narrowing the RAW width below the full-width readout
+  raises the multiplier (1.84× at 1600, 2.30× at 1280). So: 1.61× = normal
+  70D field of view, not a penalty invented by ML RAW.
+- **3:2 at 1832×1220 is the open-gate mode.** It uses the full sensor shape
+  (5472×3648 ÷3 is about 1824×1216; active-area rounding gives 1832×1220),
+  just at 3×3-binned resolution. It is the natural "record everything the
+  sensor sees, choose aspect in post" choice. 16:9 is the same readout with
+  rows cropped to 1030. This is a better name than "3:2 photo".
+- **4K / 5.5K are not ordinary stock 70D modes.** The installed branch's
+  stock `mlv_lite` tops out around 1832 wide. Experimental 70D `crop_rec`
+  forks list names such as `1:1 UHD` (3840×2160, often preview-broken),
+  `4K 1:1 half-fps`, `3K 1:1`, and `1x3 5.5K`. The last stores roughly
+  1832×1816 and is meant to be stretched 3× horizontally to ~5.5K wide — an
+  anamorphic research mode, not a plug-and-play 5K setting. Their advertised
+  "K" is a readout/geometry label, and many are short-take experiments. Keep
+  them out of the simple camera-like menu (and out of the stock 70D list until
+  a crop build is deliberately chosen).
+
 ## 2. Current controls: what they really mean
 
 | ML row | Naive interpretation | What it actually does | Catch | Simple-screen proposal |
