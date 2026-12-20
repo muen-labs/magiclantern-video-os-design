@@ -24,9 +24,9 @@ technical.
   measured full-width 1080p 24p mode, only 640, 960, 1280, 1600 and the
   fine-tuned maximum 1832 fit. The eight presets from 1920 to 5796 are above
   the live limit and should not be offered as ordinary choices in this mode.
-- **18 aspect ratios**. At width 1832 the sensor gives at most 1220 lines
+- **18 aspect ratios**. At width 1832 the sensor gives at most 1222 lines
   high. Ratios taller than 3:2 (4:3, 1.2:1, 1.175:1, 1:1, 1:2) get clamped to
-  about 1832×1220 — the menu may say "4:3" while producing ~3:2. To really get
+  about 1832×1222 — the menu may say "4:3" while producing ~3:2. To really get
   4:3 you have to lower the width; e.g. 1600×1200.
 - **6 data formats** mix three different concepts: uncompressed vs lossless,
   14 vs 12 vs 10 bits, and automatic 11…8-bit for higher ISO. Most people
@@ -57,8 +57,8 @@ technical.
   current sampled width. Narrowing the RAW width below the full-width readout
   raises the multiplier (1.84× at 1600, 2.30× at 1280). So: 1.61× = normal
   70D field of view, not a penalty invented by ML RAW.
-- **3:2 at 1832×1220 is the open-gate mode.** It uses the full sensor shape
-  (5472×3648 ÷3 is about 1824×1216; active-area rounding gives 1832×1220),
+- **3:2 at 1832×1222 is the open-gate mode.** It uses the full sensor shape
+  (5472×3648 ÷3 is about 1824×1216; active-area rounding gives 1832×1222),
   just at 3×3-binned resolution. It is the natural "record everything the
   sensor sees, choose aspect in post" choice. 16:9 is the same readout with
   rows cropped to 1030. This is a better name than "3:2 photo".
@@ -72,21 +72,93 @@ technical.
   them out of the simple camera-like menu (and out of the stock 70D list until
   a crop build is deliberately chosen).
 
+## 1b. Evidence from the recordings already on this card
+
+The mounted 70D card has 21 `.MLV` files. I read their MLV headers (read-only)
+and checked the video frame numbers in the longest files. Everything below is
+measured, not the 60% compression guess in the estimate tables.
+
+| Clip | Stored format | Actual frame | Video frames | Single-file duration | Average stream incl. overhead |
+|---|---|---:|---:|---:|---:|
+| M20-0243 | **14-bit lossless**, LJ92, bpp14 | **1832×1222** | **1085** | **45.3s @23.97p** | **54.6 MB/s** |
+| M19-0323 | 14-bit lossless, LJ92 | 1832×1030 | 557 | 23.2s @23.97p | 42.8 MB/s |
+| M19-2346 | 12-bit uncompressed | 1832×1220 | **1800** | **75.1s @23.97p** | **80.6 MB/s** |
+| M19-2335 | 12-bit uncompressed | 1832×1028 | 1106 | 46.1s @23.97p | 68.1 MB/s |
+
+The checked video frame numbers are consecutive (0 → last, zero gaps). M20-0243
+is the actual open-gate maximum, already recorded uninterrupted for45s in one
+file on this card. The 12-bit-uncompressed long take proves the card can sustain
+about81 MB/s. There is no30p file yet: all21 clips are23.97p.
+
+This supports the shooter default below. A30p open-gate14-bit-lossless stream
+would be about 2.279MB/frame ×29.97 = **~68MB/s** using M20-0243’s measured
+frame size — below the81MB/s the card has already sustained. That is promising
+but still needs one real30p confirmation because camera processing/FPS limits
+are separate from raw write throughput.
+
+## 1c. Agreed shooter-first menu: one decision, no aspect trap
+
+The shooter priorities settle the earlier questions: **best quality + stability,
+no pixel/crop decisions, crop in post**.
+
+- **Frame is always Open gate3:2 at maximum full width:1832×1222.**
+  There is no Widescreen/Cinema/4:3 option in the main screen. At a fixed width
+  these only delete sensor rows; they do not add horizontal pixels. 16:9 at
+  1832×1030 is a subset of the3:2 open gate and can be cropped in post.
+- **Quality is always14-bit lossless.** It preserves the full14-bit data like
+  uncompressed14-bit but writes smaller frames. ML itself defaults to it. The
+  uncompressed14-bit mode has no quality advantage and a heavier stream.
+- **Frame rate is the only primary picker:24p,25p,30p.** These map to the70D's
+  native1080p modes (23.976/25/29.97). 30p is included. Keep720p60 in its own
+  slow-motion area; it is not an open-gate frame rate.
+- **No Size/stability picker on the main screen.** Use the maximum open gate
+  and14-bit lossless; that is already proven for45s on this card. Show a live
+  buffer/stability indicator instead of asking the user to pick lower res.
+- **No Sensor Mode row.** Full width only; experimental crop modes stay out.
+- **Advanced RAW controls** can still expose the legacy ML list for experiment.
+  Nothing there is needed for normal shooting.
+
+Proposed screen, then:
+
+```text
+RAW VIDEO   ON
+
+Frame        24p · 25p · 30p      ›    ← only choice
+Quality      14-bit lossless          (fixed, bit-exact, smaller than uncompressed)
+Frame        Open gate 3:2 · 1832 × 1222  (fixed maximum; crop later in post)
+Stream       ~55 MB/s at24p est. · check buffer
+
+[Advanced RAW controls ›]
+```
+
+If30p cannot sustain the open-gate maximum on the camera, the right response is
+to show a warning for that one mode, not to bring back a resolution matrix. The
+first confirmation clip should be30p,1832×1222,14-bit lossless.
+
 ## 2. Current controls: what they really mean
+
+> **Decision note:** Sections 1b–1c record the agreed shooter-first direction:
+> always open gate3:2,14-bit lossless, frame rate the only choice. The option
+> menus in sections 2–6 are retained as background for why the legacy lists are
+> being hidden, not as a proposal to expose them in the simple screen.
+
 
 | ML row | Naive interpretation | What it actually does | Catch | Simple-screen proposal |
 |---|---|---|---|---|
 | Resolution | Pick a finished video resolution | Picks raw readout **width**; height comes from aspect; fine-tune moves in 16px steps up to the live maximum | Shows 12 presets far above the live maximum; a too-wide value is clamped and warned | **Capture size**: Maximum (default) / Balanced / Light, with the resulting pixels shown under it. Raw width list in Advanced |
-| Aspect ratio | Pick a frame shape | Chooses width:height numerator/denominator; height is cut to `max_res_y` | At full width, tall ratios collide with the 1220-line ceiling and drift/fall back | Four labelled shapes + More; disable shapes that cannot fit at the chosen width |
+| Aspect ratio | Pick a frame shape | Chooses width:height numerator/denominator; height is cut to `max_res_y` | At full width, tall ratios collide with the 1222-line ceiling and drift/fall back | Four labelled shapes + More; disable shapes that cannot fit at the chosen width |
 | Data format | Just a quality slider | Trade of bits per pixel, optional lossless compression, CPU load and file size | Names describe mechanism, not the outcome; some choices are really ISO-dependent | **Quality**: Recommended 14-bit lossless / Highest fidelity uncompressed / Smaller files, plus Advanced raw list |
 | Frame Rate (our prototype row) | An ML raw setting | Canon movie-mode frame rate; ML merely follows it and calculates the readout | 70D has no 1080p60; 60p is a 720p-class line-skipped mode needing different framing maths | **Read-only Camera mode** value + where to change it; do not make a fake FPS picker |
 | Sensor Mode (our prototype row) | A normal ML RAW option | Not in stock `mlv_lite` RAW rows. 1:1 and 1×3 are experimental crop/crop-new territory; this installed branch has no 70D crop handler | Makes unavailable experimental look like a core setting | Hide from the simple RAW screen until supported on 70D |
 
 ## 3. Width presets at the measured 1080p 23.976p full-width mode
 
-Measured: real MLVs `1832×1030` (16:9) and `1832×1220` (3:2) at **23.976 fps**.
-Code: live maximum here is **width 1832, height 1220**; height rounds down to
-even. Crop factor = `162 × (5472/3) / width`, integer-rounded like ML.
+Measured on the card: real 14-bit-lossless MLVs at **1832×1030** (16:9) and
+**1832×1222** (3:2), both 23.976 fps. (The 12-bit uncompressed version of the
+same mode aligns height differently: 1832×1028 and 1832×1220.) Code: the live
+limit here is **width 1832, height 1222**; height rounding depends on the
+data format. The table below is the 14-bit-lossless path. Crop factor =
+`162 × (5472/3) / width`, integer-rounded like ML.
 
 Estimated stream uses ML's default 14-bit lossless assumption of ~60% of
 uncompressed size at 23.976p. **MB = 10^6 bytes; estimates exclude container
@@ -99,12 +171,12 @@ they do not promise a clip duration.
 | 960 | 960×540 | 960×640 | 3.07× | ~13.1 MB/s | Light |
 | 1280 | 1280×720 | 1280×854 | 2.30× | ~23.2 MB/s | Light/balanced; familiar 720-class 16:9 |
 | 1600 | 1600×900 | 1600×1066 | 1.84× | ~36.3 MB/s | Balanced candidate |
-| **1832** | **1832×1030** | **1832×1220** | **1.61×** | **~47.5 / 56.3 MB/s** | **Maximum verified full width** (not one of the 12 presets; fine-tune lands here) |
+| **1832** | **1832×1030** | **1832×1222** | **1.61×** | **~47.5 / 56.4 MB/s** | **Maximum verified full width** (not one of the 12 presets; fine-tune lands here) |
 | 1920, 2240, 2560, 2880, 3072, 3520, 4096, 5796 (8 presets) | — | — | — | — | **Above the live 1832 max in this mode.** ML warns, but the actual width is clamped. Treat as unavailable, not high-res choices |
 
 \* 16:9 rate shown in the table. For reference at 16:9, uncompressed 14-bit is
-~79.2 MB/s at 1832 and ~60.4 MB/s at 1600. The 3:2/1220p frame is larger:
-~56.3 MB/s with the same 14-bit-lossless estimate.
+~79.2 MB/s at 1832 and ~60.4 MB/s at 1600. The 3:2/1222p frame is larger:
+~56.4 MB/s with the same 14-bit-lossless estimate.
 
 The maximum is live, not a universal 70D constant: ML derives it from the
 current Canon movie mode and readout. Other fps/crop modes still need a quick
@@ -119,11 +191,11 @@ mode.
 | Shape | Result at maximum width 1832 | Field/use | Trade-off | Proposed placement |
 |---|---:|---|---|---|
 | 16:9 | 1832×1030 | Standard widescreen video | Widest practical frame with good height | **Primary: Widescreen** |
-| 3:2 | 1832×1220 | Still-photo shape / largest frame | 18% more pixels and stream load than 16:9 1030; uses the whole allowed height | **Primary: Photo 3:2** |
+| 3:2 | 1832×1222 | Still-photo shape / largest frame | 18% more pixels and stream load than 16:9 1030; uses the whole allowed height | **Primary: Photo 3:2** |
 | 2.39:1 | 1832×766 | Cinema scope | 26% less data than 16:9 at 1832 (est. ~35.3 vs 47.5 MB/s); trims top/bottom, same width/FOV; expect letterbox workflow | **Primary: Cinema** |
 | 1.85:1 | 1832×990 | Flat cinema | Less extreme than 2.39; close to16:9 and likely redundant for a simple menu | Secondary / More |
-| 4:3 | Needs width ≤ approx 1624; at **1600** gives **1600×1200** | Classic / photo shape | Cannot be delivered at1832 with only1220 lines; lowering width tightens FOV to1.84× and raises load | **Primary: Classic**, but apply it by reducing width, not by silently clamping |
-| 1:1 | Needs lower width; **1220×1220** fits | Square/social | Very tight ~2.42× field; lower pixel count but heavy per pixel; niche | Secondary / More |
+| 4:3 | Needs width ≤ approx 1628; at **1600** gives **1600×1200** | Classic / photo shape | Cannot be delivered at1832 with only1222 lines; lowering width tightens FOV to1.84× and raises load | **Primary: Classic**, but apply it by reducing width, not by silently clamping |
+| 1:1 | Needs lower width; **1222×1222** fits | Square/social | Very tight ~2.41× field; lower pixel count but heavy per pixel; niche | Secondary / More |
 
 ### What happens to the remaining ratios at maximum width
 
@@ -131,7 +203,7 @@ The table below covers the remaining ratios plus 4:3 and 1:1 again, because thos
 common shapes are clamped at maximum width and need to be called out explicitly.
 
 Formula from `calc_res_y`: width × denominator / numerator, +1, rounded down
-to an even line count, then clamped to 1220. At width 1832:
+to an even line count, then clamped to 1222. At width 1832:
 
 | Ratio | Height if unclamped | Actual result at 1832 | What it means |
 |---|---:|---:|---|
@@ -144,14 +216,14 @@ to an even line count, then clamped to 1220. At width 1832:
 | 5:1 | 367 | 1832×366 | Fits; very thin strip |
 | 3:1 | 611 | 1832×610 | Fits; thin strip |
 | 2:1 | 917 | 1832×916 | Fits; niche |
-| **4:3 (1.333)** | 1374 | **clamped to 1832×1220 (~3:2)** | **Not actually4:3 at max width** |
-| **1.2:1** | 1526 | **clamped to 1832×1220 (~3:2)** | **Not actually1.2:1 at max width** |
-| **1.175:1** | 1559 | **clamped to 1832×1220 (~3:2)** | **Not actually1.175:1 at max width** |
-| **1:1** | 1832 | **clamped to 1832×1220 (~3:2)** | **Not square at max width** |
-| **1:2** | 3664 | **clamped to 1832×1220 (~3:2)** | **Portrait shape is impossible this way at max width** |
+| **4:3 (1.333)** | 1374 | **clamped to 1832×1222 (~3:2)** | **Not actually4:3 at max width** |
+| **1.2:1** | 1526 | **clamped to 1832×1222 (~3:2)** | **Not actually1.2:1 at max width** |
+| **1.175:1** | 1559 | **clamped to 1832×1222 (~3:2)** | **Not actually1.175:1 at max width** |
+| **1:1** | 1832 | **clamped to 1832×1222 (~3:2)** | **Not square at max width** |
+| **1:2** | 3664 | **clamped to 1832×1222 (~3:2)** | **Portrait shape is impossible this way at max width** |
 
 So at width 1832, the "4:3", "1.2:1", "1.175:1", "1:1" and "1:2" entries all
-collapse to the same ~1832×1220 frame. ML warns when the requested ratio does
+collapse to the same ~1832×1222 frame. ML warns when the requested ratio does
 not match its guessed ratio, but a simple menu should not present those as
 valid at that width in the first place.
 
@@ -221,11 +293,11 @@ Result       1832 × 1030 · 1.61× · ~48 MB/s est.
 | Intent | Shape + size | Actual frame | Focal multiplier | Est. load | Why |
 |---|---|---|---:|---:|---|
 | Normal wide | 16:9 · Maximum | 1832×1030 | 1.61× | ~47.5 MB/s | Widest practical field; verified dimensions |
-| Most vertical detail | 3:2 · Maximum | 1832×1220 | 1.61× | ~56.3 MB/s | 18% more pixels than 16:9 at max; heavier |
+| Most vertical detail | 3:2 · Maximum | 1832×1222 | 1.61× | ~56.4 MB/s | 18% more pixels than 16:9 at max; heavier |
 | Cinema look | 2.39:1 · Maximum | 1832×766 | 1.61× | ~35.3 MB/s | Full width, less data, top/bottom crop |
 | Safer/faster widescreen | 16:9 · Light/Balanced | 1280×720 or1600×900 | 2.30× / 1.84× | ~23.2 / ~36.3 MB/s | Much less load; tighter field |
 | Classic 4:3 | 4:3 · width ≤1624 | 1600×1200 | 1.84× | ~48.3 MB/s | True4:3 requires giving up width |
-| Square social | 1:1 · lower width | 1220×1220 | 2.42× | ~37.5 MB/s | Niche; tighter field |
+| Square social | 1:1 · lower width | 1222×1222 | 2.41× | ~37.6 MB/s | Niche; tighter field |
 | Slo-mo/60p | Canon720p60 mode | different line-skipped readout | — | — | Separate mode; needs its own validation and framing check |
 
 ## 7. What to test on the camera before shipping the simplification
@@ -240,7 +312,7 @@ write speed and buffer behaviour.
 | 1 | 1080p23.976 | 16:9 | 1280 | 14-bit lossless | actual dims; seconds until stop; freeze? |
 | 2 | 1080p23.976 | 16:9 | 1600 | 14-bit lossless | same |
 | 3 | 1080p23.976 | 16:9 | 1832 (max) | 14-bit lossless | expected1832×1030; stress point |
-| 4 | 1080p23.976 | 3:2 | 1832 (max) | 14-bit lossless | expected1832×1220; stress point |
+| 4 | 1080p23.976 | 3:2 | 1832 (max) | 14-bit lossless | expected1832×1222; stress point |
 | 5 | 1080p23.976 | 16:9 | 1600 | 12-bit lossless | load/duration vs14-bit lossless |
 | 6 | 1080p23.976 | 16:9 | 1600 | 10-bit uncompressed | load/duration vs above |
 | 7 | 1080p30 / 25 / 720p60 | 16:9 | start at1280 | 14-bit lossless | learn live max for that mode before populating its list |
@@ -272,7 +344,7 @@ Canon mode instead of ML's global preset list.
 - `firmware/lvgl-videoos/src/raw.c` — 70D `sensor_crop = 162`; normal video
   `binning_x = 3`.
 - `product/epics/mlv-bridge-build.md` — actual70D MLV measurements: sensor
-  5472×3648, clips1832×1030 and1832×1220 at23.976 fps.
+  5472×3648, clips1832×1030 and1832×1222 at23.976 fps.
 - `video-ui/prototype/VIDEO-MENU.md` — earlier design notes; its 30p/60p
   resolution examples are prototype assumptions, not measurements, and should
   not be used as a validated limit table.
