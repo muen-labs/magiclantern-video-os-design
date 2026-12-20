@@ -1,35 +1,35 @@
 const TARGETS = [
-  { label: "R", x: 28, y: 14, color: "#ff3b30" },
-  { label: "M", x: 40, y: 17, color: "#e64bd9" },
-  { label: "B", x: 44, y: 35, color: "#3b9cff" },
-  { label: "C", x: 36, y: 49, color: "#26d9df" },
-  { label: "G", x: 24, y: 46, color: "#3bd95c" },
-  { label: "Y", x: 20, y: 29, color: "#ffe046" },
+  { label: "R", x: 28, y: 14, labelX: 26.4, labelY: 8.9 },
+  { label: "M", x: 40, y: 17, labelX: 42.2, labelY: 12 },
+  { label: "B", x: 44, y: 35, labelX: 49.8, labelY: 36 },
+  { label: "C", x: 36, y: 49, labelX: 37.3, labelY: 54.9 },
+  { label: "G", x: 24, y: 46, labelX: 20.7, labelY: 51.3 },
+  { label: "Y", x: 20, y: 29, labelX: 14, labelY: 27.8 },
 ] as const;
 
-function VectorTarget({ label, x, y, color }: { label: string; x: number; y: number; color: string }) {
-  const half = 3.2;
-  const arm = 1.25;
+const TARGET_COLOR = "#ffd23f";
+
+function VectorTarget({ label, x, y, labelX, labelY }: { label: string; x: number; y: number; labelX: number; labelY: number }) {
+  const half = 2.1;
+  const arm = 0.8;
   const d = [
-    `M${x - half} ${y - half + arm}V${y - half}H${x - half + arm}`,
-    `M${x + half - arm} ${y - half}H${x + half}V${y - half + arm}`,
-    `M${x + half} ${y + half - arm}V${y + half}H${x + half - arm}`,
-    `M${x - half + arm} ${y + half}H${x - half}V${y + half - arm}`,
+    `M${x - half + arm} ${y - half}H${x - half}V${y + half}H${x - half + arm}`,
+    `M${x + half - arm} ${y - half}H${x + half}V${y + half}H${x + half - arm}`,
   ].join(" ");
 
   return (
     <g className="mln-vector-target">
-      <path d={d} stroke={color} />
-      <text x={x} y={y + 1.6} fill={color}>{label}</text>
+      <path d={d} stroke={TARGET_COLOR} />
+      <text x={labelX} y={labelY + 1.9} fill={TARGET_COLOR}>{label}</text>
     </g>
   );
 }
 
 /**
  * Prototype of the native ML vectorscope overlay: a transparent orange
- * graticule with crosshair, six large color-coded R/M/B/C/G/Y targets and a
- * warm skin-tone guide aimed between R and Y. The colored trace sits over
- * the targets so a hit remains visible.
+ * graticule with crosshair, six large yellow R/M/B/C/G/Y labels beside small
+ * target brackets, and a warm skin-tone guide aimed between R and Y. The
+ * colored trace sits over the targets so a hit remains visible.
  */
 export function MlVectorscope() {
   return (
