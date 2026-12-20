@@ -847,9 +847,7 @@ export function CanonVideoMenu({ scene }: { scene: SceneId }) {
                 onClick={() => (row.kind === "toggle" ? toggleValue(row) : toggleRow(row))}
               >
                 <span className="mcam-row-main">
-                  <span className="mcam-row-leading" aria-hidden="true">
-                    {row.id === "rawVideo" ? <Film size={18} strokeWidth={1.7} /> : null}
-                  </span>
+                  <span className="mcam-row-leading" aria-hidden="true" />
                   <span className="mcam-row-label">{row.label}</span>
                   <span className={`mcam-row-value ${isToggleOn(row) ? "is-on" : ""}`}>
                     {displayValue(row)}
