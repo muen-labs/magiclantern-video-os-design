@@ -173,8 +173,10 @@ based on the user's native Magic Lantern HUD camera photo:
   `Mv` (movie mode) and `3x3` (sensor readout) were removed because the 70D
   has only one stock LiveView readout and they add noise. Prototype-only
   `BATT 58% / 20% / 8%` buttons preview warning states.
-- **Audio VU meters are orange** by request: segmented orange fill, warm peak
-  marker and a faint glow. They have three live sizes above the screen:
+- **Audio VU meters follow ML's real design**: solid dB-colored bars (white →
+  dark green → yellow → dull red) and a detached 16px peak block, plus the
+  tick row. ML's blue peak colors are substituted with **orange** by request
+  (yellow/red clipping peaks remain unchanged). They have three live sizes:
   `S` (compact), `M` (standard) and `L` (large), controlled with CSS vars.
 - The two camera states remain switchable above the screen: RECORDING shows a
   **red dot + white 00:04 timecode** and the lower recording levels; IDLE

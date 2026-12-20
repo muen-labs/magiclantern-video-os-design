@@ -6895,17 +6895,22 @@ input[type="range"]:disabled {
 .mln-meter-fill {
   position: absolute;
   inset: 0 auto 0 0;
-  background: repeating-linear-gradient(to right, #ff8b1f 0 3px, #d7650c 3px 4px);
-  box-shadow: 0 0 7px rgba(255, 133, 26, 0.28);
 }
 
+/* ML draws a 4-cell-wide (~16px) peak block, detached from the fast bar. */
 .mln-meter-peak {
   position: absolute;
   top: 0;
-  width: 2px;
+  width: 16px;
   height: 100%;
-  background: #ffd79d;
-  box-shadow: 0 0 4px rgba(255, 197, 120, 0.65);
+}
+
+.mln-meter-ticks {
+  display: block;
+  width: var(--mln-vu-track-w, 62px);
+  height: 2px;
+  margin-left: var(--mln-vu-label-w, 58px);
+  background: repeating-linear-gradient(to right, #d8d8d8 0 1px, transparent 1px 12.5%);
 }
 
 .mln-dots {
