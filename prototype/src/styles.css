@@ -7066,9 +7066,21 @@ input[type="range"]:disabled {
   stroke-opacity: 0.95;
 }
 
-.mln-vector-target {
-  stroke: rgba(3, 8, 12, 0.82);
-  stroke-width: 0.18;
+.mln-vector-target path {
+  fill: none;
+  stroke-width: 0.34;
+  stroke-linecap: square;
+}
+
+.mln-vector-target text {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 5.5px;
+  font-weight: 900;
+  letter-spacing: -0.05em;
+  text-anchor: middle;
+  paint-order: stroke fill;
+  stroke: rgba(3, 10, 14, 0.82);
+  stroke-width: 0.48;
 }
 
 .mln-vector-trace circle {
