@@ -5250,6 +5250,16 @@ input[type="range"]:disabled {
   color: #fff;
 }
 
+/* ML's MENU_SET_RINFO crop-factor readout, e.g. 1.61x beside Resolution. */
+.mms-current-rinfo {
+  flex: 0 0 auto;
+  margin-left: 10px;
+  color: #9c9c9c;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
 .mms-current-bottom {
   position: absolute;
   left: 0;

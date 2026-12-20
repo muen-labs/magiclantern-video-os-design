@@ -16,6 +16,7 @@ import {
   X,
 } from "lucide-react";
 import forest from "../assets/forest.jpg";
+import { CanonVideoMenu } from "./CanonVideoMenu";
 
 /* ------------------------------------------------------------------ */
 /* 70D RAW Video menu comparison                                       */
@@ -143,11 +144,19 @@ function CurrentMenu() {
 
   const aspect = CURRENT_ASPECTS[aspectIndex];
   const height = currentHeight(width, aspect);
+  // ML mlv_lite.c calc_crop_factor(): 70D sensor_crop=162 (1.62x APS-C),
+  // 5472 sensor pixels / 3x3 sampling, divided by the chosen raw width.
+  const cropFactor = Math.floor((162 * Math.floor(5472 / 3)) / width);
+  const cropReadout =
+    width <= MAX_CURRENT_WIDTH && height <= MAX_CURRENT_HEIGHT
+      ? `${Math.floor(cropFactor / 100)}.${String(cropFactor % 100).padStart(2, "0")}x`
+      : "";
 
   const rows: Array<{
     id: string;
     name: string;
     value: string;
+    rinfo?: string;
     picker?: CurrentPickerId;
     on: boolean;
     help: string;
@@ -156,6 +165,7 @@ function CurrentMenu() {
       id: "resolution",
       name: "Resolution",
       value: `${width}x${height}`,
+      rinfo: cropReadout,
       picker: "resolution",
       on: true,
       help: "Choose the raw frame width; then fine-tune with LEFT/RIGHT.",
@@ -318,6 +328,7 @@ function CurrentMenu() {
               <span className={`mms-indicator ${row.on ? "is-on" : ""}`} aria-hidden="true" />
               <span className="mms-current-name">{row.name}</span>
               <span className="mms-current-value">{row.value}</span>
+              {row.rinfo ? <span className="mms-current-rinfo">{row.rinfo}</span> : null}
             </button>
           ))}
         </div>
@@ -721,7 +732,7 @@ export function MenuModeStudy() {
         <article className="mms-panel">
           <header className="mms-panel-head">
             <div>
-              <span className="mms-kicker">CURRENT</span>
+              <span className="mms-kicker">ML — CURRENT</span>
               <h2>RAW video</h2>
             </div>
             <p>
@@ -740,20 +751,20 @@ export function MenuModeStudy() {
         <article className="mms-panel">
           <header className="mms-panel-head">
             <div>
-              <span className="mms-kicker">PROPOSED</span>
+              <span className="mms-kicker">CANON — VIDEO MENU</span>
               <h2>Canon menu</h2>
             </div>
             <p>
-              Canon MENU behaviour: a row with choices expands in place. Toggle rows
-              flip immediately; orange marks the active row and value.
+              Current VIDEO MENU build. Use ↑↓ for the D-pad cursor, Enter to
+              open/apply and Esc to back out; the mouse works too.
             </p>
           </header>
           <div className="mms-device mms-device--proposed">
             <ScreenFit>
-              <CanonAccordionMenu />
+              <CanonVideoMenu scene="forest" />
             </ScreenFit>
           </div>
-          <p className="mms-foot">Click a row to expand it; click a value to choose it. Use the page numbers for Quality, Preview, pre-record and trigger options.</p>
+          <p className="mms-foot">Left: recreation of ML’s installed RAW Video settings. Right: the current Canon VIDEO MENU. Toggle rows flip immediately; the active option’s green bar and highlight follow one D-pad cursor.</p>
         </article>
       </div>
     </section>

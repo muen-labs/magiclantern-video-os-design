@@ -558,13 +558,16 @@ export default function App() {
           ) : isMenuStudy ? (
             <>
               <span className="review-hint-group">
-                <kbd>Click</kbd> Try the current menu
+                <kbd>↑ ↓</kbd> Canon menu D-pad cursor
               </span>
               <span className="review-hint-group">
-                <kbd>Click</kbd> Expand a proposed menu row
+                <kbd>Enter</kbd> Open / apply
+              </span>
+              <span className="review-hint-group">
+                <kbd>Esc</kbd> Back out
               </span>
               <span className="review-note">
-                Proposed: Canon MENU accordion — a row expands in place, choices apply on click, orange marks the active row.
+                Left: ML RAW video · right: current Canon VIDEO MENU · both at 720 × 480
               </span>
             </>
           ) : workspace === "canon" ? (

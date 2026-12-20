@@ -148,8 +148,8 @@ const TABS: VideoTabDef[] = [
             id: "whiteBalance",
             label: "White Balance",
             kind: "choice",
-            options: ["5600 K", "Daylight", "Cloudy", "Shade", "Tungsten", "Fluorescent"],
-            help: "Video white balance — Kelvin or Canon preset.",
+            options: ["Auto", "5600 K", "Daylight", "Cloudy", "Shade", "Tungsten", "Fluorescent"],
+            help: "Video white balance - Auto, Kelvin or Canon preset.",
           },
           {
             id: "iso",
