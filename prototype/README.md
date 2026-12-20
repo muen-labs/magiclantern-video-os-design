@@ -161,13 +161,16 @@ based on the user's native Magic Lantern HUD camera photo:
   Temperature is hidden normally and only appears as a warning from 50°C
   (orange) / 60°C (red).
 - Four white AF corner brackets over the unscaled live image.
-- **Orange settings icon at bottom-left** (R5C-style): a single-tap target for
-  opening the ML menu instead of using the physical Trash or Canon Q button.
-  In the React study it switches to the VIDEO MENU view.
-- Dark bottom status strip: movie mode, readout, lens, aperture, ISOA, WB,
+- **Orange settings icon at bottom-left, inside the bottom bar** (R5C-style):
+  it occupies the slot where Mv used to be, so it does not cover the preview.
+  It is the single-tap target for opening the ML menu instead of the physical
+  Trash or Canon Q button. In the React study it switches to VIDEO MENU.
+- Dark bottom status strip: **orange settings gear first**, then lens, aperture, ISOA, WB,
   distance, AF and a **horizontal battery indicator** whose fill tracks charge. The
   icon and percentage go yellow at **20% or below**, red at **10% or below**.
-  Prototype-only `BATT 58% / 20% / 8%` buttons preview the warning states.
+  `Mv` (movie mode) and `3x3` (sensor readout) were removed because the 70D
+  has only one stock LiveView readout and they add noise. Prototype-only
+  `BATT 58% / 20% / 8%` buttons preview warning states.
 - **Audio VU meters are orange** by request: segmented orange fill, warm peak
   marker and a faint glow. They have three live sizes above the screen:
   `S` (compact), `M` (standard) and `L` (large), controlled with CSS vars.

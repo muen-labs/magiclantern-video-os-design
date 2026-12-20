@@ -7003,21 +7003,18 @@ input[type="range"]:disabled {
 .mln-corner--br { bottom: 0; right: 0; border-bottom-width: 2px; border-right-width: 2px; }
 
 .mln-settings-button {
-  position: absolute;
-  z-index: 5;
-  left: 9px;
-  bottom: 36px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 31px;
-  height: 31px;
+  flex: 0 0 25px;
+  width: 25px;
+  height: 24px;
   padding: 0;
   border: 1px solid #ff8b1f;
-  border-radius: 5px;
+  border-radius: 4px;
   background: rgba(10, 10, 10, 0.68);
   color: #ff9a2c;
-  box-shadow: 0 0 8px rgba(255, 139, 31, 0.18);
+  box-shadow: 0 0 7px rgba(255, 139, 31, 0.18);
   cursor: pointer;
 }
 

@@ -32,7 +32,7 @@ export function MlNativeHud({ scene, recording, vuSize = "standard", temperature
         { label: "R INT", value: "−20", pct: 63 },
       ];
 
-  const footer = ["Mv", "3x3", "24mm", "f/2.8", "N/A", "ISOA1600", "5000K", "22cm", "AF", "-1.0"];
+  const footer = ["24mm", "f/2.8", "N/A", "ISOA1600", "5000K", "22cm", "AF", "-1.0"];
   const battery = Math.max(0, Math.min(100, Math.round(batteryPercent)));
   const batteryState = battery <= 10 ? "is-critical" : battery <= 20 ? "is-low" : "";
 
@@ -85,19 +85,18 @@ export function MlNativeHud({ scene, recording, vuSize = "standard", temperature
         <i className="mln-corner mln-corner--br" />
       </div>
 
-      {/* R5C-style bottom-left settings touch target. In firmware this is
-          the single-tap route into the ML menu; no Trash or Q button needed. */}
-      <button
-        type="button"
-        className="mln-settings-button"
-        aria-label="Open ML settings and menu"
-        title="ML settings"
-        onClick={onOpenSettings}
-      >
-        <Settings aria-hidden="true" size={21} strokeWidth={2} />
-      </button>
-
       <div className="mln-bottombar">
+        {/* The orange settings gear replaces Mv/3x3 inside the bottom bar.
+            It is the single-tap route into the ML menu; no Trash or Q needed. */}
+        <button
+          type="button"
+          className="mln-settings-button"
+          aria-label="Open ML settings and menu"
+          title="ML settings"
+          onClick={onOpenSettings}
+        >
+          <Settings aria-hidden="true" size={21} strokeWidth={2} />
+        </button>
         {footer.map((item) => <span key={item}>{item}</span>)}
         <span className={`mln-battery-group ${batteryState}`} aria-label={`Battery ${battery} percent${battery <= 10 ? ", critically low" : battery <= 20 ? ", low" : ""}`}>
           <span className="mln-battery"><i style={{ width: `${battery}%` }} /></span>
