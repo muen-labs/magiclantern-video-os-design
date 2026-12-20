@@ -156,7 +156,8 @@ based on the user's native Magic Lantern HUD camera photo:
 
 - 720 × 480; dark top status strip with **two audio VU meters**, dot row,
   white `RAW` at right, and an R5C-style state **centred in the top strip**:
-  green `STBY` in standby, red dot + red `REC` + white timecode while recording. ALO and FPS are hidden for this RAW workflow.
+  green `STBY` in standby, red dot + red `REC` + white `HH:MM:SS:FF` timecode while recording; standby
+  shows green `STBY` and the same timecode at `00:00:00:00`. ALO and FPS are hidden for this RAW workflow.
   Temperature is hidden normally and only appears as a warning from 50°C
   (orange) / 60°C (red).
 - Four white AF corner brackets over the unscaled live image.
@@ -170,7 +171,7 @@ based on the user's native Magic Lantern HUD camera photo:
   shows no dot, a dim 00:00 and standby levels. `RAW` is deliberately white,
   not ML's green status colour.
 
-![ML HUD reconstruction with orange VU meters and red-dot timecode](screenshots/v19-ml-hud-recording-r5c-status.png)
+![ML HUD reconstruction with orange VU meters and red-dot timecode](screenshots/v22-ml-hud-timecode-recording.png)
 
 `src/components/MlLiveViewCapture.tsx` is retained as the older EOS M card-HUD
 study; it is no longer the active CAMERA 1:1 component. Its geometry notes:

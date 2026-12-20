@@ -63,10 +63,13 @@ export function MlNativeHud({ scene, recording, vuSize = "standard", temperature
           <span className="mln-state is-recording" aria-label="Recording">
             <i className="mln-rec-dot" aria-hidden="true" />
             <span>REC</span>
-            <span className="mln-rec-time">00:04</span>
+            <span className="mln-timecode">00:00:00:00</span>
           </span>
         ) : (
-          <span className="mln-state is-standby">STBY</span>
+          <span className="mln-state is-standby">
+            <span>STBY</span>
+            <span className="mln-timecode">00:00:00:00</span>
+          </span>
         )}
       </div>
 
