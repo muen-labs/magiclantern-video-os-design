@@ -22,31 +22,6 @@ const WAVEFORM_PATHS = [0, 1, 2].map((line) => {
   return points.join(" ");
 });
 
-const VECTOR_TARGETS = [
-  { label: "R", x: 28, y: 14 },
-  { label: "M", x: 40, y: 17 },
-  { label: "B", x: 44, y: 35 },
-  { label: "C", x: 36, y: 49 },
-  { label: "G", x: 24, y: 46 },
-  { label: "Y", x: 20, y: 29 },
-] as const;
-
-function VectorTarget({ label, x, y }: { label: string; x: number; y: number }) {
-  const bracket = [
-    `M${x - 4} ${y - 2}v-2h2`,
-    `M${x + 2} ${y - 4}h2v2`,
-    `M${x + 4} ${y + 2}v2h-2`,
-    `M${x - 2} ${y + 4}h-2v-2`,
-  ].join(" ");
-
-  return (
-    <g className="vector-target">
-      <path d={bracket} />
-      <text x={x} y={y + 1.5}>{label}</text>
-    </g>
-  );
-}
-
 interface LiveViewProps {
   scene: SceneId;
   settings: Settings;
@@ -124,18 +99,12 @@ export function LiveView({ scene, settings, trayOpen, recording }: LiveViewProps
           {settings.vectorscope ? (
             <div className="scope scope-vector">
               <span className="scope-label">VEC</span>
-              <svg viewBox="0 0 64 64">
-                <circle cx="32" cy="32" r="28" className="vector-graticule" />
-                <g className="vector-axes">
-                  <line x1="4" y1="32" x2="60" y2="32" />
-                  <line x1="32" y1="4" x2="32" y2="60" />
-                  <line x1="32" y1="32" x2="17" y2="9" className="vector-skin" />
-                </g>
-                {VECTOR_TARGETS.map((target) => (
-                  <VectorTarget key={target.label} {...target} />
-                ))}
-                <circle cx="38" cy="25" r="8" className="vector-cloud" />
-                <circle cx="24" cy="39" r="4.5" className="vector-cloud vector-cloud-b" />
+              <svg viewBox="0 0 58 58">
+                <circle cx="29" cy="29" r="24" />
+                <line x1="29" y1="4" x2="29" y2="54" />
+                <line x1="4" y1="29" x2="54" y2="29" />
+                <circle cx="36" cy="22" r="9" className="vector-cloud" />
+                <circle cx="22" cy="35" r="5" className="vector-cloud vector-cloud-b" />
               </svg>
             </div>
           ) : null}

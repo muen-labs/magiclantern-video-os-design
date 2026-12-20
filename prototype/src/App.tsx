@@ -445,7 +445,7 @@ export default function App() {
               ) : workspace === "canon" ? (
                 <CanonQuickHud scene={scene} />
               ) : workspace === "capture" ? (
-                <MlNativeHud scene={scene} recording={recording} vuSize={vuSize} batteryPercent={batteryPercent} vuMode={vuMode} vuHot={vuHot} onOpenSettings={() => setWorkspace("video")} />
+                <MlNativeHud scene={scene} recording={recording} vuSize={vuSize} batteryPercent={batteryPercent} vuMode={vuMode} vuHot={vuHot} vectorscope={settings.vectorscope} onOpenSettings={() => setWorkspace("video")} />
               ) : view === "record" ? (
                 <>
                   <LiveView
@@ -551,6 +551,17 @@ export default function App() {
               <div className="scene-buttons" role="group" aria-label="Audio level preview">
                 <button type="button" className={`scene-button ${!vuHot ? "is-selected" : ""}`} aria-pressed={!vuHot} onClick={() => setVuHot(false)}>QUIET</button>
                 <button type="button" className={`scene-button ${vuHot ? "is-selected" : ""}`} aria-pressed={vuHot} onClick={() => setVuHot(true)}>RED ZONE</button>
+              </div>
+              <span className="mlc-state-label">ML OVERLAY</span>
+              <div className="scene-buttons" role="group" aria-label="Vectorscope preview">
+                <button
+                  type="button"
+                  className={`scene-button ${settings.vectorscope ? "is-selected" : ""}`}
+                  aria-pressed={settings.vectorscope}
+                  onClick={() => updateSettings({ vectorscope: !settings.vectorscope })}
+                >
+                  VECTORSCOPE
+                </button>
               </div>
               <span className="mlc-state-label">BATT</span>
               <div className="scene-buttons" role="group" aria-label="Battery charge preview">

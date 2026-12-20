@@ -38,10 +38,11 @@ mapping, inclusion/exclusion rules and the remaining gaps.
   its master toggle: Zebras → overexposure/underexposure/colour space/
   when-recording, Focus peaking → Peaking threshold. **SCOPES** page3 does
   the same for Histogram → Histogram type and Waveform → Waveform size.
-  Child rows appear only while their parent toggle is ON. The preview
-  vectorscope is a transparent DaVinci-Resolve-style reference: orange
-  circle, axes, skin-tone line and R/M/B/C/G/Y target brackets over the
-  image, with no opaque backing.
+  Child rows appear only while their parent toggle is ON. The accepted
+  **CAMERA 1:1 / MlNativeHud** now has an `ML OVERLAY → VECTORSCOPE` preview
+  toggle. It places the reference at the native overlay's 256×256 position
+  (left 32 / top 64): transparent orange circle and axes, six solid colored
+  target squares, no skin-tone line, no opaque backing and no `VEC` label.
 - **Media & Playback** — Playback action, SD Frequency, Access Mode, and an
   opt-in Benchmarks toggle. Turning it ON adds ML's Card Benchmarks actions:
   Quick R/W benchmark (1 min), Buffer R/W benchmark (5 min), and Buffer write

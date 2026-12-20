@@ -3,6 +3,7 @@ import { Settings } from "lucide-react";
 import forest from "../assets/forest.jpg";
 import ridge from "../assets/ridge.jpg";
 import type { SceneId } from "../model";
+import { MlVectorscope } from "./MlVectorscope";
 
 export type VuMeterSize = "compact" | "standard" | "large";
 
@@ -14,6 +15,7 @@ interface MlNativeHudProps {
   batteryPercent?: number;
   vuMode?: "auto" | "full";
   vuHot?: boolean;
+  vectorscope?: boolean;
   onOpenSettings?: () => void;
 }
 
@@ -26,7 +28,7 @@ const SCENE_SRC: Record<SceneId, string> = { forest, ridge };
 const VU_SEGMENTS = 20;
 const VU_PEAK_HOLD_MS = 1500;
 
-export function MlNativeHud({ scene, recording, vuSize = "standard", temperatureC = 26, batteryPercent = 58, vuMode = "auto", vuHot = false, onOpenSettings }: MlNativeHudProps) {
+export function MlNativeHud({ scene, recording, vuSize = "standard", temperatureC = 26, batteryPercent = 58, vuMode = "auto", vuHot = false, vectorscope = false, onOpenSettings }: MlNativeHudProps) {
   // Canon-style L/R only: no INT/EXT labels. dB maps linearly -40..0 to20 blocks.
   const levels = vuHot
     ? [{ label: "L", db: -1 }, { label: "R", db: -3 }]
@@ -121,6 +123,8 @@ export function MlNativeHud({ scene, recording, vuSize = "standard", temperature
         <i className="mln-corner mln-corner--bl" />
         <i className="mln-corner mln-corner--br" />
       </div>
+
+      {vectorscope ? <MlVectorscope /> : null}
 
       <div className="mln-bottombar">
         {/* The orange settings gear replaces Mv/3x3 inside the bottom bar.
