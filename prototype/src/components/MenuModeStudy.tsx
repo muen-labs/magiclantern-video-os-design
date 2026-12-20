@@ -441,7 +441,7 @@ function CanonAccordionMenu() {
   const [note, setNote] = useState("");
 
   const values: Record<CanonFieldId, string> = {
-    sensor: sensorMode === "full" ? "FULL WIDTH" : "1:1 CROP · 3×",
+    sensor: sensorMode === "full" ? "FULL WIDTH" : "1:1 CROP · 3X",
     aspect,
     fps: `${fps}p`,
     quality,
@@ -456,7 +456,7 @@ function CanonAccordionMenu() {
         { value: "full", label: "FULL WIDTH", detail: "3×3 · standard video field of view" },
         {
           value: "crop",
-          label: "1:1 CROP · 3×",
+          label: "1:1 CROP · 3X",
           detail: "not verified in this build",
           locked: true,
         },

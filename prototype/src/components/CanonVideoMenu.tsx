@@ -557,7 +557,7 @@ function optionsFor(row: VideoRowDef, values: Record<string, string>): DisplayCh
   if (row.id === "sensor") {
     const modes: DisplayChoice[] = [
       { value: "full", label: "FULL WIDTH", detail: "3×3 · standard video field of view" },
-      { value: "crop", label: "1:1 CROP · 3×", detail: "requires crop_new", locked: true },
+      { value: "crop", label: "1:1 CROP · 3X", detail: "requires crop_new", locked: true },
       { value: "anamorphic", label: "1×3 ANAMORPHIC", detail: "read all lines · bin 3 cols · requires crop_new", locked: true },
     ];
     return modes;
@@ -788,7 +788,7 @@ export function CanonVideoMenu({ scene }: { scene: SceneId }) {
       return values.sensor === "full"
         ? "FULL WIDTH"
         : values.sensor === "crop"
-          ? "1:1 CROP · 3×"
+          ? "1:1 CROP · 3X"
           : "1×3 ANAMORPHIC";
     }
     if (row.id === "fps") return `${values.fps}p`;
