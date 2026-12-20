@@ -97,7 +97,7 @@ export function MlNativeHud({ scene, recording, vuSize = "standard", temperature
         >
           <Settings aria-hidden="true" size={21} strokeWidth={2} />
         </button>
-        {footer.map((item) => <span key={item}>{item}</span>)}
+        {footer.map((item) => <span key={item} className={item.startsWith("ISO") ? "mln-iso" : undefined}>{item}</span>)}
         <span className={`mln-battery-group ${batteryState}`} aria-label={`Battery ${battery} percent${battery <= 10 ? ", critically low" : battery <= 20 ? ", low" : ""}`}>
           <span className="mln-battery"><i style={{ width: `${battery}%` }} /></span>
           <span>{battery}%</span>

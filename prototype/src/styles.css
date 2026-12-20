@@ -7049,6 +7049,8 @@ input[type="range"]:disabled {
   white-space: nowrap;
 }
 
+.mln-iso { color: #ff9a2c; }
+
 .mln-battery-group {
   display: inline-flex;
   align-items: center;

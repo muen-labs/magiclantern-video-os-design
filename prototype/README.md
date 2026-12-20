@@ -166,7 +166,7 @@ based on the user's native Magic Lantern HUD camera photo:
   It is the single-tap target for opening the ML menu instead of the physical
   Trash or Canon Q button. In the React study it switches to VIDEO MENU.
 - Dark bottom status strip: **orange settings gear first**, then lens, aperture, ISOA, WB,
-  distance, AF and a **horizontal battery indicator** whose fill tracks charge. The
+  distance, a white AF value, an **orange ISO readout** and a **horizontal battery indicator** whose fill tracks charge. The
   icon and percentage go yellow at **20% or below**, red at **10% or below**.
   `Mv` (movie mode) and `3x3` (sensor readout) were removed because the 70D
   has only one stock LiveView readout and they add noise. Prototype-only
