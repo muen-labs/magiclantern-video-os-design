@@ -361,7 +361,7 @@ const TABS: VideoTabDef[] = [
         label: "MOVIE TOOLS",
         rows: [
           { id: "movieRestart", label: "Movie Restart", kind: "toggle", help: "Auto-restart movie recording if Canon stops unexpectedly." },
-          { id: "recNotify", label: "REC/STBY notify", kind: "choice", options: ["OFF", "Red Crossout", "REC/STBY", "Blue LED"], help: "Visual recording / standby notification." },
+          { id: "recNotify", label: "REC/STBY notify", kind: "choice", options: ["OFF", "Red Crossout", "REC/STBY"], help: "70D recording-state notification. Blue LED is not available on this camera." },
           { id: "forceLiveView", label: "Force LiveView", kind: "choice", options: ["OFF", "Start & CPUlens", "Always"], help: "Keep LiveView available with manual lenses and after lens swaps." },
           { id: "shutterLock", label: "Shutter Lock", kind: "toggle", help: "Lock shutter speed in movie mode so it cannot change by accident." },
           { id: "movieLogging", label: "Movie Logging", kind: "toggle", help: "Save per-clip metadata in an .LOG file." },
