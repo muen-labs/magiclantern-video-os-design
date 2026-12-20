@@ -6586,3 +6586,15 @@ input[type="range"]:disabled {
 .mcam-full .mcam-option.is-selected {
   background: transparent;
 }
+
+/* Give the dropdown frame 24px of left breathing room without moving its
+   option text: extend the frame leftward by the same amount. The green
+   active indicator sits outside the extended border. */
+.mcam-full .mcam-accordion {
+  margin-left: 258px;
+  padding-left: 24px;
+}
+
+.mcam-full .mcam-option.is-selected::before {
+  left: -36px;
+}
