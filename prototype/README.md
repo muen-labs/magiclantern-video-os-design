@@ -33,9 +33,9 @@ mapping, inclusion/exclusion rules and the remaining gaps.
 - **Audio** — mlv_snd sound enable, sample rate, audio delay.
 - **Screen** (the monitor-icon tab, formerly Monitoring) — 3 pages.
   **CROPMARKS** page1 mirrors stock ML: a **Cropmarks** master toggle,
-  nine **Bitmap** choices: our `Academy.bmp`, `Cinemascope.bmp`, `Square.bmp`,
-  `Widescreen.bmp` plus the five stock files, **Show in photo mode** and
-  **Show in PLAY mode**. The child rows appear while Cropmarks is ON.
+  four **Bitmap** choices: `Academy.bmp`, `Cinemascope.bmp`, `Square.bmp`
+  and `Widescreen.bmp`, **Show in photo mode** and **Show in PLAY mode**.
+  The child rows appear while Cropmarks is ON.
   **OVERLAYS** page2 groups each tuneable overlay’s children directly under
   its master toggle: Zebras → overexposure/underexposure/colour space/
   when-recording, Focus peaking → Peaking threshold. **SCOPES** page3 does
@@ -288,9 +288,10 @@ it while open. The dBFS values are illustrative and currently fixed.
 ### Frame / Grid
 
 ML already has this: **Overlay → Cropmarks → Bitmap** draws a 720 × 480 BMP from
-`ML/CROPMKS` (up to nine files). The Danne / LVGL card files ship with five:
-CineSco2, CrssMtr2, Passport, PhiPhoto and PhiVideo. A regular rule-of-thirds grid is
-also possible by drawing a BMP yourself; ML has no separate built-in "thirds" switch.
+`ML/CROPMKS` (up to nine files). The card is now limited to the four Video OS
+guides: Academy, Cinemascope, Square and Widescreen. A regular rule-of-thirds
+grid is also possible by drawing a BMP yourself; ML has no separate built-in
+"thirds" switch.
 The prototype's **FRAME / GRID** toggle and simple guide lines stand in for that
 cropmark selection.
 

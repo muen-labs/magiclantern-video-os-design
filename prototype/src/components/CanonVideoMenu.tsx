@@ -56,12 +56,7 @@ const ASPECT_RATIOS = ["5:1", "4:1", "3:1", "2.67:1", "2.50:1", "2.39:1", "2.35:
 const DATA_FORMATS = ["14-bit", "12-bit", "10-bit", "14-bit lossless", "12-bit lossless", "11...8-bit lossless"];
 const CROP_BITMAPS = [
   "Academy.bmp",
-  "CineSco2.bmp",
   "Cinemascope.bmp",
-  "CrssMtr2.bmp",
-  "Passport.bmp",
-  "PhiPhoto.bmp",
-  "PhiVideo.bmp",
   "Square.bmp",
   "Widescreen.bmp",
 ];
@@ -409,7 +404,7 @@ const TABS: VideoTabDef[] = [
         label: "CROPMARKS",
         rows: [
           { id: "cropMarks", label: "Cropmarks", kind: "toggle", help: "Show a stock bitmap from ML/CROPMKS. Never recorded." },
-          { id: "cropBitmap", label: "Bitmap", kind: "choice", options: CROP_BITMAPS, help: "Cropmark/grid BMP from ML/CROPMKS. Includes stock files and our Academy, Cinemascope, Square and Widescreen guides.", showIf: "cropMarks" },
+          { id: "cropBitmap", label: "Bitmap", kind: "choice", options: CROP_BITMAPS, help: "Choose one of our four Video OS cropmark guides: Academy, Cinemascope, Square or Widescreen.", showIf: "cropMarks" },
           { id: "cropPhoto", label: "Show in photo mode", kind: "toggle", help: "Show cropmarks outside movie mode. ON displays them in still photo mode.", showIf: "cropMarks" },
           { id: "cropPlay", label: "Show in PLAY mode", kind: "toggle", help: "Also show cropmarks while playing back images.", showIf: "cropMarks" },
         ],
