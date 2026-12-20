@@ -155,7 +155,8 @@ overlay; it is not part of the default screen.
 based on the user's native Magic Lantern HUD camera photo:
 
 - 720 × 480; dark top status strip with **two audio VU meters**, dot row,
-  white `RAW`, `Alo`, temperature, FPS and recording timer.
+  white `RAW`, temperature, FPS and red-dot recording timer. The ALO token is
+  hidden for this RAW workflow (Canon ALO set to OFF).
 - Four white AF corner brackets over the unscaled live image.
 - Dark bottom status strip: movie mode, readout, lens, aperture, ISOA, WB,
   distance, AF and battery percentage.

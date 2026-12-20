@@ -51,7 +51,7 @@ export function MlNativeHud({ scene, recording, vuSize = "standard" }: MlNativeH
 
         <div className="mln-top-status">
           <span className="mln-raw">RAW</span>
-          <span>Alo</span>
+          {/* ALO is hidden: this shoot uses RAW with Canon ALO set to OFF. */}
           <span>26°C</span>
           <span>23.971</span>
           <span className={`mln-timer ${recording ? "is-recording" : ""}`}>{recording ? <i className="mln-rec-dot" aria-hidden="true" /> : null}{recording ? "00:04" : "00:00"}</span>
