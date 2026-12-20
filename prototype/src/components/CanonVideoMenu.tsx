@@ -15,7 +15,7 @@ import type { SceneId } from "../model";
 const CardSd = createLucideIcon("card-sd", cardSd);
 
 type VideoTabId = "exposure" | "look" | "record" | "audio" | "monitor" | "media" | "mymenu";
-type RowKind = "toggle" | "choice" | "action";
+type RowKind = "toggle" | "choice" | "action" | "info";
 
 interface VideoRowDef {
   id: string;
@@ -44,6 +44,7 @@ interface DisplayChoice {
   label: string;
   detail?: string;
   locked?: boolean;
+  color?: string;
 }
 
 const PRE_RECORD = ["OFF", "1 second", "2 seconds", "3 seconds", "4 seconds", "5 seconds", "6 seconds", "7 seconds", "8 seconds", "9 seconds", "10 seconds"];
@@ -53,6 +54,14 @@ const PRE_RECORD = ["OFF", "1 second", "2 seconds", "3 seconds", "4 seconds", "5
 const RESOLUTION_WIDTHS = ["640", "960", "1280", "1600", "1832", "1920", "2240", "2560", "2880", "3072", "3520", "4096", "5796"];
 const ASPECT_RATIOS = ["5:1", "4:1", "3:1", "2.67:1", "2.50:1", "2.39:1", "2.35:1", "2.20:1", "2:1", "1.85:1", "16:9", "5:3", "3:2", "4:3", "1.2:1", "1.175:1", "1:1", "1:2"];
 const DATA_FORMATS = ["14-bit", "12-bit", "10-bit", "14-bit lossless", "12-bit lossless", "11...8-bit lossless"];
+const GUIDE_COLOURS = ["OFF", "Red", "Yellow", "Green", "Blue"] as const;
+const GUIDE_HEX: Record<string, string> = {
+  Red: "#ff5147",
+  Yellow: "#ffd60a",
+  Green: "#35d65a",
+  Blue: "#42a5ff",
+};
+const GUIDE_ROWS = new Set(["guide43", "guide169", "guide239"]);
 const REC_TRIGGERS = ["OFF", "Half-shutter: start/pause", "Half-shutter: hold", "Half-shutter: pre only"];
 
 const INITIAL_VALUES: Record<string, string> = {
@@ -62,6 +71,10 @@ const INITIAL_VALUES: Record<string, string> = {
   aspect: "3:2",
   fps: "24",
   dataFormat: "14-bit lossless",
+  guide43: "OFF",
+  guide169: "Yellow",
+  guide239: "OFF",
+  grid3x3: "ON",
   preview: "Real-time",
   preRecord: "OFF",
   recTrigger: "OFF",
@@ -270,23 +283,30 @@ const TABS: VideoTabDef[] = [
   {
     id: "record",
     title: "Recording / Media Setup",
-    help: "Page 1: format. Page 2: aux. Page 3: MLV advanced. Page 4: movie tools.",
+    help: "Always open gate 3:2 at 1832×1222, 14-bit lossless. Pick the frame rate. Legacy ML controls live on page 2.",
     pages: [
       {
-        label: "FORMAT",
+        label: "RAW VIDEO",
         rows: [
           { id: "rawVideo", label: "RAW video", kind: "toggle", help: "Enable MLV recording. Requires LiveView and Movie mode." },
-          { id: "sensor", label: "Sensor Mode", kind: "choice", help: "Choose the sensor readout. FULL WIDTH is the tested 3×3 mode." },
-          { id: "resolution", label: "Resolution", kind: "choice", help: "ML RAW video Resolution. The value is the current raw frame width × height." },
-          { id: "aspect", label: "Aspect ratio", kind: "choice", help: "ML RAW video Aspect ratio. Sets the height for the chosen Resolution." },
+          { id: "fps", label: "Frame rate", kind: "choice", help: "24p, 25p or 30p — native Canon movie-mode frame rates. The open-gate frame stays 3:2." },
+          { id: "captureInfo", label: "Frame", kind: "info", help: "Open gate 3:2 at maximum width — 1832×1222. No aspect is burned in; crop later in post." },
+          { id: "qualityInfo", label: "Quality", kind: "info", help: "14-bit lossless — full 14-bit data in smaller files than uncompressed. Fixed for shooting." },
+        ],
+      },
+      {
+        label: "ADVANCED RAW",
+        rows: [
+          { id: "sensor", label: "Sensor Mode", kind: "choice", help: "Legacy ML readout control. FULL WIDTH is the tested 3×3 mode." },
+          { id: "resolution", label: "Resolution", kind: "choice", help: "Legacy ML width override; can differ from the simple Open gate preset." },
+          { id: "aspect", label: "Aspect ratio", kind: "choice", help: "Legacy ML aspect override; the simple RAW screen uses only open gate 3:2." },
           {
             id: "dataFormat",
             label: "Data format",
             kind: "choice",
             options: DATA_FORMATS,
-            help: "MLV bit depth and compression. 14-bit lossless is the default recommendation.",
+            help: "Legacy MLV bit depth/compression override; the simple RAW screen uses 14-bit lossless.",
           },
-          { id: "fps", label: "Frame Rate", kind: "choice", help: "24/25/30 use the normal readout; 60p is 16:9 line-skipped." },
         ],
       },
       {
@@ -385,9 +405,19 @@ const TABS: VideoTabDef[] = [
   },
   {
     id: "monitor",
-    title: "Monitoring",
-    help: "3 pages: exposure aids, scopes, detail tuning. Orange switches flip on click.",
+    title: "Screen",
+    help: "4 pages: framing guides, exposure aids, scopes, detail tuning. Guides are display-only and never recorded.",
     pages: [
+      {
+        label: "GUIDES",
+        rows: [
+          { id: "guide43", label: "4:3 guide", kind: "choice", options: [...GUIDE_COLOURS], help: "Display a 4:3 framing rectangle. Pick Red, Yellow, Green or Blue, or turn it OFF. Never recorded." },
+          { id: "guide169", label: "16:9 guide", kind: "choice", options: [...GUIDE_COLOURS], help: "Display a 16:9 framing rectangle. Pick Red, Yellow, Green or Blue, or turn it OFF. Never recorded." },
+          { id: "guide239", label: "2.39:1 guide", kind: "choice", options: [...GUIDE_COLOURS], help: "Display a 2.39:1 cinema framing rectangle. Pick Red, Yellow, Green or Blue, or turn it OFF. Never recorded." },
+          { id: "grid3x3", label: "3×3 grid", kind: "toggle", help: "Rule-of-thirds grid across the full open-gate frame. Display-only; never recorded." },
+          { id: "previewGuides", label: "Preview guides", kind: "action", help: "Open the full-screen guide preview. This is a display aid only; none of the guide lines are recorded." },
+        ],
+      },
       {
         label: "EXPOSURE AIDS",
         rows: [
@@ -407,7 +437,6 @@ const TABS: VideoTabDef[] = [
           { id: "waveform", label: "Waveform", kind: "toggle", help: "Overall brightness waveform (video monitoring)." },
           { id: "vectorscope", label: "Vectorscope", kind: "toggle", help: "Chroma and saturation scope." },
           { id: "spotmeter", label: "Spotmeter", kind: "toggle", help: "Meter a small spot against middle grey." },
-          { id: "cropmarks", label: "Cropmarks", kind: "toggle", help: "Framing guides for the chosen delivery ratio." },
         ],
       },
       {
@@ -521,13 +550,13 @@ const TABS: VideoTabDef[] = [
 // entries in the user's saved MENUS.CFG.
 const SHORTCUT_SOURCES: Array<[VideoTabId, number, string]> = [
   ["record", 0, "rawVideo"],
-  ["record", 0, "resolution"],
-  ["record", 0, "aspect"],
-  ["record", 0, "dataFormat"],
-  ["record", 3, "recKey"],
-  ["record", 3, "recNotify"],
+  ["record", 1, "resolution"],
+  ["record", 1, "aspect"],
+  ["record", 1, "dataFormat"],
+  ["record", 4, "recKey"],
+  ["record", 4, "recNotify"],
   ["look", 0, "shutterFineTune"],
-  ["monitor", 0, "globalDraw"],
+  ["monitor", 1, "globalDraw"],
   ["media", 0, "sdFrequency"],
 ];
 
@@ -569,10 +598,16 @@ function optionsFor(row: VideoRowDef, values: Record<string, string>): DisplayCh
     return ASPECT_RATIOS.map((value) => ({ value, label: value }));
   }
   if (row.id === "fps") {
-    return ["24", "25", "30", "60"].map((value) => ({
+    return ["24", "25", "30"].map((value) => ({
       value,
       label: `${value}p`,
-      locked: value === "60" && values.aspect !== "16:9",
+    }));
+  }
+  if (GUIDE_ROWS.has(row.id)) {
+    return GUIDE_COLOURS.map((value) => ({
+      value,
+      label: value,
+      color: GUIDE_HEX[value],
     }));
   }
   if (row.id === "dataFormat") {
@@ -587,14 +622,51 @@ function optionsFor(row: VideoRowDef, values: Record<string, string>): DisplayCh
   return (row.options ?? []).map((value) => ({ value, label: value }));
 }
 
+function FramingGuides({ values }: { values: Record<string, string> }) {
+  const colour43 = GUIDE_HEX[values.guide43];
+  const colour169 = GUIDE_HEX[values.guide169];
+  const colour239 = GUIDE_HEX[values.guide239];
+  const grid = values.grid3x3 === "ON";
+  return (
+    <div className="mcam-guides" aria-hidden="true">
+      <svg viewBox="0 0 720 480" preserveAspectRatio="none">
+        {colour43 ? (
+          <g style={{ color: colour43 }} className="mcam-guide mcam-guide--43">
+            <rect x="41" y="1" width="638" height="478" />
+            <text x="49" y="25">4:3</text>
+          </g>
+        ) : null}
+        {colour169 ? (
+          <g style={{ color: colour169 }} className="mcam-guide mcam-guide--169">
+            <rect x="1" y="38.5" width="718" height="403" />
+            <text x="9" y="57">16:9</text>
+          </g>
+        ) : null}
+        {colour239 ? (
+          <g style={{ color: colour239 }} className="mcam-guide mcam-guide--239">
+            <rect x="1" y="90" width="718" height="300" />
+            <text x="9" y="108">2.39:1</text>
+          </g>
+        ) : null}
+        {grid ? (
+          <g className="mcam-guide-grid">
+            <path d="M240 0V480 M480 0V480 M0 160H720 M0 320H720" />
+          </g>
+        ) : null}
+      </svg>
+    </div>
+  );
+}
+
 export function CanonVideoMenu({ scene }: { scene: SceneId }) {
   const [values, setValues] = useState<Record<string, string>>({ ...INITIAL_VALUES });
   const [tabId, setTabId] = useState<VideoTabId>("record");
   const [page, setPage] = useState(0);
-  const [focusRow, setFocusRow] = useState("sensor");
-  const [openRow, setOpenRow] = useState<string | null>("sensor");
+  const [focusRow, setFocusRow] = useState("rawVideo");
+  const [openRow, setOpenRow] = useState<string | null>(null);
   const [optionCursor, setOptionCursor] = useState(0);
   const [note, setNote] = useState("");
+  const [guidePreview, setGuidePreview] = useState(false);
   const listRef = useRef<HTMLDivElement>(null);
 
   const tab = TABS.find((item) => item.id === tabId) ?? TABS[2];
@@ -636,8 +708,12 @@ export function CanonVideoMenu({ scene }: { scene: SceneId }) {
   const toggleRow = (row: VideoRowDef) => {
     setFocusRow(row.id);
     setNote("");
-    if (row.kind === "action") {
+    if (row.kind === "action" || row.kind === "info") {
       setOpenRow(null);
+      if (row.id === "previewGuides") {
+        setGuidePreview(true);
+        return;
+      }
       setNote(row.help);
       return;
     }
@@ -663,18 +739,7 @@ export function CanonVideoMenu({ scene }: { scene: SceneId }) {
       setNote("");
       return;
     }
-    if (row.id === "aspect") {
-      const fallback = values.fps === "60" && value !== "16:9";
-      setValues((current) => ({ ...current, aspect: value, fps: fallback ? "24" : current.fps }));
-      setOpenRow(null);
-      setNote(fallback ? "60p is 16:9 only. Switched to 24p." : "");
-      return;
-    }
     if (row.id === "fps") {
-      if (value === "60" && values.aspect !== "16:9") {
-        setNote("60p is only available as 16:9 line-skipped raw.");
-        return;
-      }
       setValues((current) => ({ ...current, fps: value }));
       setOpenRow(null);
       setNote("");
@@ -695,8 +760,21 @@ export function CanonVideoMenu({ scene }: { scene: SceneId }) {
   const resolution = (() => {
     const width = Number(values.resolution);
     const [ratioWidth, ratioHeight] = values.aspect.split(":").map(Number);
-    const h = Math.round(width * (ratioHeight / ratioWidth));
-    return `${width} × ${values.fps === "60" ? Math.round(h * 0.6) : h}`;
+    // mlv_lite calc_res_y: floor(width × den / num) + 1, clamp to the live
+    // vertical max for this 1080p readout (1222), then align to the format's
+    // EDMAC rule. 14-bit lossless (the simple-path default) rounds even, so
+    // 3:2 gives the measured 1832×1222.
+    let height = Math.min(Math.floor((width * ratioHeight) / ratioWidth) + 1, 1222);
+    if (values.dataFormat.includes("lossless")) {
+      height &= ~1;
+    } else {
+      const bpp = values.dataFormat === "14-bit" ? 14 : values.dataFormat === "12-bit" ? 12 : 10;
+      const remainder = Math.floor((width * bpp) / 8) % 8;
+      if (remainder === 0) height &= ~1;
+      else if (remainder === 4) height &= ~3;
+      else height &= ~7;
+    }
+    return `${width} × ${height}`;
   })();
 
   const focusedDef = visibleRows.find((row) => row.id === focusRow);
@@ -715,6 +793,14 @@ export function CanonVideoMenu({ scene }: { scene: SceneId }) {
           target.tagName === "SELECT" ||
           target.isContentEditable)
       ) {
+        return;
+      }
+
+      if (guidePreview) {
+        if (event.key === "Escape" || event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          setGuidePreview(false);
+        }
         return;
       }
 
@@ -780,10 +866,16 @@ export function CanonVideoMenu({ scene }: { scene: SceneId }) {
 
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [openRow, optionCursor, focusRow, visibleRows, currentPage, values, page, tab]);
+  }, [openRow, optionCursor, focusRow, visibleRows, currentPage, values, page, tab, guidePreview]);
 
   const displayValue = (row: VideoRowDef) => {
     if (row.id === "resolution") return resolution;
+    if (row.id === "captureInfo") {
+      return values.resolution === "1832" && values.aspect === "3:2" && values.sensor === "full"
+        ? "Open gate 3:2"
+        : `${values.aspect} · ${resolution}`;
+    }
+    if (row.id === "qualityInfo") return values.dataFormat;
     if (row.id === "sensor") {
       return values.sensor === "full"
         ? "FULL WIDTH"
@@ -796,6 +888,23 @@ export function CanonVideoMenu({ scene }: { scene: SceneId }) {
   };
 
   const isToggleOn = (row: VideoRowDef) => row.kind === "toggle" && values[row.id] === "ON";
+
+  if (guidePreview) {
+    return (
+      <div className="mms-screen mcam-screen mcam-full mcam-guide-preview">
+        <div className="mcam-live" style={{ backgroundImage: `url(${SCENES[scene].src})` }} aria-hidden="true" />
+        <div className="mcam-scrim" aria-hidden="true" />
+        <FramingGuides values={values} />
+        <div className="mcam-guide-preview-bar">
+          <span className="mcam-guide-preview-title">Framing guides</span>
+          <span className="mcam-guide-preview-note">Screen only · never recorded</span>
+          <button type="button" className="mcam-guide-preview-back" onClick={() => setGuidePreview(false)}>
+            Back to menu
+          </button>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="mms-screen mcam-screen mcam-full">
@@ -817,9 +926,15 @@ export function CanonVideoMenu({ scene }: { scene: SceneId }) {
             {TAB_ICON[item.id]}
           </button>
         ))}
-        <span className="mcam-x" aria-hidden="true">
+        <button
+          type="button"
+          className="mcam-x"
+          aria-label="Preview framing guides"
+          title="Preview framing guides without the menu"
+          onClick={() => setGuidePreview(true)}
+        >
           <X size={22} strokeWidth={1.6} />
-        </span>
+        </button>
       </div>
 
       <div className="mcam-pagebar">
@@ -858,14 +973,17 @@ export function CanonVideoMenu({ scene }: { scene: SceneId }) {
             >
               <button
                 type="button"
-                className={`mcam-row ${isFocus ? "is-focused" : ""} ${isOpen ? "is-open" : ""}`}
+                className={`mcam-row ${isFocus ? "is-focused" : ""} ${isOpen ? "is-open" : ""} ${row.kind === "info" ? "is-info" : ""}`}
                 aria-expanded={row.kind === "choice" ? isOpen : undefined}
                 onClick={() => (row.kind === "toggle" ? toggleValue(row) : toggleRow(row))}
               >
                 <span className="mcam-row-main">
                   <span className="mcam-row-leading" aria-hidden="true" />
                   <span className="mcam-row-label">{row.label}</span>
-                  <span className={`mcam-row-value ${isToggleOn(row) ? "is-on" : ""}`}>
+                  <span
+                    className={`mcam-row-value ${isToggleOn(row) ? "is-on" : ""}`}
+                    style={!isFocus && GUIDE_HEX[values[row.id]] ? { color: GUIDE_HEX[values[row.id]] } : undefined}
+                  >
                     {displayValue(row)}
                   </span>
                   {row.kind === "choice" ? (
@@ -882,11 +1000,11 @@ export function CanonVideoMenu({ scene }: { scene: SceneId }) {
                     >
                       <i />
                     </span>
-                  ) : (
+                  ) : row.kind === "action" ? (
                     <span className="mcam-row-action-mark" aria-hidden="true">
                       ›
                     </span>
-                  )}
+                  ) : null}
                 </span>
               </button>
 
@@ -911,7 +1029,12 @@ export function CanonVideoMenu({ scene }: { scene: SceneId }) {
                           onClick={() => chooseValue(row, option.value)}
                         >
                           <span className="mcam-option-main">
-                            <span className="mcam-option-label">{option.label}</span>
+                            <span
+                              className="mcam-option-label"
+                              style={option.color ? { color: option.color } : undefined}
+                            >
+                              {option.label}
+                            </span>
                             {option.detail ? (
                               <span className="mcam-option-detail">{option.detail}</span>
                             ) : null}

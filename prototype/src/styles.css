@@ -6662,3 +6662,120 @@ input[type="range"]:disabled {
   border-bottom-color: rgba(255, 255, 255, 0.085);
   background: transparent;
 }
+
+/* ------------------------------------------------------------------ */
+/* RAW video simplification + Screen > Guides                          */
+/* ------------------------------------------------------------------ */
+.mcam-x {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  font: inherit;
+  cursor: pointer;
+}
+
+.mcam-x:hover {
+  color: #fff;
+}
+
+.mcam-full .mcam-row.is-info {
+  cursor: default;
+}
+
+.mcam-full .mcam-row.is-info .mcam-row-value {
+  color: #b9b9b9;
+}
+
+.mcam-full .mcam-row.is-info.is-focused .mcam-row-value {
+  color: #111;
+}
+
+/* Display-only composition aids, drawn above the live background but below
+   the menu chrome. They are never part of the recorded frame. */
+.mcam-guides {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.mcam-guides svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.mcam-guide rect {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+}
+
+.mcam-guide text {
+  fill: currentColor;
+  stroke: rgba(0, 0, 0, 0.82);
+  stroke-width: 3px;
+  paint-order: stroke fill;
+  font-family: "ML Roboto Condensed", "Helvetica Neue", Arial, sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.mcam-guide-grid path {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.68);
+  stroke-width: 1.2;
+}
+
+.mcam-guide-preview .mcam-live {
+  filter: saturate(0.78) brightness(0.68);
+}
+
+.mcam-guide-preview .mcam-scrim {
+  background: linear-gradient(180deg, rgba(8, 9, 10, 0.22), rgba(8, 9, 10, 0.04) 42%, rgba(8, 9, 10, 0.26));
+}
+
+.mcam-guide-preview-bar {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 42px;
+  padding: 0 16px;
+  box-sizing: border-box;
+  border-top: 1px solid rgba(255, 255, 255, 0.11);
+  background: rgba(12, 13, 14, 0.9);
+}
+
+.mcam-guide-preview-title {
+  color: #ededed;
+  font-size: 16px;
+}
+
+.mcam-guide-preview-note {
+  color: #a3a3a3;
+  font-size: 14px;
+}
+
+.mcam-guide-preview-back {
+  margin-left: auto;
+  padding: 4px 10px;
+  border: 1px solid #777;
+  border-radius: 3px;
+  background: rgba(20, 21, 23, 0.9);
+  color: #eee;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.mcam-guide-preview-back:hover {
+  border-color: #e76d00;
+  background: #1d1e20;
+}

@@ -16,8 +16,9 @@ review.
 ## Video-only Canon menu (default)
 
 `src/components/CanonVideoMenu.tsx` is the complete video-only menu map:
-seven icon tabs, 14 pages and 83 rows collected from the installed 70D
-ML tree (80 always shown, plus 3 card-benchmark actions when Benchmarks is ON). See **[VIDEO-MENU.md](VIDEO-MENU.md)** for the full source-to-tab
+seven icon tabs, 16 pages and 89 rows (86 shown by default, plus 3 card-benchmark
+actions when Benchmarks is ON). The RAW screen was simplified on top of
+ML's source rows; see the bullets below. See **[VIDEO-MENU.md](VIDEO-MENU.md)** for the full source-to-tab
 mapping, inclusion/exclusion rules and the remaining gaps.
 
 - **Exposure** — WB, ISO, shutter, aperture, Expo Lock/Presets, movie Auto ISO
@@ -39,6 +40,8 @@ mapping, inclusion/exclusion rules and the remaining gaps.
   user's saved `MENUS.CFG`: RAW video, Resolution, Aspect ratio, Data format,
   REC key, REC/STBY notify, Shutter fine-tuning, Global Draw, SD Frequency.
   Editing one here edits the source setting — it is the same live value.
+  The RAW shortcuts target the Advanced RAW page; the simple RAW page remains
+  four rows (RAW video, Frame rate, Frame, Quality).
 
 Click an icon tab to switch topic and a page number to switch that topic's page.
 Use the D-pad keys: ↑/↓ moves the cursor, Enter opens/applies, Esc backs out,

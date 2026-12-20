@@ -5,18 +5,53 @@ same orange Canon pattern as the R5C regular MENU reference: icon tabs, numbered
 pages, label/value rows, **direct toggles**, and one inline expanding accordion for
 choice rows. Stills-only menu groups are not copied into this structure.
 
+## RAW video / Screen guides redesign
+
+- **Recording → RAW VIDEO** is deliberately four rows: RAW video toggle,
+  Frame rate (24p/25p/30p only), read-only **Frame: Open gate3:2**, read-only
+  **Quality:14-bit lossless**. Output read-out is `1832 × 1222 · fps`.
+- **Recording → ADVANCED RAW** keeps ML's legacy Sensor Mode, Resolution
+  (13 widths incl.1832), Aspect ratio (18) and Data format (6) as overrides
+  for experiments. They are not on the simple page. My Menu shortcuts still
+  point at the same underlying values on the Advanced RAW page.
+- **Screen → GUIDES** (monitor-icon tab, renamed from Monitoring): 4:3 guide,
+  16:9 guide, 2.39:1 guide each have `OFF / Red / Yellow / Green / Blue`;
+  **3×3 grid** is a toggle. Colour labels/preview lines use those colours.
+- **Preview guides** shows the guides full-screen over the live background,
+  without menu chrome, with a "Screen only · never recorded" bar. Esc/Enter
+  returns. The top-right X also opens the preview.
+- The guide layer is display-only (viewfinder composition). The recorded
+  frame stays full open-gate1832×1222; crop later in post.
+- On the 70D ML raw framing preview can redraw slowly for tall frames. This
+  prototype uses a static mock preview; actual guide rendering should not go
+  through ML's slow preview substitution — see the note below.
+
+### Important70D preview-performance note
+
+`mlv_lite.c: raw_rec_should_preview()` makes `Preview=Auto` pick ML's
+"Framing" preview for a tall frame at full width: the condition
+`res_x*9 < res_y*16` is true for open gate3:2 (1832×1222). That ML preview
+substitution is the slow redraw. Choose **RAW video → Preview → Real-time**
+(not Auto/Framing) if you must have Canon preview while shooting RAW; it
+leaves Canon's preview in place. The guide controls above do not belong in
+that preview-render path. Safest on-set option is to let the external monitor
+draw its own OSD guides (zero camera work). A camera-side colour guide feature
+would have to be a separate static overlay layer and be measured on the70D
+before claiming it is fast; this is implemented in the React prototype only,
+not yet ported to LVGL/firmware.
+
 ## What it contains
 
-Seven tabs, 14 pages, 83 rows (80 always shown + 3 Benchmarks rows gated by the Benchmarks toggle). Paths below are relative to the firmware checkout
+Seven tabs, **16 pages, 89 rows** (86 shown by default + 3 Benchmarks rows gated by the Benchmarks toggle). The latest RAW/Screen redesign is described in the first two table rows and the **RAW video / Screen guides redesign** section below. Paths below are relative to the firmware checkout
 `/Volumes/External SSD/camera hacks/firmware/lvgl-videoos`.
 
 | Canon-style tab | Pages | Source in the current 70D ML tree |
 |---|---|---|
 | **Exposure** | Exposure · Auto ISO / Override · HDR video | `src/shoot.c` Expo rows: White Balance, ISO, Shutter, Aperture, Expo. Lock, Expo. Presets, movie Auto ISO limits, A-ISO smoothness. `src/movtweaks.c`: Expo. Override, Gradual Exposure, Ramping speed. `src/hdr.c`: HDR video, ISO A/B. |
 | **Look** | Image look | Canon Picture Style; `src/lv-img-engio.c` Movie/image fine-tuning: Vignetting, Black Level, Shutter fine-tuning. |
-| **Recording / Media Setup** | Format · Aux · MLV Advanced · Movie Tools | `modules/raw_video/mlv_lite` RAW video rows: Resolution (12 ML widths plus the saved 1832 fine value), Aspect ratio (18 ML choices), Data format (6 ML choices), Frame Rate, Preview, Pre-record, Rec trigger, H.264 proxy, Digital dolly, Card warm-up, Use SRM memory, Small hacks, Show graph, Sync beep, Show EDMAC, Playback. `src/movtweaks.c` + `src/lens.c` + `src/bitrate.c`: REC key, Allowed actions, Require long press, Movie Restart, REC/STBY notify, Force LiveView, Shutter Lock, Movie Logging, Time Indicator. |
+| **Recording / Media Setup** | **RAW VIDEO · ADVANCED RAW** · Aux · MLV Advanced · Movie Tools | `modules/raw_video/mlv_lite` RAW video rows: Resolution (12 ML widths plus the saved 1832 fine value), Aspect ratio (18 ML choices), Data format (6 ML choices), Frame Rate, Preview, Pre-record, Rec trigger, H.264 proxy, Digital dolly, Card warm-up, Use SRM memory, Small hacks, Show graph, Sync beep, Show EDMAC, Playback. `src/movtweaks.c` + `src/lens.c` + `src/bitrate.c`: REC key, Allowed actions, Require long press, Movie Restart, REC/STBY notify, Force LiveView, Shutter Lock, Movie Logging, Time Indicator. |
 | **Audio** | MLV Sound | `modules/raw_video/mlv_snd`: Enable sound, Sampling rate, Audio delay. |
-| **Monitoring** | Exposure aids · Scopes · Detail tuning | `src/zebra.c` Overlay rows: Global Draw, Zebras, Focus Peak, Magic Zoom, Ghost image, Level Indicator, False color, Histogram, Waveform, Spotmeter, Vectorscope, Cropmarks and the main detail choices. |
+| **Screen** | **GUIDES** · Exposure aids · Scopes · Detail tuning | New view-only guide layer: 4:3,16:9,2.39:1 (OFF or Red/Yellow/Green/Blue each) +3×3 grid; **Preview guides** action. The guide layer is a screen overlay, never recorded. `src/zebra.c` rows remain for the exposure aids. |
 | **Media & Playback** | Media | `modules/sd_clock/sd_uhs`: SD Frequency, Access Mode. `modules/bench/bench.c` Card Benchmarks behind a `Benchmarks` toggle: Quick R/W (1 min), Buffer R/W (5 min), Buffer write (inf); CF+SD is hidden on the single-slot 70D. `Playback` action from RAW video (`mlv_play`). |
 | **My Menu** | Shortcuts | ML star tab (`ICON_ML_MYMENU`). Nine live shortcuts mirror the video-relevant starred entries in the user's `MENUS.CFG`: RAW video, Resolution, Aspect ratio, Data format, REC key, REC/STBY notify, Shutter fine-tuning, Global Draw, SD Frequency. |
 
