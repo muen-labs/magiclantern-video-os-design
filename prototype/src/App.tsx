@@ -8,7 +8,7 @@ import { CanonVideoMenu } from "./components/CanonVideoMenu";
 import { Dashboard } from "./components/Dashboard";
 import { LiveView, SCENES } from "./components/LiveView";
 import { MenuModeStudy } from "./components/MenuModeStudy";
-import { MlNativeHud } from "./components/MlNativeHud";
+import { MlNativeHud, type VuMeterSize } from "./components/MlNativeHud";
 import { OverlaySheet } from "./components/OverlaySheet";
 import { RecordHud } from "./components/RecordHud";
 import { RecordPicker } from "./components/RecordPicker";
@@ -197,6 +197,7 @@ export default function App() {
   const [activeField, setActiveField] = useState<RecordField | null>(null);
   const [overlaySheetOpen, setOverlaySheetOpen] = useState(false);
   const [recording, setRecording] = useState(false);
+  const [vuSize, setVuSize] = useState<VuMeterSize>("standard");
   const [elapsedMs, setElapsedMs] = useState(0);
   const [sdConfirmOpen, setSdConfirmOpen] = useState(false);
   const [scale, setScale] = useState(1.25);
@@ -441,7 +442,7 @@ export default function App() {
               ) : workspace === "canon" ? (
                 <CanonQuickHud scene={scene} />
               ) : workspace === "capture" ? (
-                <MlNativeHud scene={scene} recording={recording} />
+                <MlNativeHud scene={scene} recording={recording} vuSize={vuSize} />
               ) : view === "record" ? (
                 <>
                   <LiveView
@@ -522,6 +523,20 @@ export default function App() {
                 >
                   RECORDING · PHOTO 02
                 </button>
+              </div>
+              <span className="mlc-state-label">VU SIZE</span>
+              <div className="scene-buttons" role="group" aria-label="Audio VU meter size">
+                {(["compact", "standard", "large"] as VuMeterSize[]).map((size) => (
+                  <button
+                    key={size}
+                    type="button"
+                    className={`scene-button ${vuSize === size ? "is-selected" : ""}`}
+                    aria-pressed={vuSize === size}
+                    onClick={() => setVuSize(size)}
+                  >
+                    {size === "compact" ? "S" : size === "standard" ? "M" : "L"}
+                  </button>
+                ))}
               </div>
             </div>
           ) : workspace === "concept" ? (

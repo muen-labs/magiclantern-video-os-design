@@ -2,9 +2,12 @@ import forest from "../assets/forest.jpg";
 import ridge from "../assets/ridge.jpg";
 import type { SceneId } from "../model";
 
+export type VuMeterSize = "compact" | "standard" | "large";
+
 interface MlNativeHudProps {
   scene: SceneId;
   recording: boolean;
+  vuSize?: VuMeterSize;
 }
 
 const SCENE_SRC: Record<SceneId, string> = { forest, ridge };
@@ -14,7 +17,7 @@ const SCENE_SRC: Record<SceneId, string> = { forest, ridge };
 // right, thin AF corner brackets, and one condensed status line at the foot.
 // Only the VU fill/peak colour is deliberately changed, to orange.
 
-export function MlNativeHud({ scene, recording }: MlNativeHudProps) {
+export function MlNativeHud({ scene, recording, vuSize = "standard" }: MlNativeHudProps) {
   const levels = recording
     ? [
         { label: "L INT", value: "−35", pct: 29 },
@@ -28,7 +31,7 @@ export function MlNativeHud({ scene, recording }: MlNativeHudProps) {
   const footer = ["Mv", "3x3", "24mm", "f/2.8", "N/A", "ISOA1600", "5000K", "22cm", "AF", "-1.0"];
 
   return (
-    <div className="mln-screen" data-recording={recording}>
+    <div className={`mln-screen mln-vu-${vuSize}`} data-recording={recording}>
       <div className="mln-image" style={{ backgroundImage: `url(${SCENE_SRC[scene]})` }} />
 
       <div className="mln-topbar">
@@ -44,14 +47,14 @@ export function MlNativeHud({ scene, recording }: MlNativeHudProps) {
           ))}
         </div>
 
-        <span className="mln-dots" aria-hidden="true">· · · · · ·</span>
+        <span className="mln-dots" aria-hidden="true">{Array.from({ length: 6 }, (_, index) => <i key={index} />)}</span>
 
         <div className="mln-top-status">
           <span className="mln-raw">RAW</span>
           <span>Alo</span>
           <span>26°C</span>
           <span>23.971</span>
-          <span className={`mln-timer ${recording ? "is-recording" : ""}`}>{recording ? "00:04" : "00:00"}</span>
+          <span className={`mln-timer ${recording ? "is-recording" : ""}`}>{recording ? <i className="mln-rec-dot" aria-hidden="true" /> : null}{recording ? "00:04" : "00:00"}</span>
         </div>
       </div>
 

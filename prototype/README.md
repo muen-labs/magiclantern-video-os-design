@@ -155,17 +155,19 @@ overlay; it is not part of the default screen.
 based on the user's native Magic Lantern HUD camera photo:
 
 - 720 × 480; dark top status strip with **two audio VU meters**, dot row,
-  green `RAW`, `Alo`, temperature, FPS and recording timer.
+  white `RAW`, `Alo`, temperature, FPS and recording timer.
 - Four white AF corner brackets over the unscaled live image.
 - Dark bottom status strip: movie mode, readout, lens, aperture, ISOA, WB,
   distance, AF and battery percentage.
 - **Audio VU meters are orange** by request: segmented orange fill, warm peak
-  marker and a faint glow. The rest of the native monochrome HUD is unchanged.
-- The two camera states remain switchable above the screen: RECORDING shows
-  green `00:04` and the lower recording levels; IDLE shows `00:00` and standby
-  levels.
+  marker and a faint glow. They have three live sizes above the screen:
+  `S` (compact), `M` (standard) and `L` (large), controlled with CSS vars.
+- The two camera states remain switchable above the screen: RECORDING shows a
+  **red dot + white 00:04 timecode** and the lower recording levels; IDLE
+  shows no dot, a dim 00:00 and standby levels. `RAW` is deliberately white,
+  not ML's green status colour.
 
-![ML HUD reconstruction with orange VU meters](screenshots/v16-03-ml-hud-orange-vu-closeup.png)
+![ML HUD reconstruction with orange VU meters and red-dot timecode](screenshots/v17-02-ml-hud-red-dot-orange-vu-closeup.png)
 
 `src/components/MlLiveViewCapture.tsx` is retained as the older EOS M card-HUD
 study; it is no longer the active CAMERA 1:1 component. Its geometry notes:
