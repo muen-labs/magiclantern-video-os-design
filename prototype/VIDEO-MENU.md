@@ -30,7 +30,9 @@ Seven tabs, 14 pages, 78 rows. Paths below are relative to the firmware checkout
   The menu is a single vertical column; the active option carries a green
   rounded indicator (not an orange fill). Choose a value and the menu collapses.
 - While a choice is open, **all other rows on the page are hidden** and only
-  the active field remains, as on the R5C. The parent row has no helper line.
+  the active field remains, as on the R5C. The parent row has no inline helper.
+- ML-style helper text lives in the **bottom help bar**: it shows the help for
+  the focused row (or the open choice) and turns amber for warnings.
 - The selected option is marked by the simplified menu's **rounded vertical
   green indicator placed just outside the dropdown's orange left border**.
   Option descriptions sit **inline to the right of the option label** at
@@ -40,10 +42,10 @@ Seven tabs, 14 pages, 78 rows. Paths below are relative to the firmware checkout
   menu is open.
 - The top tab icons are: video (Exposure), custom CP (Look), film
   (Recording / Media), volume-2 (Audio), tv-minimal (Monitoring), a custom
-  SD-card glyph (Media & Playback), and the star for My Menu shortcuts.
+  SD-card glyph (Media & Playback; rounded card, diagonal corner, three pins), and the star for My Menu shortcuts.
 - **Action rows** execute on click. Playback is the example.
-- **Tab icon** chooses the camera area; the active page number is an orange
-  block and switches pages within it.
+- **Tab icon** chooses the camera area; the active page number is white with a
+  short orange underline and switches pages within it.
 - **Orange** is the brand colour: active icon tab, active page number, focused
   row outline, dropdown outline and switch ON state.
 - Black translucent layout sits over the dimmed LiveView image.

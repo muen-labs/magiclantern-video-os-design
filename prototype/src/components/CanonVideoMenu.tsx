@@ -488,44 +488,16 @@ function SdCardIcon() {
       height="21"
       fill="none"
       stroke="currentColor"
-      strokeWidth="1.65"
+      strokeWidth="1.7"
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
     >
-      <path d="M8 2.6h11.4v18.8H4.6V6.8L8 2.6Z" />
-      <path d="M8.2 6.6v4.4M11.3 6.6v4.4M14.4 6.6v4.4M17.5 6.6v4.4" />
-      <path d="M7.7 15h2.6M13.2 15h2.6" />
+      <path d="M9 3h9.5A2.5 2.5 0 0 1 21 5.5v13a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 18.5V8.1c0-.5.2-1 .6-1.4l3.8-3.3A2 2 0 0 1 9 3Z" />
+      <path d="M7.2 10.6v3.6M11.8 8.2v6.8M16.4 8.2v6.8" />
     </svg>
   );
 }
-
-// ML's My Menu is a star-icon page of starred entries; entries keep the same
-// values as their source row. These shortcuts mirror the video-relevant
-// entries in the user's saved MENUS.CFG.
-const SHORTCUT_SOURCES: Array<[VideoTabId, number, string]> = [
-  ["record", 0, "rawVideo"],
-  ["record", 0, "sensor"],
-  ["record", 0, "fps"],
-  ["record", 0, "dataFormat"],
-  ["record", 3, "recKey"],
-  ["record", 3, "recNotify"],
-  ["look", 0, "shutterFineTune"],
-  ["monitor", 0, "globalDraw"],
-  ["media", 0, "sdFrequency"],
-];
-
-const myMenuRows = SHORTCUT_SOURCES.flatMap(([tabId, pageIndex, rowId]) => {
-  const source = TABS.find((item) => item.id === tabId)?.pages[pageIndex].rows.find((row) => row.id === rowId);
-  return source ? [{ ...source }] : [];
-});
-
-TABS.push({
-  id: "mymenu",
-  title: "My Menu",
-  help: "Live shortcuts. These mirror the starred setting pages; change a value here and it changes the source setting.",
-  pages: [{ label: "SHORTCUTS", rows: myMenuRows }],
-});
 
 const TAB_ICON: Record<VideoTabId, ReactNode> = {
   exposure: <Video size={20} strokeWidth={1.7} />,
@@ -677,6 +649,12 @@ export function CanonVideoMenu({ scene }: { scene: SceneId }) {
           ? "1832 × 1221"
           : "1620 × 1215";
 
+  const focusedDef = currentPage.rows.find((row) => row.id === focusRow);
+  const bottomHelp =
+    note ||
+    (openRow ? currentPage.rows.find((row) => row.id === openRow)?.help : focusedDef?.help) ||
+    tab.help;
+
   const displayValue = (row: VideoRowDef) => {
     if (row.id === "sensor") {
       return values.sensor === "full"
@@ -820,7 +798,7 @@ export function CanonVideoMenu({ scene }: { scene: SceneId }) {
       </div>
 
       <div className="mcam-bottom" aria-live="polite">
-        <span className={`mcam-hint ${note ? "is-warning" : ""}`}>{note}</span>
+        <span className={`mcam-hint ${note ? "is-warning" : ""}`}>{bottomHelp}</span>
         <span className="mcam-output">
           {resolution} · {values.fps}p
         </span>
