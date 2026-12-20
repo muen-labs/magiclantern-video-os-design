@@ -1,0 +1,830 @@
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { ChevronDown, Film, Star, TvMinimal, Video, Volume2, X } from "lucide-react";
+import { SCENES } from "./LiveView";
+import type { SceneId } from "../model";
+
+/* ------------------------------------------------------------------ */
+/* 70D video-only menu in the shape of Canon's regular MENU.           */
+/* The video settings below are collected from the installed ML tree.  */
+/* Stills-only menus (Shoot, trap focus, ETTR, silent, timelapse...)   */
+/* are deliberately not represented here.                              */
+/* ------------------------------------------------------------------ */
+
+type VideoTabId = "exposure" | "look" | "record" | "audio" | "monitor" | "media" | "mymenu";
+type RowKind = "toggle" | "choice" | "action";
+
+interface VideoRowDef {
+  id: string;
+  label: string;
+  kind: RowKind;
+  options?: string[];
+  help: string;
+}
+
+interface VideoPageDef {
+  label: string;
+  rows: VideoRowDef[];
+}
+
+interface VideoTabDef {
+  id: VideoTabId;
+  title: string;
+  help: string;
+  pages: VideoPageDef[];
+}
+
+interface DisplayChoice {
+  value: string;
+  label: string;
+  detail?: string;
+  locked?: boolean;
+}
+
+// Unverified sensor modes are omitted from the menu by default. Append
+// ?experimental=1 to the prototype URL to reveal them for testing.
+const SHOW_UNVERIFIED_SENSOR_MODES =
+  typeof window !== "undefined" &&
+  new URLSearchParams(window.location.search).get("experimental") === "1";
+
+const PRE_RECORD = ["OFF", "1 second", "2 seconds", "3 seconds", "4 seconds", "5 seconds", "6 seconds", "7 seconds", "8 seconds", "9 seconds", "10 seconds"];
+const REC_TRIGGERS = ["OFF", "Half-shutter: start/pause", "Half-shutter: hold", "Half-shutter: pre only"];
+
+const INITIAL_VALUES: Record<string, string> = {
+  rawVideo: "ON",
+  sensor: "full",
+  aspect: "3:2",
+  fps: "24",
+  dataFormat: "14-bit lossless",
+  preview: "Real-time",
+  preRecord: "OFF",
+  recTrigger: "OFF",
+  h264Proxy: "OFF",
+  digitalDolly: "OFF",
+  cardWarmUp: "OFF",
+  useSrm: "OFF",
+  smallHacks: "OFF",
+  showGraph: "OFF",
+  syncBeep: "OFF",
+  showEdmac: "OFF",
+
+  recKey: "OFF",
+  longPress: "OFF",
+  recKeyAction: "Start/Stop",
+  movieRestart: "OFF",
+  recNotify: "OFF",
+  forceLiveView: "OFF",
+  shutterLock: "OFF",
+  movieLogging: "OFF",
+  timeIndicator: "OFF",
+
+  whiteBalance: "5600 K",
+  iso: "Auto",
+  shutter: "180.00°",
+  aperture: "f/2.8",
+  expoLock: "OFF",
+  expoPresets: "OFF",
+  minMovieAutoIso: "100",
+  maxMovieAutoIso: "6400",
+  aIsoSmoothness: "8",
+  expoOverride: "OFF",
+  gradualExposure: "OFF",
+  rampingSpeed: "1 EV / 32 frames",
+  hdrVideo: "OFF",
+  hdrIsoA: "100",
+  hdrIsoB: "800",
+
+  pictureStyle: "Standard",
+  vignetting: "OFF",
+  blackLevel: "0",
+  shutterFineTune: "OFF",
+
+  soundEnabled: "ON",
+  sampleRate: "48kHz",
+  audioDelay: "0",
+
+  globalDraw: "ON, all modes",
+  zebras: "OFF",
+  focusPeak: "OFF",
+  magicZoom: "OFF",
+  ghostImage: "OFF",
+  levelIndicator: "OFF",
+  falseColor: "OFF",
+  histogram: "OFF",
+  waveform: "OFF",
+  vectorscope: "OFF",
+  spotmeter: "OFF",
+  cropmarks: "OFF",
+  zebraOver: "95%",
+  zebraUnder: "OFF",
+  zebraColorSpace: "Luma",
+  zebraWhenRecording: "Hide",
+  focusPeakThreshold: "5%",
+  waveformSize: "Small",
+  histogramType: "YUV-based, Luma",
+
+  playback: "Last clip",
+  sdFrequency: "160MHz",
+  accessMode: "SDR104",
+};
+
+const TABS: VideoTabDef[] = [
+  {
+    id: "exposure",
+    title: "Exposure",
+    help: "Exposure and WB. Stills-only bracketing, bulb timer and metering menus are omitted.",
+    pages: [
+      {
+        label: "EXPOSURE",
+        rows: [
+          {
+            id: "whiteBalance",
+            label: "White Balance",
+            kind: "choice",
+            options: ["5600 K", "Daylight", "Cloudy", "Shade", "Tungsten", "Fluorescent"],
+            help: "Video white balance — Kelvin or Canon preset.",
+          },
+          {
+            id: "iso",
+            label: "ISO",
+            kind: "choice",
+            options: ["Auto", "100", "200", "400", "800", "1600", "3200", "6400", "12800"],
+            help: "Manual ISO or Auto ISO in movie mode.",
+          },
+          {
+            id: "shutter",
+            label: "Shutter",
+            kind: "choice",
+            options: ["180.00°", "90.00°", "45.00°", "270.00°", "360.00°"],
+            help: "Shutter angle; 180° is the normal movie starting point.",
+          },
+          {
+            id: "aperture",
+            label: "Aperture",
+            kind: "choice",
+            options: ["f/1.4", "f/2.8", "f/4", "f/5.6", "f/8", "f/11", "f/16"],
+            help: "Lens aperture used while recording.",
+          },
+          { id: "expoLock", label: "Expo. Lock", kind: "toggle", help: "Lock the exposure relationship in manual mode." },
+          {
+            id: "expoPresets",
+            label: "Expo. Presets",
+            kind: "choice",
+            options: ["OFF", "Preset A", "Preset B"],
+            help: "Toggle between two exposure presets: ISO, shutter, aperture, Kelvin.",
+          },
+        ],
+      },
+      {
+        label: "AUTO ISO / OVERRIDE",
+        rows: [
+          {
+            id: "minMovieAutoIso",
+            label: "Min Movie AutoISO",
+            kind: "choice",
+            options: ["100", "200", "400", "800", "1600", "3200"],
+            help: "Lowest ISO Auto ISO may choose while recording.",
+          },
+          {
+            id: "maxMovieAutoIso",
+            label: "Max Movie AutoISO",
+            kind: "choice",
+            options: ["800", "1600", "3200", "6400", "12800"],
+            help: "Highest ISO Auto ISO may choose while recording.",
+          },
+          {
+            id: "aIsoSmoothness",
+            label: "A-ISO smoothness",
+            kind: "choice",
+            options: ["1", "2", "4", "8", "16", "30"],
+            help: "How smoothly Auto ISO transitions between values.",
+          },
+          { id: "expoOverride", label: "Expo. Override", kind: "toggle", help: "Low-level manual exposure controls, bypassing Canon limits." },
+          { id: "gradualExposure", label: "Gradual Exposure", kind: "toggle", help: "Smooth exposure changes by ramping ISO, shutter and aperture." },
+          {
+            id: "rampingSpeed",
+            label: "Ramping speed",
+            kind: "choice",
+            options: ["1 EV / 8 frames", "1 EV / 16 frames", "1 EV / 32 frames", "1 EV / 64 frames", "1 EV / 128 frames", "1 EV / 256 frames", "1 EV / 512 frames"],
+            help: "How quickly Gradual Exposure transitions between values.",
+          },
+        ],
+      },
+      {
+        label: "HDR VIDEO",
+        rows: [
+          { id: "hdrVideo", label: "HDR video", kind: "toggle", help: "Record two alternating ISOs for higher highlight detail. Experimental." },
+          {
+            id: "hdrIsoA",
+            label: "ISO A",
+            kind: "choice",
+            options: ["100", "200", "400", "800", "1600", "3200"],
+            help: "First exposure of the HDR pair.",
+          },
+          {
+            id: "hdrIsoB",
+            label: "ISO B",
+            kind: "choice",
+            options: ["100", "200", "400", "800", "1600", "3200"],
+            help: "Second exposure of the HDR pair.",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "look",
+    title: "Look",
+    help: "Image look controls that also reach video. Still shooting modes are not listed.",
+    pages: [
+      {
+        label: "IMAGE LOOK",
+        rows: [
+          {
+            id: "pictureStyle",
+            label: "Picture Style",
+            kind: "choice",
+            options: ["Standard", "Portrait", "Landscape", "Neutral", "Faithful", "Monochrome", "User Def. 1"],
+            help: "Canon picture style applied to movie recording.",
+          },
+          { id: "vignetting", label: "Vignetting", kind: "toggle", help: "Vignetting correction or a stylistic vignette." },
+          {
+            id: "blackLevel",
+            label: "Black level",
+            kind: "choice",
+            options: ["-2", "-1", "0", "1", "2"],
+            help: "Subtle DIGIC black-level fine-tuning; 0 is neutral.",
+          },
+          { id: "shutterFineTune", label: "Shutter fine-tuning", kind: "toggle", help: "Sub-frame shutter timing fine-tuning." },
+        ],
+      },
+    ],
+  },
+  {
+    id: "record",
+    title: "Recording / Media Setup",
+    help: "Page 1: format. Page 2: aux. Page 3: MLV advanced. Page 4: movie tools.",
+    pages: [
+      {
+        label: "FORMAT",
+        rows: [
+          { id: "rawVideo", label: "RAW video", kind: "toggle", help: "Enable MLV recording. Requires LiveView and Movie mode." },
+          { id: "sensor", label: "Sensor Mode", kind: "choice", help: "Choose the sensor readout. FULL WIDTH is the tested 3×3 mode." },
+          { id: "aspect", label: "Frame", kind: "choice", help: "Delivery frame shape. 60p is available only at 16:9." },
+          { id: "fps", label: "Frame Rate", kind: "choice", help: "24/25/30 use the normal readout; 60p is 16:9 line-skipped." },
+          {
+            id: "dataFormat",
+            label: "Data format",
+            kind: "choice",
+            options: ["14-bit lossless", "12-bit lossless", "14-bit", "12-bit", "10-bit", "11...8-bit lossless"],
+            help: "MLV bit depth and compression. 14-bit lossless is the default recommendation.",
+          },
+        ],
+      },
+      {
+        label: "AUX",
+        rows: [
+          {
+            id: "preview",
+            label: "Preview",
+            kind: "choice",
+            options: ["Real-time", "Auto", "Framing", "Frozen LV"],
+            help: "Real-time is fast; Framing has correct geometry but is slow.",
+          },
+          {
+            id: "preRecord",
+            label: "Pre-record",
+            kind: "choice",
+            options: PRE_RECORD,
+            help: "Keep up to 10 seconds of frames in memory before pressing REC.",
+          },
+          {
+            id: "recTrigger",
+            label: "Rec trigger",
+            kind: "choice",
+            options: REC_TRIGGERS,
+            help: "Start, pause or pre-record with the shutter button.",
+          },
+          { id: "h264Proxy", label: "H.264 proxy", kind: "toggle", help: "Record an H.264 proxy alongside MLV." },
+          { id: "digitalDolly", label: "Digital dolly", kind: "toggle", help: "Use the joystick to move the recording window during a take." },
+        ],
+      },
+      {
+        label: "MLV ADVANCED",
+        rows: [
+          {
+            id: "cardWarmUp",
+            label: "Card warm-up",
+            kind: "choice",
+            options: ["OFF", "16 MB", "32 MB", "64 MB", "128 MB", "256 MB", "512 MB", "1 GB"],
+            help: "Write a large file at camera start-up to warm the card.",
+          },
+          { id: "useSrm", label: "Use SRM memory", kind: "toggle", help: "Allocate additional MLV buffers from Canon's SRM memory." },
+          { id: "smallHacks", label: "Small hacks", kind: "toggle", help: "Slow the Canon GUI, disable auto exposure and white balance." },
+          {
+            id: "showGraph",
+            label: "Show graph",
+            kind: "choice",
+            options: ["OFF", "Buffers", "Buffer usage"],
+            help: "Buffer-usage graph and expected remaining frames.",
+          },
+          { id: "syncBeep", label: "Sync beep", kind: "toggle", help: "Beep at recording start for easier sync." },
+          { id: "showEdmac", label: "Show EDMAC", kind: "toggle", help: "Diagnostic plot of RAW memory read/write pointers." },
+        ],
+      },
+      {
+        label: "MOVIE TOOLS",
+        rows: [
+          { id: "recKey", label: "REC key", kind: "choice", options: ["OFF", "HalfShutter"], help: "Start recording from a wired remote's half-shutter." },
+          { id: "longPress", label: "Require long press", kind: "toggle", help: "Hold the half-shutter for one second to start recording." },
+          { id: "recKeyAction", label: "Allowed actions", kind: "choice", options: ["Start/Stop", "Start only", "Stop only"], help: "Which recording actions the half-shutter is allowed to do." },
+          { id: "movieRestart", label: "Movie Restart", kind: "toggle", help: "Auto-restart movie recording if Canon stops unexpectedly." },
+          { id: "recNotify", label: "REC/STBY notify", kind: "choice", options: ["OFF", "Red Crossout", "REC/STBY", "Blue LED"], help: "Visual recording / standby notification." },
+          { id: "forceLiveView", label: "Force LiveView", kind: "choice", options: ["OFF", "Start & CPUlens", "Always"], help: "Keep LiveView available with manual lenses and after lens swaps." },
+          { id: "shutterLock", label: "Shutter Lock", kind: "toggle", help: "Lock shutter speed in movie mode so it cannot change by accident." },
+          { id: "movieLogging", label: "Movie Logging", kind: "toggle", help: "Save per-clip metadata in an .LOG file." },
+          { id: "timeIndicator", label: "Time Indicator", kind: "choice", options: ["OFF", "Elapsed", "Remain.Card", "Remain.4GB"], help: "Recording time readout on screen." },
+        ],
+      },
+    ],
+  },
+  {
+    id: "audio",
+    title: "Audio",
+    help: "MLV sound recording. Analog gain, AGC, wind filter, mic power and headphone controls belong to Canon's menu on 70D.",
+    pages: [
+      {
+        label: "MLV SOUND",
+        rows: [
+          { id: "soundEnabled", label: "Enable sound", kind: "toggle", help: "Record sound into the MLV file with mlv_snd." },
+          {
+            id: "sampleRate",
+            label: "Sampling rate",
+            kind: "choice",
+            options: ["48kHz", "44.1kHz", "22kHz", "11kHz", "8kHz"],
+            help: "MLV audio sample rate.",
+          },
+          {
+            id: "audioDelay",
+            label: "Audio delay",
+            kind: "choice",
+            options: ["0", "1", "2", "4", "8", "16", "32"],
+            help: "Delay audio by this many frames (experimental).",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "monitor",
+    title: "Monitoring",
+    help: "3 pages: exposure aids, scopes, detail tuning. Orange switches flip on click.",
+    pages: [
+      {
+        label: "EXPOSURE AIDS",
+        rows: [
+          { id: "globalDraw", label: "Global Draw", kind: "choice", options: ["ON, all modes", "LiveView", "QuickReview", "OFF"], help: "Master ML overlay switch. OFF hides all ML graphics." },
+          { id: "zebras", label: "Zebras", kind: "toggle", help: "Stripe overexposed and underexposed areas." },
+          { id: "focusPeak", label: "Focus Peak", kind: "toggle", help: "Highlight in-focus edges." },
+          { id: "magicZoom", label: "Magic Zoom", kind: "toggle", help: "Magnified focus inset drawn from the video stream." },
+          { id: "ghostImage", label: "Ghost image", kind: "toggle", help: "Blend a previous frame over LiveView for framing." },
+          { id: "levelIndicator", label: "Level Indicator", kind: "toggle", help: "Electronic horizon in LiveView." },
+        ],
+      },
+      {
+        label: "SCOPES",
+        rows: [
+          { id: "falseColor", label: "False color", kind: "toggle", help: "Exposure map with false colours." },
+          { id: "histogram", label: "Histogram", kind: "toggle", help: "Brightness distribution of the image." },
+          { id: "waveform", label: "Waveform", kind: "toggle", help: "Overall brightness waveform (video monitoring)." },
+          { id: "vectorscope", label: "Vectorscope", kind: "toggle", help: "Chroma and saturation scope." },
+          { id: "spotmeter", label: "Spotmeter", kind: "toggle", help: "Meter a small spot against middle grey." },
+          { id: "cropmarks", label: "Cropmarks", kind: "toggle", help: "Framing guides for the chosen delivery ratio." },
+        ],
+      },
+      {
+        label: "DETAIL TUNING",
+        rows: [
+          {
+            id: "zebraOver",
+            label: "Overexposure",
+            kind: "choice",
+            options: ["70%", "80%", "90%", "95%", "100%"],
+            help: "Zebra overexposure threshold.",
+          },
+          {
+            id: "zebraUnder",
+            label: "Underexposure",
+            kind: "choice",
+            options: ["OFF", "5%", "10%", "15%", "20%"],
+            help: "Zebra underexposure threshold.",
+          },
+          {
+            id: "zebraColorSpace",
+            label: "Zebra Color Space",
+            kind: "choice",
+            options: ["Luma", "RGB", "Luma Fast"],
+            help: "Luma stripes or channel-aware RGB stripes.",
+          },
+          { id: "zebraWhenRecording", label: "When recording", kind: "choice", options: ["Hide", "Show"], help: "Hide or show zebras while recording." },
+          {
+            id: "focusPeakThreshold",
+            label: "Focus Peak threshold",
+            kind: "choice",
+            options: ["5%", "10%", "20%", "30%", "50%"],
+            help: "Higher threshold shows only stronger focus edges.",
+          },
+          {
+            id: "waveformSize",
+            label: "Waveform Size",
+            kind: "choice",
+            options: ["Small", "Large", "FullScreen"],
+            help: "Size of the waveform overlay.",
+          },
+          {
+            id: "histogramType",
+            label: "Histogram type",
+            kind: "choice",
+            options: ["YUV-based, Luma", "YUV-based, RGB", "RAW-based (RGB)", "RAW HistoBar (MAX)"],
+            help: "YUV-based or RAW-based histogram.",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "media",
+    title: "Media & Playback",
+    help: "Media controls used by movie recording. File Manager, module loaders and debug tools are outside this video menu.",
+    pages: [
+      {
+        label: "MEDIA",
+        rows: [
+          { id: "playback", label: "Playback", kind: "action", help: "Play the last raw video clip with mlv_play." },
+          {
+            id: "sdFrequency",
+            label: "SD Frequency",
+            kind: "choice",
+            options: ["OFF", "160MHz", "192MHz", "240MHz"],
+            help: "SD overclock. Restart the camera to apply.",
+          },
+          {
+            id: "accessMode",
+            label: "Access Mode",
+            kind: "choice",
+            options: ["SDR50", "SDR104"],
+            help: "SDR104 is needed above 100 MHz. Some cards prefer SDR50.",
+          },
+        ],
+      },
+    ],
+  },
+];
+
+function SdCardIcon() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      width="21"
+      height="21"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.65"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M8 2.6h11.4v18.8H4.6V6.8L8 2.6Z" />
+      <path d="M8.2 6.6v4.4M11.3 6.6v4.4M14.4 6.6v4.4M17.5 6.6v4.4" />
+      <path d="M7.7 15h2.6M13.2 15h2.6" />
+    </svg>
+  );
+}
+
+// ML's My Menu is a star-icon page of starred entries; entries keep the same
+// values as their source row. These shortcuts mirror the video-relevant
+// entries in the user's saved MENUS.CFG.
+const SHORTCUT_SOURCES: Array<[VideoTabId, number, string]> = [
+  ["record", 0, "rawVideo"],
+  ["record", 0, "sensor"],
+  ["record", 0, "fps"],
+  ["record", 0, "dataFormat"],
+  ["record", 3, "recKey"],
+  ["record", 3, "recNotify"],
+  ["look", 0, "shutterFineTune"],
+  ["monitor", 0, "globalDraw"],
+  ["media", 0, "sdFrequency"],
+];
+
+const myMenuRows = SHORTCUT_SOURCES.flatMap(([tabId, pageIndex, rowId]) => {
+  const source = TABS.find((item) => item.id === tabId)?.pages[pageIndex].rows.find((row) => row.id === rowId);
+  return source ? [{ ...source }] : [];
+});
+
+TABS.push({
+  id: "mymenu",
+  title: "My Menu",
+  help: "Live shortcuts. These mirror the starred setting pages; change a value here and it changes the source setting.",
+  pages: [{ label: "SHORTCUTS", rows: myMenuRows }],
+});
+
+const TAB_ICON: Record<VideoTabId, ReactNode> = {
+  exposure: <Video size={20} strokeWidth={1.7} />,
+  look: <span className="mcam-cp-mark">CP</span>,
+  record: <Film size={20} strokeWidth={1.7} />,
+  audio: <Volume2 size={20} strokeWidth={1.7} />,
+  monitor: <TvMinimal size={21} strokeWidth={1.7} />,
+  media: <SdCardIcon />,
+  mymenu: <Star size={19} strokeWidth={1.7} />,
+};
+
+function optionsFor(row: VideoRowDef, values: Record<string, string>): DisplayChoice[] {
+  if (row.id === "sensor") {
+    const modes: DisplayChoice[] = [
+      { value: "full", label: "FULL WIDTH", detail: "3×3 · standard video field of view" },
+      { value: "crop", label: "1:1 CROP · 3×", detail: "requires crop_new", locked: true },
+      { value: "anamorphic", label: "1×3 ANAMORPHIC", detail: "read all lines · bin 3 cols · requires crop_new", locked: true },
+    ];
+    return SHOW_UNVERIFIED_SENSOR_MODES ? modes : modes.filter((mode) => !mode.locked);
+  }
+  if (row.id === "aspect") {
+    return ["16:9", "3:2", "4:3"].map((value) => ({ value, label: value }));
+  }
+  if (row.id === "fps") {
+    return ["24", "25", "30", "60"].map((value) => ({
+      value,
+      label: `${value}p`,
+      locked: value === "60" && values.aspect !== "16:9",
+    }));
+  }
+  if (row.id === "dataFormat") {
+    return ["14-bit lossless", "12-bit lossless", "14-bit", "12-bit", "10-bit", "11...8-bit lossless"].map((value) => ({ value, label: value }));
+  }
+  if (row.id === "recTrigger") {
+    return REC_TRIGGERS.map((value) => ({ value, label: value }));
+  }
+  if (row.id === "preRecord") {
+    return PRE_RECORD.map((value) => ({ value, label: value }));
+  }
+  return (row.options ?? []).map((value) => ({ value, label: value }));
+}
+
+export function CanonVideoMenu({ scene }: { scene: SceneId }) {
+  const [values, setValues] = useState<Record<string, string>>({ ...INITIAL_VALUES });
+  const [tabId, setTabId] = useState<VideoTabId>("record");
+  const [page, setPage] = useState(0);
+  const [focusRow, setFocusRow] = useState("sensor");
+  const [openRow, setOpenRow] = useState<string | null>("sensor");
+  const [note, setNote] = useState("");
+  const listRef = useRef<HTMLDivElement>(null);
+
+  const tab = TABS.find((item) => item.id === tabId) ?? TABS[2];
+  const currentPage = tab.pages[page] ?? tab.pages[0];
+
+  useEffect(() => {
+    listRef.current?.scrollTo({ top: 0, left: 0 });
+  }, [tabId, page]);
+
+  const chooseTab = (next: VideoTabId) => {
+    const nextTab = TABS.find((item) => item.id === next);
+    if (!nextTab) return;
+    setTabId(next);
+    setPage(0);
+    setOpenRow(null);
+    setFocusRow(nextTab.pages[0].rows[0].id);
+    setNote("");
+  };
+
+  const choosePage = (next: number) => {
+    setPage(next);
+    setOpenRow(null);
+    setFocusRow(tab.pages[next].rows[0].id);
+    setNote("");
+  };
+
+  const toggleRow = (row: VideoRowDef) => {
+    setFocusRow(row.id);
+    setNote("");
+    if (row.kind === "action") {
+      setOpenRow(null);
+      setNote(row.help);
+      return;
+    }
+    setOpenRow((current) => (current === row.id ? null : row.id));
+  };
+
+  const chooseValue = (row: VideoRowDef, value: string) => {
+    if (row.id === "sensor") {
+      if (value === "crop") {
+        setNote("1:1 CROP is not verified in this build. It needs the experimental crop_rec path.");
+        return;
+      }
+      if (value === "anamorphic") {
+        setNote("1×3 is anamorphic — read every line, bin 3 columns. Needs crop_new; not in this build.");
+        return;
+      }
+      setValues((current) => ({ ...current, sensor: value }));
+      setOpenRow(null);
+      setNote("");
+      return;
+    }
+    if (row.id === "aspect") {
+      const fallback = values.fps === "60" && value !== "16:9";
+      setValues((current) => ({ ...current, aspect: value, fps: fallback ? "24" : current.fps }));
+      setOpenRow(null);
+      setNote(fallback ? "60p is 16:9 only. Switched to 24p." : "");
+      return;
+    }
+    if (row.id === "fps") {
+      if (value === "60" && values.aspect !== "16:9") {
+        setNote("60p is only available as 16:9 line-skipped raw.");
+        return;
+      }
+      setValues((current) => ({ ...current, fps: value }));
+      setOpenRow(null);
+      setNote("");
+      return;
+    }
+    setValues((current) => ({ ...current, [row.id]: value }));
+    setOpenRow(null);
+    setNote("");
+  };
+
+  const toggleValue = (row: VideoRowDef) => {
+    setFocusRow(row.id);
+    setValues((current) => ({ ...current, [row.id]: current[row.id] === "ON" ? "OFF" : "ON" }));
+    setOpenRow(null);
+    setNote("");
+  };
+
+  const resolution =
+    values.sensor === "full"
+      ? values.aspect === "16:9"
+        ? values.fps === "60"
+          ? "1832 × 616"
+          : values.fps === "30"
+            ? "1600 × 900"
+            : "1832 × 1024"
+        : values.aspect === "3:2"
+          ? values.fps === "30"
+            ? "1600 × 1067"
+            : "1832 × 1221"
+          : values.fps === "30"
+            ? "1600 × 1200"
+            : "1620 × 1215"
+      : values.aspect === "16:9"
+        ? "1832 × 1024"
+        : values.aspect === "3:2"
+          ? "1832 × 1221"
+          : "1620 × 1215";
+
+  const displayValue = (row: VideoRowDef) => {
+    if (row.id === "sensor") {
+      return values.sensor === "full"
+        ? "FULL WIDTH"
+        : values.sensor === "crop"
+          ? "1:1 CROP · 3×"
+          : "1×3 ANAMORPHIC";
+    }
+    if (row.id === "fps") return `${values.fps}p`;
+    return values[row.id];
+  };
+
+  const isToggleOn = (row: VideoRowDef) => row.kind === "toggle" && values[row.id] === "ON";
+
+  return (
+    <div className="mms-screen mcam-screen mcam-full">
+      <div className="mcam-live" style={{ backgroundImage: `url(${SCENES[scene].src})` }} aria-hidden="true" />
+      <div className="mcam-scrim" aria-hidden="true" />
+
+      <div className="mcam-tabs" role="tablist" aria-label="Video settings tabs">
+        {TABS.map((item) => (
+          <button
+            key={item.id}
+            type="button"
+            role="tab"
+            aria-selected={item.id === tabId}
+            aria-label={`${item.title} settings`}
+            title={item.title}
+            className={`mcam-tab ${item.id === tabId ? "is-active" : ""}`}
+            onClick={() => chooseTab(item.id)}
+          >
+            {TAB_ICON[item.id]}
+          </button>
+        ))}
+        <span className="mcam-x" aria-hidden="true">
+          <X size={22} strokeWidth={1.6} />
+        </span>
+      </div>
+
+      <div className="mcam-pagebar">
+        <div className="mcam-pages" role="tablist" aria-label={`${tab.title} pages`}>
+          {tab.pages.map((item, index) => (
+            <button
+              key={item.label}
+              type="button"
+              role="tab"
+              aria-selected={page === index}
+              title={item.label}
+              aria-label={`Page ${index + 1}: ${item.label}`}
+              className={`mcam-page ${page === index ? "is-active" : ""}`}
+              onClick={() => choosePage(index)}
+            >
+              {index + 1}
+            </button>
+          ))}
+        </div>
+        <span className="mcam-page-title">{tab.title}</span>
+      </div>
+
+      <div
+        className={`mcam-list mcam-list--full ${openRow ? "is-active" : ""}`}
+        ref={listRef}
+      >
+        {currentPage.rows.map((row) => {
+          const isOpen = openRow === row.id;
+          const isChoiceOpen = isOpen && row.kind === "choice";
+          const isFocus = focusRow === row.id;
+          return (
+            <div
+              className={`mcam-field ${isFocus ? "is-focused" : ""} ${isOpen ? "is-open" : ""}`}
+              key={row.id}
+            >
+              <button
+                type="button"
+                className={`mcam-row ${isFocus ? "is-focused" : ""} ${isOpen ? "is-open" : ""}`}
+                aria-expanded={row.kind === "choice" ? isOpen : undefined}
+                onClick={() => (row.kind === "toggle" ? toggleValue(row) : toggleRow(row))}
+              >
+                <span className="mcam-row-main">
+                  <span className="mcam-row-leading" aria-hidden="true">
+                    {row.id === "rawVideo" ? <Film size={18} strokeWidth={1.7} /> : null}
+                  </span>
+                  <span className="mcam-row-label">{row.label}</span>
+                  <span className={`mcam-row-value ${isToggleOn(row) ? "is-on" : ""}`}>
+                    {displayValue(row)}
+                  </span>
+                  {row.kind === "choice" ? (
+                    <ChevronDown
+                      className={`mcam-row-chevron ${isOpen ? "is-flipped" : ""}`}
+                      size={17}
+                      strokeWidth={1.8}
+                      aria-hidden="true"
+                    />
+                  ) : row.kind === "toggle" ? (
+                    <span
+                      className={`mcam-switch ${isToggleOn(row) ? "is-on" : ""}`}
+                      aria-hidden="true"
+                    >
+                      <i />
+                    </span>
+                  ) : (
+                    <span className="mcam-row-action-mark" aria-hidden="true">
+                      ›
+                    </span>
+                  )}
+                </span>
+              </button>
+
+              {isChoiceOpen ? (
+                <div className="mcam-accordion">
+                  <div className="mcam-options">
+                    {optionsFor(row, values).map((option) => {
+                      const selected = values[row.id] === option.value;
+                      const extraClass = row.id === "sensor" ? option.value : "";
+                      return (
+                        <button
+                          key={option.value}
+                          type="button"
+                          aria-pressed={selected}
+                          aria-disabled={option.locked || undefined}
+                          className={`mcam-option ${extraClass ? `mcam-option--${extraClass}` : ""} ${
+                            selected ? "is-selected" : ""
+                          } ${option.locked ? "is-locked" : ""} ${option.detail ? "has-detail" : ""}`}
+                          onClick={() => chooseValue(row, option.value)}
+                        >
+                          <span className="mcam-option-main">
+                            <span className="mcam-option-label">{option.label}</span>
+                            {option.detail ? (
+                              <span className="mcam-option-detail">{option.detail}</span>
+                            ) : null}
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              ) : null}
+            </div>
+          );
+        })}
+      </div>
+
+      <div className="mcam-bottom" aria-live="polite">
+        <span className={`mcam-hint ${note ? "is-warning" : ""}`}>{note}</span>
+        <span className="mcam-output">
+          {resolution} · {values.fps}p
+        </span>
+      </div>
+    </div>
+  );
+}

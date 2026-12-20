@@ -1,0 +1,11 @@
+# Generated dependencies and build output
+prototype/node_modules/
+prototype/dist/
+prototype/.vite/
+node_modules/
+dist/
+.vite/
+
+# Local noise
+.DS_Store
+*.log

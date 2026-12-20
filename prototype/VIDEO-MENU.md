@@ -1,0 +1,103 @@
+# 70D video-only menu — Canon regular-MENU layout
+
+`src/components/CanonVideoMenu.tsx` is the full-screen video menu design. It uses the
+same orange Canon pattern as the R5C regular MENU reference: icon tabs, numbered
+pages, label/value rows, **direct toggles**, and one inline expanding accordion for
+choice rows. Stills-only menu groups are not copied into this structure.
+
+## What it contains
+
+Seven tabs, 14 pages, 78 rows. Paths below are relative to the firmware checkout
+`/Volumes/External SSD/camera hacks/firmware/lvgl-videoos`.
+
+| Canon-style tab | Pages | Source in the current 70D ML tree |
+|---|---|---|
+| **Exposure** | Exposure · Auto ISO / Override · HDR video | `src/shoot.c` Expo rows: White Balance, ISO, Shutter, Aperture, Expo. Lock, Expo. Presets, movie Auto ISO limits, A-ISO smoothness. `src/movtweaks.c`: Expo. Override, Gradual Exposure, Ramping speed. `src/hdr.c`: HDR video, ISO A/B. |
+| **Look** | Image look | Canon Picture Style; `src/lv-img-engio.c` Movie/image fine-tuning: Vignetting, Black Level, Shutter fine-tuning. |
+| **Recording / Media Setup** | Format · Aux · MLV Advanced · Movie Tools | `modules/raw_video/mlv_lite` RAW video rows: Resolution→auto, Aspect→Frame, Data format, Preview, Pre-record, Rec trigger, H.264 proxy, Digital dolly, Card warm-up, Use SRM memory, Small hacks, Show graph, Sync beep, Show EDMAC, Playback. `src/movtweaks.c` + `src/lens.c` + `src/bitrate.c`: REC key, Allowed actions, Require long press, Movie Restart, REC/STBY notify, Force LiveView, Shutter Lock, Movie Logging, Time Indicator. |
+| **Audio** | MLV Sound | `modules/raw_video/mlv_snd`: Enable sound, Sampling rate, Audio delay. |
+| **Monitoring** | Exposure aids · Scopes · Detail tuning | `src/zebra.c` Overlay rows: Global Draw, Zebras, Focus Peak, Magic Zoom, Ghost image, Level Indicator, False color, Histogram, Waveform, Spotmeter, Vectorscope, Cropmarks and the main detail choices. |
+| **Media & Playback** | Media | `modules/sd_clock/sd_uhs`: SD Frequency, Access Mode. `Playback` action from RAW video (`mlv_play`). |
+| **My Menu** | Shortcuts | ML star tab (`ICON_ML_MYMENU`). Nine live shortcuts mirror the video-relevant starred entries in the user's `MENUS.CFG`: RAW video, Sensor Mode, Frame Rate, Data format, REC key, REC/STBY notify, Shutter fine-tuning, Global Draw, SD Frequency. |
+
+### Interaction rules
+
+- **Toggle rows** flip immediately: Zebras, Focus Peak, Magic Zoom, Histogram,
+  Waveform, HDR video, Small hacks, etc. The switch is orange when ON.
+- **Choice rows** open an inline drop menu in the right-hand value column.
+  The label and current value never move. A continuous orange outline frames
+  the whole item (label + current status) and the drop menu below the value.
+  The menu is a single vertical column; the active option carries a green
+  rounded indicator (not an orange fill). Choose a value and the menu collapses.
+- While a choice is open, **all other rows on the page are hidden** and only
+  the active field remains, as on the R5C. The parent row has no helper line.
+- The selected option in the right-column list carries the simplified menu's
+  **rounded vertical green indicator** at its far left. Option descriptions
+  sit **inline to the right of the option label** at 13px, not on a second
+  line. There is no triangular arrow.
+- Invalid choices still report their reason in the footer, even while the
+  menu is open.
+- The top tab icons are: video (Exposure), custom CP (Look), film
+  (Recording / Media), volume-2 (Audio), tv-minimal (Monitoring), a custom
+  SD-card glyph (Media & Playback), and the star for My Menu shortcuts.
+- **Action rows** execute on click. Playback is the example.
+- **Tab icon** chooses the camera area; the active page number is an orange
+  block and switches pages within it.
+- **Orange** is the brand colour: active icon tab, active page number, focused
+  row outline, dropdown outline and switch ON state.
+- Black translucent layout sits over the dimmed LiveView image.
+
+## Video filtering rules
+
+Included: anything on the installed 70D that changes movie capture, exposure or
+white balance, image look, MLV audio, video monitoring, movie-trigger helpers,
+or the card interface used for movies.
+
+Left out of this video menu:
+
+- `Shoot`: bracketing, intervalometer, bulb timer, LCD/audio remote, motion detect,
+  mirror lock-up, flash tweaks, still preferences, focus-stack helpers.
+- Stills `Focus` entries: Trap Focus, AF patterns, focus stacking etc. (Follow/Rack
+  Focus are already disabled on the 70D build.) Overlay focus aids such as Focus
+  Peak and Magic Zoom are kept in **Monitoring**.
+- `Prefs`/`Display` file-system, UI preferences and developer display diagnostics.
+- `Modules`, `Debug`, `Scripts`, `Help`, `VRAM`, games, File Manager, bench/selftest.
+- ETTR, automatic ETTR/autoexpo, deflicker, silent picture, dual-ISO, image naming,
+  dot-tune, photo review and timelapse helpers are not in this pass: they are
+  photo/time-lapse helpers rather than recording controls.
+- `Card Spanning`: hidden by ML on the single-slot 70D.
+- SD overclock is kept in **Media & Playback**, not under Prefs.
+
+## Important limits of this first pass
+
+- This is a **design prototype**. It does not yet read or write real ML config.
+  Values are representative defaults, not a snapshot of the camera's current state.
+- The rows cover the video-facing groups; deep numeric leaf controls (WB R/G/B
+  multipliers and WBShift, ISO analog/digital components, full Magic Zoom geometry,
+  histogram scaling/clip warning, every FEB/HDR sub-step, etc.) are not individually
+  modelled yet. They remain in ML.
+- The per-camera support guards still matter. Current firmware branch has no 70D
+  `crop_rec` handler; the newer `crop_new` / Crop mood code is required for real
+  1×3 and 1:1. Unverified sensor modes are **hidden from the normal menu** and
+  appear as locked choices only when the prototype is loaded with `?experimental=1`.
+- Auto resolution is derived from sensor/frame/rate instead of exposing ML's 12-width
+  list (640 through 5796). 24/25p: 1832×1024 (16:9), 1832×1221 (3:2), 1620×1215 (4:3);
+  30p: 1600×900 / 1600×1067 / 1600×1200. 60p is only 16:9 line-skipped 1832×616.
+- Audio on 70D: `CONFIG_AUDIO_CONTROLS` is disabled, so analog gain, digital gain,
+  AGC, wind filter, mic power and headphone levels are Canon-owned settings, not
+  ML rows. The Audio tab therefore contains the MLV `mlv_snd` controls.
+
+## Fastest 1×3 test (70D)
+
+The current `lvgl-videoos` branch cannot produce 1×3; use a 70D build with the
+newer **Crop mood / crop_new** source (we have a copy at
+`references/danne-magiclantern_hg_02`).
+
+1. Set Canon movie mode to **1080p 23.976p** (1×3 only works in the 1080p mode).
+2. ML menu → Movie → **Crop mood** → 1×3 → Aspect ratio **16:9** → Preset **UHD** →
+   Framerate **23.976** (25 fps also listed in this source).
+3. In RAW video use the matching **1280×2160** resolution and lossless recording.
+4. Roll 20–30 seconds, then inspect the MLV: raw **1280×2160**; a **3× horizontal
+   desqueeze gives 3840×2160**. That is UHD pixel dimensions after desqueeze, with
+   horizontal detail sampled from 1280 columns.
+5. If it drops frames, lower bit depth first, then try SD Frequency 192/240 MHz.
