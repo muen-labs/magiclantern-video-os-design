@@ -163,8 +163,9 @@ based on the user's native Magic Lantern HUD camera photo:
 - Four white AF corner brackets over the unscaled live image.
 - **Orange settings icon at bottom-left, inside the bottom bar** (R5C-style):
   it occupies the slot where Mv used to be, so it does not cover the preview.
-  The visible gear stays 25 × 24 px while its invisible touch target is
-  **44 × 30 px**, centred on it to register an imprecise fingertip tap.
+  The visible gear is 25 × 24 px, inset **3 px from both the left and bottom
+  screen edges** for equal corner padding. Its touch target is **44 × 30 px**,
+  starting flush at the left edge so the full target remains inside the frame.
   It is the single-tap target for opening the ML menu instead of the physical
   Trash or Canon Q button. In the React study it switches to VIDEO MENU.
 - Dark bottom status strip: **orange settings gear first**, then lens, aperture, ISOA, WB,

@@ -7021,11 +7021,15 @@ input[type="range"]:disabled {
 .mln-settings-button {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   flex: 0 0 44px;
   width: 44px;
   height: 30px;
-  padding: 0;
+  box-sizing: border-box;
+  /* Glyph is25×24 in a30px row =>3px top and bottom. Put3px on the left
+     too, so visible left/bottom padding match; the whole44×30 box remains
+     inside the screen as the touch target. */
+  padding: 0 0 0 3px;
   border: 0;
   background: transparent;
   cursor: pointer;
@@ -7062,7 +7066,9 @@ input[type="range"]:disabled {
   width: 720px;
   height: 30px;
   box-sizing: border-box;
-  padding: 0 9px;
+  /* Left edge is flush so the gear glyph can sit at the same3px inset
+     from the left and bottom screen edges (see .mln-settings-button). */
+  padding: 0 9px 0 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
