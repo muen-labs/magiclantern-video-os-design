@@ -406,7 +406,7 @@ const TABS: VideoTabDef[] = [
   {
     id: "monitor",
     title: "Screen",
-    help: "4 pages: cropmarks, exposure aids, scopes, detail tuning. Cropmarks are display-only and never recorded.",
+    help: "3 pages: Cropmarks, Overlays, Scopes. Overlay tuning rows appear beneath their master toggle while it is ON; display-only.",
     pages: [
       {
         label: "CROPMARKS",
@@ -419,11 +419,44 @@ const TABS: VideoTabDef[] = [
         ],
       },
       {
-        label: "EXPOSURE AIDS",
+        label: "OVERLAYS",
         rows: [
           { id: "globalDraw", label: "Global Draw", kind: "choice", options: ["ON, all modes", "LiveView", "QuickReview", "OFF"], help: "Master ML overlay switch. OFF hides all ML graphics." },
-          { id: "zebras", label: "Zebras", kind: "toggle", help: "Stripe overexposed and underexposed areas." },
-          { id: "focusPeak", label: "Focus Peak", kind: "toggle", help: "Highlight in-focus edges." },
+          { id: "zebras", label: "Zebras", kind: "toggle", help: "Stripe overexposed and underexposed areas. Turn ON to show its tuning rows below." },
+          {
+            id: "zebraOver",
+            label: "Zebra overexposure",
+            kind: "choice",
+            options: ["70%", "80%", "90%", "95%", "100%"],
+            help: "Zebra highlight threshold. Requires Zebras ON.",
+            showIf: "zebras",
+          },
+          {
+            id: "zebraUnder",
+            label: "Zebra underexposure",
+            kind: "choice",
+            options: ["OFF", "5%", "10%", "15%", "20%"],
+            help: "Zebra shadow threshold. Requires Zebras ON.",
+            showIf: "zebras",
+          },
+          {
+            id: "zebraColorSpace",
+            label: "Zebra Color Space",
+            kind: "choice",
+            options: ["Luma", "RGB", "Luma Fast"],
+            help: "Luma stripes or channel-aware RGB stripes. Requires Zebras ON.",
+            showIf: "zebras",
+          },
+          { id: "zebraWhenRecording", label: "When recording", kind: "choice", options: ["Hide", "Show"], help: "Hide or show zebras while recording. Requires Zebras ON.", showIf: "zebras" },
+          { id: "focusPeak", label: "Focus peaking", kind: "toggle", help: "Highlight in-focus edges. Turn ON to show its Peaking threshold below." },
+          {
+            id: "focusPeakThreshold",
+            label: "Peaking threshold",
+            kind: "choice",
+            options: ["5%", "10%", "20%", "30%", "50%"],
+            help: "Focus peaking threshold; higher shows only stronger focus edges. Requires Focus peaking ON.",
+            showIf: "focusPeak",
+          },
           { id: "magicZoom", label: "Magic Zoom", kind: "toggle", help: "Magnified focus inset drawn from the video stream." },
           { id: "ghostImage", label: "Ghost image", kind: "toggle", help: "Blend a previous frame over LiveView for framing." },
           { id: "levelIndicator", label: "Level Indicator", kind: "toggle", help: "Electronic horizon in LiveView." },
@@ -433,58 +466,26 @@ const TABS: VideoTabDef[] = [
         label: "SCOPES",
         rows: [
           { id: "falseColor", label: "False color", kind: "toggle", help: "Exposure map with false colours." },
-          { id: "histogram", label: "Histogram", kind: "toggle", help: "Brightness distribution of the image." },
-          { id: "waveform", label: "Waveform", kind: "toggle", help: "Overall brightness waveform (video monitoring)." },
-          { id: "vectorscope", label: "Vectorscope", kind: "toggle", help: "Chroma and saturation scope." },
-          { id: "spotmeter", label: "Spotmeter", kind: "toggle", help: "Meter a small spot against middle grey." },
-        ],
-      },
-      {
-        label: "DETAIL TUNING",
-        rows: [
-          {
-            id: "zebraOver",
-            label: "Overexposure",
-            kind: "choice",
-            options: ["70%", "80%", "90%", "95%", "100%"],
-            help: "Zebra overexposure threshold.",
-          },
-          {
-            id: "zebraUnder",
-            label: "Underexposure",
-            kind: "choice",
-            options: ["OFF", "5%", "10%", "15%", "20%"],
-            help: "Zebra underexposure threshold.",
-          },
-          {
-            id: "zebraColorSpace",
-            label: "Zebra Color Space",
-            kind: "choice",
-            options: ["Luma", "RGB", "Luma Fast"],
-            help: "Luma stripes or channel-aware RGB stripes.",
-          },
-          { id: "zebraWhenRecording", label: "When recording", kind: "choice", options: ["Hide", "Show"], help: "Hide or show zebras while recording." },
-          {
-            id: "focusPeakThreshold",
-            label: "Focus Peak threshold",
-            kind: "choice",
-            options: ["5%", "10%", "20%", "30%", "50%"],
-            help: "Higher threshold shows only stronger focus edges.",
-          },
-          {
-            id: "waveformSize",
-            label: "Waveform Size",
-            kind: "choice",
-            options: ["Small", "Large", "FullScreen"],
-            help: "Size of the waveform overlay.",
-          },
+          { id: "histogram", label: "Histogram", kind: "toggle", help: "Brightness distribution of the image. Turn ON to show its type below." },
           {
             id: "histogramType",
             label: "Histogram type",
             kind: "choice",
             options: ["YUV-based, Luma", "YUV-based, RGB", "RAW-based (RGB)", "RAW HistoBar (MAX)"],
-            help: "YUV-based or RAW-based histogram.",
+            help: "YUV-based or RAW-based histogram. Requires Histogram ON.",
+            showIf: "histogram",
           },
+          { id: "waveform", label: "Waveform", kind: "toggle", help: "Overall brightness waveform (video monitoring). Turn ON to show its size below." },
+          {
+            id: "waveformSize",
+            label: "Waveform size",
+            kind: "choice",
+            options: ["Small", "Large", "FullScreen"],
+            help: "Size of the waveform overlay. Requires Waveform ON.",
+            showIf: "waveform",
+          },
+          { id: "vectorscope", label: "Vectorscope", kind: "toggle", help: "Chroma and saturation scope." },
+          { id: "spotmeter", label: "Spotmeter", kind: "toggle", help: "Meter a small spot against middle grey." },
         ],
       },
     ],
@@ -967,7 +968,7 @@ export function CanonVideoMenu({ scene }: { scene: SceneId }) {
           const isFocus = focusRow === row.id;
           return (
             <div
-              className={`mcam-field ${isFocus ? "is-focused" : ""} ${isOpen ? "is-open" : ""}`}
+              className={`mcam-field ${isFocus ? "is-focused" : ""} ${isOpen ? "is-open" : ""} ${row.showIf ? "is-child" : ""}`}
               data-row={row.id}
               key={row.id}
             >

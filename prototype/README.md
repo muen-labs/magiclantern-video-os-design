@@ -16,8 +16,9 @@ review.
 ## Video-only Canon menu (default)
 
 `src/components/CanonVideoMenu.tsx` is the complete video-only menu map:
-seven icon tabs, 16 pages and 89 rows (86 shown by default, plus 3 card-benchmark
-actions when Benchmarks is ON). The RAW screen was simplified on top of
+seven icon tabs and 15 pages; 79 rows are shown by default, with child tuning
+rows appearing while their overlay is ON and 3 card-benchmark actions while
+Benchmarks is ON. The RAW screen was simplified on top of
 ML's source rows; see the bullets below. See **[VIDEO-MENU.md](VIDEO-MENU.md)** for the full source-to-tab
 mapping, inclusion/exclusion rules and the remaining gaps.
 
@@ -30,11 +31,14 @@ mapping, inclusion/exclusion rules and the remaining gaps.
   Mode, Resolution, Aspect ratio and Data format overrides. Then Aux, MLV
   Advanced and Movie Tools.
 - **Audio** — mlv_snd sound enable, sample rate, audio delay.
-- **Screen** (the monitor-icon tab, formerly Monitoring) — 4 pages.
+- **Screen** (the monitor-icon tab, formerly Monitoring) — 3 pages.
   **CROPMARKS** page1 has4:3,16:9 and2.39:1 cropmarks, each selectable
   OFF/Red/Yellow/Green/Blue, plus a3×3 grid toggle and **Preview cropmarks**.
-  Cropmarks are display-only and never recorded. Then exposure aids, scopes,
-  detail tuning.
+  **OVERLAYS** page2 groups each tuneable overlay’s children directly under
+  its master toggle: Zebras → overexposure/underexposure/colour space/
+  when-recording, Focus peaking → Peaking threshold. **SCOPES** page3 does
+  the same for Histogram → Histogram type and Waveform → Waveform size.
+  Child rows appear only while their parent toggle is ON.
 - **Media & Playback** — Playback action, SD Frequency, Access Mode, and an
   opt-in Benchmarks toggle. Turning it ON adds ML's Card Benchmarks actions:
   Quick R/W benchmark (1 min), Buffer R/W benchmark (5 min), and Buffer write

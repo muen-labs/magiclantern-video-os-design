@@ -42,7 +42,7 @@ not yet ported to LVGL/firmware.
 
 ## What it contains
 
-Seven tabs, **16 pages, 89 rows** (86 shown by default + 3 Benchmarks rows gated by the Benchmarks toggle). The latest RAW/Screen redesign is described in the first two table rows and the **RAW video / Screen guides redesign** section below. Paths below are relative to the firmware checkout
+Seven tabs and **15 pages**: 79 rows are shown by default; overlay child rows appear while their parent toggle is ON, and3 Benchmarks rows appear while Benchmarks is ON. The latest RAW/Screen redesign is described in the first two table rows and the **RAW video / Screen guides redesign** section below. Paths below are relative to the firmware checkout
 `/Volumes/External SSD/camera hacks/firmware/lvgl-videoos`.
 
 | Canon-style tab | Pages | Source in the current 70D ML tree |
@@ -51,7 +51,7 @@ Seven tabs, **16 pages, 89 rows** (86 shown by default + 3 Benchmarks rows gated
 | **Look** | Image look | Canon Picture Style; `src/lv-img-engio.c` Movie/image fine-tuning: Vignetting, Black Level, Shutter fine-tuning. |
 | **Recording / Media Setup** | **RAW VIDEO · ADVANCED RAW** · Aux · MLV Advanced · Movie Tools | `modules/raw_video/mlv_lite` RAW video rows: Resolution (12 ML widths plus the saved 1832 fine value), Aspect ratio (18 ML choices), Data format (6 ML choices), Frame Rate, Preview, Pre-record, Rec trigger, H.264 proxy, Digital dolly, Card warm-up, Use SRM memory, Small hacks, Show graph, Sync beep, Show EDMAC, Playback. `src/movtweaks.c` + `src/lens.c` + `src/bitrate.c`: REC key, Allowed actions, Require long press, Movie Restart, REC/STBY notify, Force LiveView, Shutter Lock, Movie Logging, Time Indicator. |
 | **Audio** | MLV Sound | `modules/raw_video/mlv_snd`: Enable sound, Sampling rate, Audio delay. |
-| **Screen** | **CROPMARKS** · Exposure aids · Scopes · Detail tuning | New view-only cropmark layer (page1): 4:3,16:9,2.39:1 (OFF or Red/Yellow/Green/Blue each) +3×3 grid; **Preview cropmarks** action. Display-only; never recorded. |
+| **Screen** | **CROPMARKS · OVERLAYS · SCOPES** | Page1: view-only cropmarks4:3,16:9,2.39:1 (OFF/Red/Yellow/Green/Blue each),3×3 grid, **Preview cropmarks**. Page2 OVERLAYS: Global Draw, Zebras + its4 children, Focus peaking + Peaking threshold, Magic Zoom, Ghost image, Level Indicator. Page3 SCOPES: False color, Histogram + Histogram type, Waveform + Waveform size, Vectorscope, Spotmeter. |
 | **Media & Playback** | Media | `modules/sd_clock/sd_uhs`: SD Frequency, Access Mode. `modules/bench/bench.c` Card Benchmarks behind a `Benchmarks` toggle: Quick R/W (1 min), Buffer R/W (5 min), Buffer write (inf); CF+SD is hidden on the single-slot 70D. `Playback` action from RAW video (`mlv_play`). |
 | **My Menu** | Shortcuts | ML star tab (`ICON_ML_MYMENU`). Nine live shortcuts mirror the video-relevant starred entries in the user's `MENUS.CFG`: RAW video, Resolution, Aspect ratio, Data format, REC key, REC/STBY notify, Shutter fine-tuning, Global Draw, SD Frequency. |
 
