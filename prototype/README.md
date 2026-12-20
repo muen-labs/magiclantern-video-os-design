@@ -156,7 +156,7 @@ based on the user's native Magic Lantern HUD camera photo:
 
 - 720 × 480; dark top status strip with **two audio VU meters**, dot row,
   white `RAW` at right, and an R5C-style state **centred in the top strip**:
-  green `STBY` in standby, red dot + `REC` + timecode while recording. ALO and FPS are hidden for this RAW workflow.
+  green `STBY` in standby, red dot + red `REC` + white timecode while recording. ALO and FPS are hidden for this RAW workflow.
   Temperature is hidden normally and only appears as a warning from 50°C
   (orange) / 60°C (red).
 - Four white AF corner brackets over the unscaled live image.

@@ -6957,7 +6957,7 @@ input[type="range"]:disabled {
 
 .mln-state.is-standby { color: #39d75a; }
 
-.mln-state.is-recording { color: #f7f7f7; }
+.mln-state.is-recording { color: #ff453b; }
 
 .mln-rec-dot {
   display: block;
@@ -6968,7 +6968,7 @@ input[type="range"]:disabled {
   box-shadow: 0 0 7px rgba(255, 59, 48, 0.72);
 }
 
-.mln-rec-time { min-width: 60px; text-align: right; }
+.mln-rec-time { min-width: 60px; text-align: right; color: #f7f7f7; }
 
 .mln-temp-warning { color: #ff9e2c; }
 .mln-temp-warning.is-hot { color: #ff493f; }
