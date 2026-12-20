@@ -15,7 +15,7 @@ import type { SceneId } from "../model";
 const CardSd = createLucideIcon("card-sd", cardSd);
 
 type VideoTabId = "exposure" | "look" | "record" | "audio" | "monitor" | "media" | "mymenu";
-type RowKind = "toggle" | "choice" | "action" | "info";
+type RowKind = "toggle" | "choice" | "action" | "info" | "stepper";
 
 interface VideoRowDef {
   id: string;
@@ -117,7 +117,7 @@ const INITIAL_VALUES: Record<string, string> = {
   pictureStyle: "Standard",
   vignetting: "OFF",
   blackLevel: "0",
-  shutterFineTune: "OFF",
+  shutterFineTune: "0",
 
   soundEnabled: "ON",
   sampleRate: "48kHz",
@@ -277,7 +277,7 @@ const TABS: VideoTabDef[] = [
             options: ["-2", "-1", "0", "1", "2"],
             help: "Subtle DIGIC black-level fine-tuning; 0 is neutral.",
           },
-          { id: "shutterFineTune", label: "Shutter fine-tuning", kind: "toggle", help: "Sub-frame shutter timing fine-tuning." },
+          { id: "shutterFineTune", label: "Shutter fine-tuning", kind: "stepper", help: "Use ←/→ to trim shutter timing in ±1 steps (range −500…+500). 0 is OFF. Adjust until the shutter reads 180°." },
         ],
       },
     ],
@@ -335,8 +335,6 @@ const TABS: VideoTabDef[] = [
             options: REC_TRIGGERS,
             help: "Start, pause or pre-record with the shutter button.",
           },
-          { id: "h264Proxy", label: "H.264 proxy", kind: "toggle", help: "Record an H.264 proxy alongside MLV." },
-          { id: "digitalDolly", label: "Digital dolly", kind: "toggle", help: "Use the joystick to move the recording window during a take." },
         ],
       },
       {
@@ -837,6 +835,17 @@ export function CanonVideoMenu({ scene }: { scene: SceneId }) {
 
       if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
         if (row) return;
+        const focusedStepper = visibleRows.find((item) => item.id === focusRow);
+        if (focusedStepper?.kind === "stepper") {
+          event.preventDefault();
+          const delta = event.key === "ArrowRight" ? 1 : -1;
+          setValues((current) => {
+            const next = Math.max(-500, Math.min(500, Number(current[focusedStepper.id] || 0) + delta));
+            return { ...current, [focusedStepper.id]: String(next) };
+          });
+          setNote("");
+          return;
+        }
         if (tab.pages.length < 2) return;
         event.preventDefault();
         const delta = event.key === "ArrowRight" ? 1 : -1;
@@ -887,6 +896,10 @@ export function CanonVideoMenu({ scene }: { scene: SceneId }) {
           : "1×3 ANAMORPHIC";
     }
     if (row.id === "fps") return `${values.fps}p`;
+    if (row.kind === "stepper") {
+      const n = Number(values[row.id] || 0);
+      return n === 0 ? "OFF" : `${n > 0 ? "+" : "−"}${Math.abs(n)} units`;
+    }
     return values[row.id];
   };
 
