@@ -33,9 +33,10 @@ mapping, inclusion/exclusion rules and the remaining gaps.
 - **Audio** — mlv_snd sound enable, sample rate, audio delay.
 - **Screen** (the monitor-icon tab, formerly Monitoring) — 3 pages.
   **CROPMARKS** page1 mirrors stock ML: a **Cropmarks** master toggle,
-  four **Bitmap** choices: `Academy.bmp`, `Cinemascope.bmp`, `Square.bmp`
-  and `Widescreen.bmp`, **Show in photo mode** and **Show in PLAY mode**.
-  The child rows appear while Cropmarks is ON.
+  four **Bitmap** choices: Academy, Cinemascope, Square and Widescreen,
+  **Show in photo mode** and **Show in PLAY mode**.
+  The menu shows only the friendly names with their ratios in gray, no
+  `.bmp` extension. The child rows appear while Cropmarks is ON.
   **OVERLAYS** page2 groups each tuneable overlay’s children directly under
   its master toggle: Zebras → overexposure/underexposure/colour space/
   when-recording, Focus peaking → Peaking threshold. **SCOPES** page3 does

@@ -55,11 +55,17 @@ const RESOLUTION_WIDTHS = ["640", "960", "1280", "1600", "1832", "1920", "2240",
 const ASPECT_RATIOS = ["5:1", "4:1", "3:1", "2.67:1", "2.50:1", "2.39:1", "2.35:1", "2.20:1", "2:1", "1.85:1", "16:9", "5:3", "3:2", "4:3", "1.2:1", "1.175:1", "1:1", "1:2"];
 const DATA_FORMATS = ["14-bit", "12-bit", "10-bit", "14-bit lossless", "12-bit lossless", "11...8-bit lossless"];
 const CROP_BITMAPS = [
-  "Academy.bmp",
-  "Cinemascope.bmp",
-  "Square.bmp",
-  "Widescreen.bmp",
+  "Academy",
+  "Cinemascope",
+  "Square",
+  "Widescreen",
 ];
+const CROP_BITMAP_RATIOS: Record<string, string> = {
+  Academy: "1.37:1",
+  Cinemascope: "2.39:1",
+  Square: "1:1",
+  Widescreen: "16:9",
+};
 const REC_TRIGGERS = ["OFF", "Half-shutter: start/pause", "Half-shutter: hold", "Half-shutter: pre only"];
 
 const INITIAL_VALUES: Record<string, string> = {
@@ -70,7 +76,7 @@ const INITIAL_VALUES: Record<string, string> = {
   fps: "24",
   dataFormat: "14-bit lossless",
   cropMarks: "OFF",
-  cropBitmap: "Academy.bmp",
+  cropBitmap: "Academy",
   cropPhoto: "ON",
   cropPlay: "OFF",
   preview: "Real-time",
@@ -603,6 +609,13 @@ function optionsFor(row: VideoRowDef, values: Record<string, string>): DisplayCh
   if (row.id === "preRecord") {
     return PRE_RECORD.map((value) => ({ value, label: value }));
   }
+  if (row.id === "cropBitmap") {
+    return (row.options ?? []).map((value) => ({
+      value,
+      label: value,
+      detail: CROP_BITMAP_RATIOS[value],
+    }));
+  }
   return (row.options ?? []).map((value) => ({ value, label: value }));
 }
 
@@ -910,6 +923,8 @@ export function CanonVideoMenu({ scene }: { scene: SceneId }) {
                     {displayValue(row)}
                     {row.id === "captureInfo" ? (
                       <span className="mcam-row-meta">{" "}{resolution} px</span>
+                    ) : row.id === "cropBitmap" ? (
+                      <span className="mcam-row-meta">{" "}{CROP_BITMAP_RATIOS[values[row.id]]}</span>
                     ) : null}
                   </span>
                   {row.kind === "choice" ? (
