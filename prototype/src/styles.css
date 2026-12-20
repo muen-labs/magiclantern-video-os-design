@@ -6842,92 +6842,103 @@ input[type="range"]:disabled {
 }
 
 .mln-audio {
-  --mln-vu-label-w: 58px;
-  --mln-vu-label-font: 9px;
-  --mln-vu-track-w: 62px;
-  --mln-vu-track-h: 9px;
-  --mln-vu-row-h: 12px;
+  --mln-vu-label-w: 12px;
+  --mln-vu-track-w: 112px;
+  --mln-vu-row-h: 8px;
+  --mln-vu-segment-h: 6px;
+  --mln-vu-gap: 2px;
   flex: 0 0 calc(var(--mln-vu-label-w) + var(--mln-vu-track-w));
   width: calc(var(--mln-vu-label-w) + var(--mln-vu-track-w));
-  padding-top: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
 }
 
 .mln-vu-compact .mln-audio {
-  --mln-vu-label-w: 46px;
-  --mln-vu-label-font: 8px;
-  --mln-vu-track-w: 42px;
-  --mln-vu-track-h: 8px;
+  --mln-vu-label-w: 10px;
+  --mln-vu-track-w: 80px;
+  --mln-vu-row-h: 7px;
+  --mln-vu-segment-h: 5px;
+  --mln-vu-gap: 1.5px;
 }
 
 .mln-vu-large .mln-audio {
-  --mln-vu-label-w: 72px;
-  --mln-vu-label-font: 10.5px;
-  --mln-vu-track-w: 90px;
-  --mln-vu-track-h: 11px;
-  --mln-vu-row-h: 14px;
+  --mln-vu-label-w: 14px;
+  --mln-vu-track-w: 148px;
+  --mln-vu-row-h: 10px;
+  --mln-vu-segment-h: 7px;
+  --mln-vu-gap: 2px;
 }
 
-.mln-meter-row {
-  display: flex;
-  align-items: center;
-  height: var(--mln-vu-row-h, 12px);
-}
-
-.mln-meter-label {
-  flex: 0 0 var(--mln-vu-label-w, 58px);
-  width: var(--mln-vu-label-w, 58px);
-  color: #f3eadf;
-  font-size: var(--mln-vu-label-font, 9px);
-  letter-spacing: -0.05em;
-}
-
-.mln-meter-track {
+.mln-canon-scale {
   position: relative;
-  flex: 0 0 var(--mln-vu-track-w, 62px);
-  width: var(--mln-vu-track-w, 62px);
-  height: var(--mln-vu-track-h, 9px);
-  overflow: hidden;
-  border: 1px solid #5a5148;
-  background: #120d09;
-  box-sizing: border-box;
+  margin-left: var(--mln-vu-label-w);
+  width: var(--mln-vu-track-w);
+  height: 8px;
+  color: #f2f2f2;
+  font-size: 7px;
+  font-weight: 700;
+  line-height: 8px;
 }
+.mln-canon-scale span { position: absolute; white-space: nowrap; }
 
-.mln-meter-fill {
+/* Canon's fixed attention target: -12 dB (70% along the -40..0 scale).
+   Shooters trim gain so the loudest peaks just reach this green block. */
+.mln-canon-scale::after {
+  content: "";
   position: absolute;
-  inset: 0 auto 0 0;
+  left: 70%;
+  bottom: -1px;
+  width: 5px;
+  height: 4px;
+  transform: translateX(-50%);
+  border-radius: 0.5px;
+  background: #36eb70;
+  box-shadow: 0 0 3px rgba(54, 235, 112, 0.45);
 }
+.mln-canon-scale-start { left: 0; }
+.mln-canon-scale-12 { left: 70%; transform: translateX(-50%); }
+.mln-canon-scale-0 { right: 0; }
 
-/* ML draws a 4-cell-wide (~16px) peak block, detached from the fast bar. */
-.mln-meter-peak {
-  position: absolute;
-  top: 0;
-  width: 16px;
-  height: 100%;
-}
-
-.mln-meter-ticks {
-  display: block;
-  width: var(--mln-vu-track-w, 62px);
-  height: 2px;
-  margin-left: var(--mln-vu-label-w, 58px);
-  background: repeating-linear-gradient(to right, #d8d8d8 0 1px, transparent 1px 12.5%);
-}
-
-.mln-dots {
+.mln-canon-row {
   display: flex;
   align-items: center;
-  gap: 19px;
-  height: 20px;
-  padding-top: 5px;
-  margin-left: 1px;
+  gap: 0;
+  height: var(--mln-vu-row-h);
 }
 
-.mln-dots i {
+.mln-canon-channel {
+  flex: 0 0 var(--mln-vu-label-w);
+  width: var(--mln-vu-label-w);
+  color: #f2f2f2;
+  font-size: 9px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.mln-canon-squares {
+  display: flex;
+  align-items: center;
+  flex: 0 0 var(--mln-vu-track-w);
+  width: var(--mln-vu-track-w);
+  height: var(--mln-vu-segment-h);
+  gap: var(--mln-vu-gap);
+}
+
+.mln-canon-squares i {
   display: block;
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: #e7e7e7;
+  flex: 1 1 0;
+  min-width: 0;
+  height: var(--mln-vu-segment-h);
+  border-radius: 0.5px;
+  background: #666;
+}
+
+/* Canon70D: blocks light white; the highest peak flashes orange and holds. */
+.mln-canon-squares i.is-lit { background: #f3f3f3; }
+.mln-canon-squares i.is-peak {
+  background: #ff8b1f;
+  box-shadow: 0 0 4px rgba(255, 139, 31, 0.55);
 }
 
 .mln-top-status {

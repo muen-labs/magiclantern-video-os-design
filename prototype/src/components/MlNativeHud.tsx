@@ -1,4 +1,4 @@
-import { Fragment } from "react";
+import { useEffect, useState } from "react";
 import { Settings } from "lucide-react";
 import forest from "../assets/forest.jpg";
 import ridge from "../assets/ridge.jpg";
@@ -19,35 +19,39 @@ interface MlNativeHudProps {
 
 const SCENE_SRC: Record<SceneId, string> = { forest, ridge };
 
-// Geometry and labels are taken from the user's native-ML HUD photo:
-// two-line audio meter at top-left, dot row, RAW/Alo/temp/FPS/timer on the
-// right, thin AF corner brackets, and one condensed status line at the foot.
-// Only the VU fill/peak colour is deliberately changed, to orange.
+// Geometry and labels follow the user's native-ML HUD photo: thin AF corner
+// brackets and one condensed status bar at the foot. Header feedback is the
+// R5C-style centre state + RAW. Audio is the Canon70D-style segmented L/R meter.
+
+const VU_SEGMENTS = 20;
+const VU_PEAK_HOLD_MS = 1500;
 
 export function MlNativeHud({ scene, recording, vuSize = "standard", temperatureC = 26, batteryPercent = 58, vuMode = "auto", vuHot = false, onOpenSettings }: MlNativeHudProps) {
-  // ML audio-common.c: solid bar from fast level, detached 16px peak block,
-  // dB maps linearly from -40..0. Bar colors below are ML's thresholds; the
-  // two blue peak levels are intentionally substituted with orange.
+  // Canon-style L/R only: no INT/EXT labels. dB maps linearly -40..0 to20 blocks.
   const levels = vuHot
-    ? [
-        { label: "L INT", value: "−01", fast: -2, peak: -1 },
-        { label: "R INT", value: "−03", fast: -4, peak: -3 },
-      ]
+    ? [{ label: "L", db: -1 }, { label: "R", db: -3 }]
     : recording
-      ? [
-          { label: "L INT", value: "−35", fast: -38, peak: -35 },
-          { label: "R INT", value: "−34", fast: -36, peak: -34 },
-        ]
-      : [
-          { label: "L INT", value: "−25", fast: -30, peak: -25 },
-          { label: "R INT", value: "−20", fast: -28, peak: -20 },
-        ];
-  // Auto mode keeps the top-left clear while the signal is quiet. ML calls
-  // red from -3 dB upward (both bar and peak); only then do the meters appear.
+      ? [{ label: "L", db: -35 }, { label: "R", db: -34 }]
+      : [{ label: "L", db: -25 }, { label: "R", db: -20 }];
   const showVu = vuMode === "full" || vuHot;
-  const meterPct = (db: number) => Math.max(0, Math.min(100, ((db + 40) / 40) * 100));
-  const barColour = (db: number) => db < -25 ? "#efefef" : db < -12 ? "#168b32" : db < -3 ? "#ffd83b" : "#aa4734";
-  const peakColour = (db: number) => db < -12 ? "#ff8b1f" : db < -3 ? "#ffe044" : "#ff493f";
+  const litCount = (db: number) => Math.max(0, Math.min(VU_SEGMENTS, Math.round(((db + 40) / 40) * VU_SEGMENTS)));
+  const signalKey = levels.map((meter) => `${meter.label}:${meter.db}`).join("|");
+
+  // The highest white block flashes orange on a new peak and is held for1.5s.
+  const [heldPeaks, setHeldPeaks] = useState<Array<number | null>>([null, null]);
+  useEffect(() => {
+    if (!showVu) {
+      setHeldPeaks([null, null]);
+      return;
+    }
+    setHeldPeaks(levels.map((meter) => {
+      const count = litCount(meter.db);
+      return count > 0 ? count - 1 : null;
+    }));
+    const id = window.setTimeout(() => setHeldPeaks([null, null]), VU_PEAK_HOLD_MS);
+    return () => window.clearTimeout(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [signalKey, showVu]);
 
   const footer = ["24mm", "f/2.8", "N/A", "ISOA1600", "5000K", "22cm", "AF", "-1.0"];
   const battery = Math.max(0, Math.min(100, Math.round(batteryPercent)));
@@ -59,23 +63,29 @@ export function MlNativeHud({ scene, recording, vuSize = "standard", temperature
 
       <div className="mln-topbar">
         {showVu ? (
-          <>
-            <div className="mln-audio" aria-label="Audio VU meters">
-              {levels.map((meter, index) => (
-                <Fragment key={meter.label}>
-                  <div className="mln-meter-row">
-                    <span className="mln-meter-label">{meter.label} {meter.value}</span>
-                    <span className="mln-meter-track">
-                      <span className="mln-meter-fill" style={{ width: `${meterPct(meter.fast)}%`, background: barColour(meter.fast) }} />
-                      <span className="mln-meter-peak" style={{ left: `${meterPct(meter.peak)}%`, background: peakColour(meter.peak) }} />
-                    </span>
-                  </div>
-                  {index === 0 ? <span className="mln-meter-ticks" aria-hidden="true" /> : null}
-                </Fragment>
-              ))}
+          <div className="mln-audio mln-canon-vu" aria-label="Canon-style L and R audio level meter">
+            <div className="mln-canon-scale" aria-hidden="true">
+              <span className="mln-canon-scale-start">−dB 40</span>
+              <span className="mln-canon-scale-12">12</span>
+              <span className="mln-canon-scale-0">0</span>
             </div>
-            <span className="mln-dots" aria-hidden="true">{Array.from({ length: 6 }, (_, index) => <i key={index} />)}</span>
-          </>
+            {levels.map((meter, rowIndex) => {
+              const count = litCount(meter.db);
+              return (
+                <div className="mln-canon-row" key={meter.label}>
+                  <span className="mln-canon-channel">{meter.label}</span>
+                  <span className="mln-canon-squares">
+                    {Array.from({ length: VU_SEGMENTS }, (_, index) => (
+                      <i
+                        key={index}
+                        className={index === heldPeaks[rowIndex] ? "is-peak" : index < count ? "is-lit" : undefined}
+                      />
+                    ))}
+                  </span>
+                </div>
+              );
+            })}
+          </div>
         ) : null}
 
         <div className="mln-top-status">
