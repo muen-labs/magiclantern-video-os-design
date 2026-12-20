@@ -16,8 +16,8 @@ review.
 ## Video-only Canon menu (default)
 
 `src/components/CanonVideoMenu.tsx` is the complete video-only menu map:
-seven icon tabs, 14 pages and 79 settings rows collected from the installed 70D
-ML tree. See **[VIDEO-MENU.md](VIDEO-MENU.md)** for the full source-to-tab
+seven icon tabs, 14 pages and 83 rows collected from the installed 70D
+ML tree (80 always shown, plus 3 card-benchmark actions when Benchmarks is ON). See **[VIDEO-MENU.md](VIDEO-MENU.md)** for the full source-to-tab
 mapping, inclusion/exclusion rules and the remaining gaps.
 
 - **Exposure** — WB, ISO, shutter, aperture, Expo Lock/Presets, movie Auto ISO
@@ -31,7 +31,10 @@ mapping, inclusion/exclusion rules and the remaining gaps.
 - **Monitoring** — 3 pages: exposure aids, scopes, detail tuning. Zebras,
   Focus Peak, Magic Zoom, Histogram, Waveform, False color and others are
   **direct orange switches** that flip on one click.
-- **Media & Playback** — Playback action, SD Frequency, Access Mode.
+- **Media & Playback** — Playback action, SD Frequency, Access Mode, and an
+  opt-in Benchmarks toggle. Turning it ON adds ML's Card Benchmarks actions:
+  Quick R/W benchmark (1 min), Buffer R/W benchmark (5 min), and Buffer write
+  benchmark (inf). CF+SD is omitted because the 70D has one card slot.
 - **My Menu** — the star tab. Nine video-relevant starred shortcuts, mirroring the
   user's saved `MENUS.CFG`: RAW video, Resolution, Aspect ratio, Data format,
   REC key, REC/STBY notify, Shutter fine-tuning, Global Draw, SD Frequency.

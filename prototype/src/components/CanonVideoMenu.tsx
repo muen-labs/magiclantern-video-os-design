@@ -23,6 +23,8 @@ interface VideoRowDef {
   kind: RowKind;
   options?: string[];
   help: string;
+  /** Optional ON-gate: row is visible only while this value is ON. */
+  showIf?: string;
 }
 
 interface VideoPageDef {
@@ -73,6 +75,7 @@ const INITIAL_VALUES: Record<string, string> = {
   showEdmac: "OFF",
 
   recKey: "OFF",
+  benchmark: "OFF",
   longPress: "OFF",
   recKeyAction: "Start/Stop",
   movieRestart: "OFF",
@@ -480,6 +483,33 @@ const TABS: VideoTabDef[] = [
             options: ["SDR50", "SDR104"],
             help: "SDR104 is needed above 100 MHz. Some cards prefer SDR50.",
           },
+          {
+            id: "benchmark",
+            label: "Benchmarks",
+            kind: "toggle",
+            help: "Enable ML Benchmarks to test the card. The actions appear below when ON.",
+          },
+          {
+            id: "benchmarkQuick",
+            label: "Quick R/W benchmark (1 min)",
+            kind: "action",
+            showIf: "benchmark",
+            help: "Check card read/write speed with a 16 MB buffer. Uses a 1 GB temp file. For RAW video, run it in movie mode or PLAY mode.",
+          },
+          {
+            id: "benchmarkBuffer",
+            label: "Buffer R/W benchmark (5 min)",
+            kind: "action",
+            showIf: "benchmark",
+            help: "Checks various buffer sizes. You do not need it for RAW video benchmarks; it is for optimizing video buffering.",
+          },
+          {
+            id: "benchmarkWrite",
+            label: "Buffer write benchmark (inf)",
+            kind: "action",
+            showIf: "benchmark",
+            help: "Experiment for finding optimal write buffer sizes. Results are saved in BENCH.LOG.",
+          },
         ],
       },
     ],
@@ -569,6 +599,7 @@ export function CanonVideoMenu({ scene }: { scene: SceneId }) {
 
   const tab = TABS.find((item) => item.id === tabId) ?? TABS[2];
   const currentPage = tab.pages[page] ?? tab.pages[0];
+  const visibleRows = currentPage.rows.filter((row) => !row.showIf || values[row.showIf] === "ON");
 
   useEffect(() => {
     listRef.current?.scrollTo({ top: 0, left: 0 });
@@ -668,10 +699,10 @@ export function CanonVideoMenu({ scene }: { scene: SceneId }) {
     return `${width} × ${values.fps === "60" ? Math.round(h * 0.6) : h}`;
   })();
 
-  const focusedDef = currentPage.rows.find((row) => row.id === focusRow);
+  const focusedDef = visibleRows.find((row) => row.id === focusRow);
   const bottomHelp =
     note ||
-    (openRow ? currentPage.rows.find((row) => row.id === openRow)?.help : focusedDef?.help) ||
+    (openRow ? visibleRows.find((row) => row.id === openRow)?.help : focusedDef?.help) ||
     tab.help;
 
   useEffect(() => {
@@ -687,7 +718,7 @@ export function CanonVideoMenu({ scene }: { scene: SceneId }) {
         return;
       }
 
-      const row = openRow ? currentPage.rows.find((item) => item.id === openRow) : undefined;
+      const row = openRow ? visibleRows.find((item) => item.id === openRow) : undefined;
 
       if (event.key === "ArrowDown" || event.key === "ArrowUp") {
         event.preventDefault();
@@ -698,11 +729,11 @@ export function CanonVideoMenu({ scene }: { scene: SceneId }) {
           const count = optionsFor(row, values).length;
           setOptionCursor((cursor) => Math.max(0, Math.min(count - 1, cursor + delta)));
         } else {
-          const count = currentPage.rows.length;
-          const index = currentPage.rows.findIndex((item) => item.id === focusRow);
+          const count = visibleRows.length;
+          const index = visibleRows.findIndex((item) => item.id === focusRow);
           if (count === 0) return;
           const next = (index + delta + count) % count;
-          const nextRow = currentPage.rows[next];
+          const nextRow = visibleRows[next];
           setFocusRow(nextRow.id);
           setOpenRow(null);
           setNote("");
@@ -731,7 +762,7 @@ export function CanonVideoMenu({ scene }: { scene: SceneId }) {
           if (option) chooseValue(row, option.value);
           return;
         }
-        const focused = currentPage.rows.find((item) => item.id === focusRow);
+        const focused = visibleRows.find((item) => item.id === focusRow);
         if (!focused) return;
         if (focused.kind === "toggle") toggleValue(focused);
         else toggleRow(focused);
@@ -749,7 +780,7 @@ export function CanonVideoMenu({ scene }: { scene: SceneId }) {
 
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [openRow, optionCursor, focusRow, currentPage, values, page, tab]);
+  }, [openRow, optionCursor, focusRow, visibleRows, currentPage, values, page, tab]);
 
   const displayValue = (row: VideoRowDef) => {
     if (row.id === "resolution") return resolution;
@@ -815,7 +846,7 @@ export function CanonVideoMenu({ scene }: { scene: SceneId }) {
         className={`mcam-list mcam-list--full ${openRow ? "is-active" : ""}`}
         ref={listRef}
       >
-        {currentPage.rows.map((row) => {
+        {visibleRows.map((row) => {
           const isOpen = openRow === row.id;
           const isChoiceOpen = isOpen && row.kind === "choice";
           const isFocus = focusRow === row.id;
