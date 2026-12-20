@@ -74,7 +74,6 @@ const INITIAL_VALUES: Record<string, string> = {
   guide43: "OFF",
   guide169: "Yellow",
   guide239: "OFF",
-  grid3x3: "ON",
   preview: "Real-time",
   preRecord: "OFF",
   recTrigger: "OFF",
@@ -408,7 +407,6 @@ const TABS: VideoTabDef[] = [
           { id: "guide43", label: "4:3 cropmark", kind: "choice", options: [...GUIDE_COLOURS], help: "Display a 4:3 cropmark. Pick Red, Yellow, Green or Blue, or turn it OFF. Never recorded." },
           { id: "guide169", label: "16:9 cropmark", kind: "choice", options: [...GUIDE_COLOURS], help: "Display a 16:9 cropmark. Pick Red, Yellow, Green or Blue, or turn it OFF. Never recorded." },
           { id: "guide239", label: "2.39:1 cropmark", kind: "choice", options: [...GUIDE_COLOURS], help: "Display a 2.39:1 cinema cropmark. Pick Red, Yellow, Green or Blue, or turn it OFF. Never recorded." },
-          { id: "grid3x3", label: "3×3 grid", kind: "toggle", help: "Rule-of-thirds grid across the full open-gate frame. Display-only; never recorded." },
           { id: "previewGuides", label: "Preview cropmarks", kind: "action", help: "Open the full-screen cropmark preview. This is a display aid only; none of the cropmark lines are recorded." },
         ],
       },
@@ -620,7 +618,6 @@ function FramingGuides({ values }: { values: Record<string, string> }) {
   const colour43 = GUIDE_HEX[values.guide43];
   const colour169 = GUIDE_HEX[values.guide169];
   const colour239 = GUIDE_HEX[values.guide239];
-  const grid = values.grid3x3 === "ON";
   return (
     <div className="mcam-guides" aria-hidden="true">
       <svg viewBox="0 0 720 480" preserveAspectRatio="none">
@@ -640,11 +637,6 @@ function FramingGuides({ values }: { values: Record<string, string> }) {
           <g style={{ color: colour239 }} className="mcam-guide mcam-guide--239">
             <rect x="1" y="90" width="718" height="300" />
             <text x="9" y="108">2.39:1</text>
-          </g>
-        ) : null}
-        {grid ? (
-          <g className="mcam-guide-grid">
-            <path d="M240 0V480 M480 0V480 M0 160H720 M0 320H720" />
           </g>
         ) : null}
       </svg>
