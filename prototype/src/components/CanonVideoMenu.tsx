@@ -635,6 +635,7 @@ export function CanonVideoMenu({ scene }: { scene: SceneId }) {
   const [optionCursor, setOptionCursor] = useState(0);
   const [note, setNote] = useState("");
   const [activeTabRow, setActiveTabRow] = useState<"tabs" | "pages">("tabs");
+  const [contentActive, setContentActive] = useState(false);
   const listRef = useRef<HTMLDivElement>(null);
 
   const tab = TABS.find((item) => item.id === tabId) ?? TABS[2];
@@ -655,6 +656,7 @@ export function CanonVideoMenu({ scene }: { scene: SceneId }) {
     setFocusRow(nextTab.pages[0].rows[0].id);
     setNote("");
     setActiveTabRow("tabs");
+    setContentActive(false);
   };
 
   const choosePage = (next: number) => {
@@ -664,6 +666,7 @@ export function CanonVideoMenu({ scene }: { scene: SceneId }) {
     setFocusRow(tab.pages[next].rows[0].id);
     setNote("");
     setActiveTabRow("pages");
+    setContentActive(false);
   };
 
   const openChoice = (row: VideoRowDef) => {
@@ -673,10 +676,12 @@ export function CanonVideoMenu({ scene }: { scene: SceneId }) {
     setFocusRow(row.id);
     setOpenRow(row.id);
     setNote("");
+    setContentActive(true);
   };
 
   const toggleRow = (row: VideoRowDef) => {
     setFocusRow(row.id);
+    setContentActive(true);
     setNote("");
     if (row.kind === "action" || row.kind === "info") {
       setOpenRow(null);
@@ -718,6 +723,7 @@ export function CanonVideoMenu({ scene }: { scene: SceneId }) {
 
   const toggleValue = (row: VideoRowDef) => {
     setFocusRow(row.id);
+    setContentActive(true);
     setValues((current) => ({ ...current, [row.id]: current[row.id] === "ON" ? "OFF" : "ON" }));
     setOpenRow(null);
     setNote("");
@@ -766,6 +772,10 @@ export function CanonVideoMenu({ scene }: { scene: SceneId }) {
 
       if (event.key === "ArrowDown" || event.key === "ArrowUp") {
         event.preventDefault();
+        if (!row && !contentActive) {
+          if (event.key === "ArrowDown") setContentActive(true);
+          return;
+        }
         const delta = event.key === "ArrowDown" ? 1 : -1;
         if (row?.kind === "choice") {
           // D-pad moves ONE cursor: its row background and the rounded green
@@ -793,7 +803,7 @@ export function CanonVideoMenu({ scene }: { scene: SceneId }) {
       if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
         if (row) return;
         const focusedStepper = visibleRows.find((item) => item.id === focusRow);
-        if (focusedStepper?.kind === "stepper") {
+        if (contentActive && focusedStepper?.kind === "stepper") {
           event.preventDefault();
           const delta = event.key === "ArrowRight" ? 1 : -1;
           setValues((current) => {
@@ -812,6 +822,7 @@ export function CanonVideoMenu({ scene }: { scene: SceneId }) {
 
       if (event.key === "Enter" || event.key === " ") {
         event.preventDefault();
+        if (!contentActive) setContentActive(true);
         if (row?.kind === "choice") {
           const option = optionsFor(row, values)[optionCursor];
           if (option) chooseValue(row, option.value);
@@ -835,7 +846,7 @@ export function CanonVideoMenu({ scene }: { scene: SceneId }) {
 
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [openRow, optionCursor, focusRow, visibleRows, currentPage, values, page, tab]);
+  }, [openRow, optionCursor, focusRow, visibleRows, currentPage, values, page, tab, contentActive]);
 
   const displayValue = (row: VideoRowDef) => {
     if (row.id === "resolution") return resolution;
@@ -921,7 +932,7 @@ export function CanonVideoMenu({ scene }: { scene: SceneId }) {
         {visibleRows.map((row) => {
           const isOpen = openRow === row.id;
           const isChoiceOpen = isOpen && row.kind === "choice";
-          const isFocus = focusRow === row.id;
+          const isFocus = contentActive && focusRow === row.id;
           return (
             <div
               className={`mcam-field ${isFocus ? "is-focused" : ""} ${isOpen ? "is-open" : ""} ${row.showIf ? "is-child" : ""}`}

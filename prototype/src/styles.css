@@ -6279,7 +6279,7 @@ input[type="range"]:disabled {
 }
 
 .mcam-full .mcam-field.is-focused > .mcam-row {
-  border-color: #d0d0d0;
+  border-color: #e76d00;
   background: rgba(12, 13, 14, 0.8);
   color: #f0f0f0;
 }
@@ -6292,7 +6292,7 @@ input[type="range"]:disabled {
 }
 
 .mcam-full .mcam-field.is-open > .mcam-row {
-  border-bottom-color: #d0d0d0;
+  border-bottom-color: #e76d00;
 }
 
 .mcam-full .mcam-field.is-focused > .mcam-row .mcam-row-chevron {
@@ -6322,10 +6322,14 @@ input[type="range"]:disabled {
 }
 
 /* The switch/ON colour is status, not active focus.  Green matches the
-   production LVGL menu and leaves orange solely for the active tab row. */
+   production LVGL menu; the orange item outline is shown only after Down. */
 .mcam-full .mcam-row .mcam-switch.is-on {
   border-color: #01ad01;
   background: #01ad01;
+}
+
+.mcam-full .mcam-row-value.is-on {
+  color: #01ad01;
 }
 
 /* Wider label column, so the status/menu column starts further right. */
@@ -6339,7 +6343,7 @@ input[type="range"]:disabled {
 .mcam-full .mcam-accordion {
   margin-left: 317px;
   padding: 0;
-  border: 2px solid #8a8a8a;
+  border: 2px solid #e76d00;
   border-top: 0;
   background: rgba(17, 19, 21, 0.94);
   box-shadow: none;

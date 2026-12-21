@@ -73,8 +73,10 @@ video-menu hierarchy. Clicking a top-level icon makes that icon an orange
 pill and leaves page numbers neutral, with a grey underline under the current
 page as a position cue. Clicking a page number (or changing page with ←/→)
 makes the selected number and underline orange while the parent icon drops
-to a grey pill. Focused setting rows use a pale neutral outline rather than
-orange; orange is reserved for the active tab row.
+to a grey pill. On open, no item has a focus outline; the first ↓ reveals an
+orange outline around the current row, and later ↓/↑ moves it. Changing tab
+or page returns to tab navigation with no item outline until ↓ is pressed
+again.
 
 ## 70D RAW menu study — earlier comparison
 
