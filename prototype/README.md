@@ -68,10 +68,13 @@ same D-pad cursor; mouse hover uses that same state. Toggle rows flip
 immediately — no Q press. `1:1 CROP` and `1×3 ANAMORPHIC` are shown but
 greyed/locked; the reason is shown in the footer.
 
-The two tab rows show only one active level at a time. Clicking a top-level
-icon makes that icon an orange pill and leaves all page numbers neutral.
-Clicking a page number (or changing page with ←/→) makes the selected number
-orange with its underline while the parent icon drops to a grey pill.
+The two tab rows show only one active level at a time, following the R5 C
+video-menu hierarchy. Clicking a top-level icon makes that icon an orange
+pill and leaves page numbers neutral, with a grey underline under the current
+page as a position cue. Clicking a page number (or changing page with ←/→)
+makes the selected number and underline orange while the parent icon drops
+to a grey pill. Focused setting rows use a pale neutral outline rather than
+orange; orange is reserved for the active tab row.
 
 ## 70D RAW menu study — earlier comparison
 

@@ -6279,7 +6279,7 @@ input[type="range"]:disabled {
 }
 
 .mcam-full .mcam-field.is-focused > .mcam-row {
-  border-color: #e76d00;
+  border-color: #d0d0d0;
   background: rgba(12, 13, 14, 0.8);
   color: #f0f0f0;
 }
@@ -6292,7 +6292,7 @@ input[type="range"]:disabled {
 }
 
 .mcam-full .mcam-field.is-open > .mcam-row {
-  border-bottom-color: #e76d00;
+  border-bottom-color: #d0d0d0;
 }
 
 .mcam-full .mcam-field.is-focused > .mcam-row .mcam-row-chevron {
@@ -6305,8 +6305,8 @@ input[type="range"]:disabled {
 }
 
 .mcam-full .mcam-row.is-focused .mcam-switch.is-on {
-  border-color: #e76d00;
-  background: #e76d00;
+  border-color: #01ad01;
+  background: #01ad01;
 }
 
 .mcam-full .mcam-row.is-focused .mcam-switch.is-on i {
@@ -6318,7 +6318,14 @@ input[type="range"]:disabled {
 }
 
 .mcam-full .mcam-field.is-focused > .mcam-row .mcam-row-value.is-on {
-  color: #ff9d4f;
+  color: #01ad01;
+}
+
+/* The switch/ON colour is status, not active focus.  Green matches the
+   production LVGL menu and leaves orange solely for the active tab row. */
+.mcam-full .mcam-row .mcam-switch.is-on {
+  border-color: #01ad01;
+  background: #01ad01;
 }
 
 /* Wider label column, so the status/menu column starts further right. */
@@ -6332,7 +6339,7 @@ input[type="range"]:disabled {
 .mcam-full .mcam-accordion {
   margin-left: 317px;
   padding: 0;
-  border: 2px solid #e76d00;
+  border: 2px solid #8a8a8a;
   border-top: 0;
   background: rgba(17, 19, 21, 0.94);
   box-shadow: none;
@@ -7217,7 +7224,8 @@ input[type="range"]:disabled {
 }
 
 .mcam-screen[data-tab-row="tabs"] .mcam-page.is-active::after {
-  display: none;
+  display: block;
+  background: #8a8a8a;
 }
 
 .mcam-screen[data-tab-row="pages"] .mcam-tab.is-active {
