@@ -293,7 +293,7 @@ const TABS: VideoTabDef[] = [
   {
     id: "record",
     title: "Recording / Media Setup",
-    help: "Always open gate 3:2 at 1832×1222, 14-bit lossless. Pick the frame rate. Legacy ML controls live on page 2.",
+    help: "Always open gate 3:2 at 1832×1222, 14-bit lossless. Pick the frame rate. Legacy tuning controls sit below on the same RAW page.",
     pages: [
       {
         label: "RAW VIDEO",
@@ -302,11 +302,6 @@ const TABS: VideoTabDef[] = [
           { id: "fps", label: "Frame rate", kind: "choice", help: "24p, 25p or 30p — native Canon movie-mode frame rates. The open-gate frame stays 3:2." },
           { id: "captureInfo", label: "Frame", kind: "info", help: "Open gate 3:2 at maximum width — 1832×1222. No aspect is burned in; crop later in post." },
           { id: "qualityInfo", label: "Quality", kind: "info", help: "14-bit lossless — full 14-bit data in smaller files than uncompressed. Fixed for shooting." },
-        ],
-      },
-      {
-        label: "ADVANCED RAW",
-        rows: [
           { id: "sensor", label: "Sensor Mode", kind: "choice", help: "Legacy ML readout control. FULL WIDTH is the tested 3×3 mode." },
           { id: "resolution", label: "Resolution", kind: "choice", help: "Legacy ML width override; can differ from the simple Open gate preset." },
           { id: "aspect", label: "Aspect ratio", kind: "choice", help: "Legacy ML aspect override; the simple RAW screen uses only open gate 3:2." },
@@ -517,33 +512,6 @@ const TABS: VideoTabDef[] = [
             options: ["SDR50", "SDR104"],
             help: "SDR104 is needed above 100 MHz. Some cards prefer SDR50.",
           },
-          {
-            id: "benchmark",
-            label: "Benchmarks",
-            kind: "toggle",
-            help: "Enable ML Benchmarks to test the card. The actions appear below when ON.",
-          },
-          {
-            id: "benchmarkQuick",
-            label: "Quick R/W benchmark (1 min)",
-            kind: "action",
-            showIf: "benchmark",
-            help: "Check card read/write speed with a 16 MB buffer. Uses a 1 GB temp file. For RAW video, run it in movie mode or PLAY mode.",
-          },
-          {
-            id: "benchmarkBuffer",
-            label: "Buffer R/W benchmark (5 min)",
-            kind: "action",
-            showIf: "benchmark",
-            help: "Checks various buffer sizes. You do not need it for RAW video benchmarks; it is for optimizing video buffering.",
-          },
-          {
-            id: "benchmarkWrite",
-            label: "Buffer write benchmark (inf)",
-            kind: "action",
-            showIf: "benchmark",
-            help: "Experiment for finding optimal write buffer sizes. Results are saved in BENCH.LOG.",
-          },
         ],
       },
     ],
@@ -555,10 +523,10 @@ const TABS: VideoTabDef[] = [
 // entries in the user's saved MENUS.CFG.
 const SHORTCUT_SOURCES: Array<[VideoTabId, number, string]> = [
   ["record", 0, "rawVideo"],
-  ["record", 1, "resolution"],
-  ["record", 1, "aspect"],
-  ["record", 1, "dataFormat"],
-  ["record", 4, "recNotify"],
+  ["record", 0, "resolution"],
+  ["record", 0, "aspect"],
+  ["record", 0, "dataFormat"],
+  ["record", 3, "recNotify"],
   ["exposure", 0, "shutterFineTune"],
   ["monitor", 1, "globalDraw"],
   ["media", 0, "sdFrequency"],
@@ -773,7 +741,22 @@ export function CanonVideoMenu({ scene }: { scene: SceneId }) {
       if (event.key === "ArrowDown" || event.key === "ArrowUp") {
         event.preventDefault();
         if (!row && !contentActive) {
-          if (event.key === "ArrowDown") setContentActive(true);
+          if (event.key === "ArrowDown") {
+            if (activeTabRow === "tabs") setActiveTabRow("pages");
+            else setContentActive(true);
+          } else if (activeTabRow === "pages") {
+            setActiveTabRow("tabs");
+          }
+          return;
+        }
+        if (
+          !row &&
+          contentActive &&
+          event.key === "ArrowUp" &&
+          focusRow === visibleRows[0]?.id
+        ) {
+          setContentActive(false);
+          setActiveTabRow("pages");
           return;
         }
         const delta = event.key === "ArrowDown" ? 1 : -1;
@@ -813,6 +796,13 @@ export function CanonVideoMenu({ scene }: { scene: SceneId }) {
           setNote("");
           return;
         }
+        if (!contentActive && activeTabRow === "tabs") {
+          event.preventDefault();
+          const delta = event.key === "ArrowRight" ? 1 : -1;
+          const index = TABS.findIndex((item) => item.id === tabId);
+          chooseTab(TABS[(index + delta + TABS.length) % TABS.length].id);
+          return;
+        }
         if (tab.pages.length < 2) return;
         event.preventDefault();
         const delta = event.key === "ArrowRight" ? 1 : -1;
@@ -822,7 +812,11 @@ export function CanonVideoMenu({ scene }: { scene: SceneId }) {
 
       if (event.key === "Enter" || event.key === " ") {
         event.preventDefault();
-        if (!contentActive) setContentActive(true);
+        if (!contentActive) {
+          if (activeTabRow === "tabs") setActiveTabRow("pages");
+          else setContentActive(true);
+          return;
+        }
         if (row?.kind === "choice") {
           const option = optionsFor(row, values)[optionCursor];
           if (option) chooseValue(row, option.value);
@@ -846,7 +840,7 @@ export function CanonVideoMenu({ scene }: { scene: SceneId }) {
 
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [openRow, optionCursor, focusRow, visibleRows, currentPage, values, page, tab, contentActive]);
+  }, [openRow, optionCursor, focusRow, visibleRows, currentPage, values, page, tab, contentActive, activeTabRow]);
 
   const displayValue = (row: VideoRowDef) => {
     if (row.id === "resolution") return resolution;

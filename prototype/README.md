@@ -16,9 +16,8 @@ review.
 ## Video-only Canon menu (default)
 
 `src/components/CanonVideoMenu.tsx` is the complete video-only menu map:
-seven icon tabs and 15 pages; 79 rows are shown by default, with child tuning
-rows appearing while their overlay is ON and 3 card-benchmark actions while
-Benchmarks is ON. The RAW screen was simplified on top of
+seven icon tabs and 14 pages; 75 rows are shown by default, with child tuning
+rows appearing while their overlay is ON. The RAW screen was simplified on top of
 ML's source rows; see the bullets below. See **[VIDEO-MENU.md](VIDEO-MENU.md)** for the full source-to-tab
 mapping, inclusion/exclusion rules and the remaining gaps.
 
@@ -26,10 +25,11 @@ mapping, inclusion/exclusion rules and the remaining gaps.
   Lock/Presets, movie Auto ISO limits, A-ISO smoothness, Expo Override,
   Gradual Exposure, HDR video.
 - **Look** — Picture Style, Vignetting, Black level.
-- **Recording / Media Setup** — 5 pages. **RAW VIDEO** is now one decision:
+- **Recording / Media Setup** — 4 pages. **RAW VIDEO** is now one merged page:
   RAW video ON/OFF, Frame rate **24p / 25p / 30p**, fixed **Open gate 3:2 ·
-  1832×1222 ·14-bit lossless**. **ADVANCED RAW** keeps ML's legacy Sensor
-  Mode, Resolution, Aspect ratio and Data format overrides. Then Aux, MLV
+  1832×1222 ·14-bit lossless**, followed by ML's legacy Sensor Mode,
+  Resolution, Aspect ratio and Data format controls on the same scrolling
+  page. Then AUX, MLV
   Advanced and Movie Tools.
 - **Audio** — mlv_snd sound enable, sample rate, audio delay.
 - **Screen** (the monitor-icon tab, formerly Monitoring) — 3 pages.
@@ -50,16 +50,13 @@ mapping, inclusion/exclusion rules and the remaining gaps.
   linking the inner targets, white R/M/B/C/G/Y labels, white centre reticle,
   and two tilted hollow color boxes per hue (larger outer, smaller inner).
   No opaque backing and no `VEC` label.
-- **Media & Playback** — Playback action, SD Frequency, Access Mode, and an
-  opt-in Benchmarks toggle. Turning it ON adds ML's Card Benchmarks actions:
-  Quick R/W benchmark (1 min), Buffer R/W benchmark (5 min), and Buffer write
-  benchmark (inf). CF+SD is omitted because the 70D has one card slot.
-- **My Menu** — the star tab. Nine video-relevant starred shortcuts, mirroring the
+- **Media & Playback** — Playback action, SD Frequency and Access Mode.
+  The unavailable Benchmarks module and its actions were removed.
+- **My Menu** — the star tab. Eight video-relevant starred shortcuts, mirroring the
   user's saved `MENUS.CFG`: RAW video, Resolution, Aspect ratio, Data format,
   REC key, REC/STBY notify, Shutter fine-tuning, Global Draw, SD Frequency.
   Editing one here edits the source setting — it is the same live value.
-  The RAW shortcuts target the Advanced RAW page; the simple RAW page remains
-  four rows (RAW video, Frame rate, Frame, Quality).
+  The RAW tuning shortcuts target the merged RAW VIDEO page.
 
 Click an icon tab to switch topic and a page number to switch that topic's page.
 Use the D-pad keys: ↑/↓ moves the cursor, Enter opens/applies, Esc backs out,
@@ -73,10 +70,11 @@ video-menu hierarchy. Clicking a top-level icon makes that icon an orange
 pill and leaves page numbers neutral, with a grey underline under the current
 page as a position cue. Clicking a page number (or changing page with ←/→)
 makes the selected number and underline orange while the parent icon drops
-to a grey pill. On open, no item has a focus outline; the first ↓ reveals an
-orange outline around the current row, and later ↓/↑ moves it. Changing tab
-or page returns to tab navigation with no item outline until ↓ is pressed
-again.
+to a grey pill. On open, no item has a focus outline. The first ↓ moves from
+the icon row to the numbered page row; the second ↓ reveals the orange
+outline on the first setting. ↑ from the first setting returns to the page
+row, and another ↑ returns to the icon row. On the icon row ←/→ changes the
+top-level tab; on the page row it changes pages within that tab.
 
 ## 70D RAW menu study — earlier comparison
 
