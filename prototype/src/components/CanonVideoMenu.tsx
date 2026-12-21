@@ -298,7 +298,7 @@ const TABS: VideoTabDef[] = [
       {
         label: "RAW VIDEO",
         rows: [
-          { id: "aspect", label: "Aspect ratio", kind: "info", help: "Locked to Open Gate 3:2: full-width 3×3 readout with 1832 × 1222 px result. Crop in post." },
+          { id: "aspect", label: "Aspect ratio", kind: "info", help: "Locked to Open Gate 3:2: native full-width readout with 1832 × 1222 px result. Crop in post." },
           { id: "fps", label: "Frame rate", kind: "choice", help: "24p or 30p — native Canon movie-mode frame rates. The open-gate frame stays 3:2." },
           {
             id: "dataFormat",
@@ -839,6 +839,7 @@ export function CanonVideoMenu({ scene }: { scene: SceneId }) {
 
   const displayValue = (row: VideoRowDef) => {
     if (row.id === "resolution") return resolution;
+    if (row.id === "aspect") return "3:2 Open Gate";
     if (row.id === "captureInfo") {
       return values.resolution === "1832" && values.aspect === "3:2" && values.sensor === "full"
         ? "Open gate 3:2"
@@ -942,7 +943,7 @@ export function CanonVideoMenu({ scene }: { scene: SceneId }) {
                   >
                     {displayValue(row)}
                     {row.id === "aspect" ? (
-                      <span className="mcam-row-meta">{" "}Open Gate · 3×3 · {resolution}</span>
+                      <span className="mcam-row-meta">{" "}{resolution}</span>
                     ) : row.id === "sensor" ? (
                       <span className="mcam-row-meta">{" "}3×3</span>
                     ) : row.id === "cropBitmap" ? (

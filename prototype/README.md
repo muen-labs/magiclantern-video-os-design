@@ -26,7 +26,7 @@ mapping, inclusion/exclusion rules and the remaining gaps.
   Gradual Exposure, HDR video.
 - **Look** — Picture Style, Vignetting, Black level.
 - **Recording / Media Setup** — 4 pages. **RAW VIDEO** is now one merged page:
-  locked **Aspect ratio 3:2** with gray **Open Gate · 3×3 · 1832×1222**
+  locked **Aspect ratio 3:2 Open Gate** with gray **1832×1222**
   at the top, **Frame rate** offering only **24p / 30p**, **Data format**,
   and the RAW video ON/OFF switch at the bottom. Frame, Resolution, Quality
   and Sensor Mode are no longer separate rows. Then AUX, MLV Advanced and
