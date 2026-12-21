@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en" data-theme="orange">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Video OS — Theme directions</title>
+<style>
+  :root {
+    --page: #07090c;
+    --page-2: #0b1015;
+    --card: #10161c;
+    --card-line: #24313d;
+    --site-text: #edf2f6;
+    --site-muted: #91a1ad;
+    --site-faint: #627382;
+    --accent: #e76d00;
+    --accent-rgb: 231,109,0;
+    --accent-light: #d95e4c;
+    --accent-light-rgb: 217,94,76;
+    --accent-ink: #ffffff;
+    --screen: #0c0d0e;
+    --topbar: #121212;
+    --pagebar: #101112;
+    --row: #0f1112;
+    --row-active: #111416;
+    --text: #e6e6e6;
+    --text-active: #f0f0f0;
+    --dim: #8a8a8a;
+    --line: #292b2d;
+    --on: #01ad01;
+    --warn: #e76d00;
+    --danger: #ea0001;
+  }
+  html[data-theme="dark-red"] {
+    --accent: #c80000; --accent-rgb: 200,0,0;
+    --accent-light: #ea0001; --accent-light-rgb: 234,0,1;
+  }
+  html[data-theme="dark-blue"] {
+    --accent: #0042d4; --accent-rgb: 0,66,212;
+    --accent-light: #20bbd9; --accent-light-rgb: 32,187,217;
+  }
+  html[data-theme="dark-green"] {
+    --accent: #009900; --accent-rgb: 0,153,0;
+    --accent-light: #01ad01; --accent-light-rgb: 1,173,1;
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--page); }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    color: var(--site-text);
+    font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background:
+      radial-gradient(1000px 500px at 14% -8%, rgba(var(--accent-rgb), .12), transparent 68%),
+      radial-gradient(900px 480px at 96% 18%, rgba(60,90,120,.10), transparent 70%),
+      var(--page);
+    transition: background .25s ease;
+  }
+  .wrap { width: min(1420px, calc(100% - 48px)); margin: 0 auto; padding: 52px 0 64px; }
+  .eyebrow {
+    display: flex; align-items: center; gap: 12px;
+    color: var(--site-muted);
+    font-size: 12px; font-weight: 650; letter-spacing: .18em; text-transform: uppercase;
+  }
+  .eyebrow .mark { display: flex; gap: 3px; }
+  .eyebrow .mark i { width: 7px; height: 15px; border-radius: 2px; display: block; }
+  .eyebrow .mark i:nth-child(1) { background: #e76d00; }
+  .eyebrow .mark i:nth-child(2) { background: #c80000; }
+  .eyebrow .mark i:nth-child(3) { background: #0042d4; }
+  .eyebrow .mark i:nth-child(4) { background: #009900; }
+  header.intro { display: flex; align-items: flex-end; justify-content: space-between; gap: 36px; margin: 22px 0 36px; }
+  h1 { margin: 0; max-width: 900px; font-size: clamp(32px, 3.8vw, 54px); line-height: 1.04; letter-spacing: -.035em; font-weight: 560; }
+  h1 em { font-style: normal; color: var(--accent-light); }
+  .intro p { margin: 0 0 4px; max-width: 390px; color: var(--site-muted); font-size: 15px; line-height: 1.58; }
+  .intro p strong { color: var(--site-text); font-weight: 550; }
+  .themes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 26px; }
+  .theme {
+    --accent: #e76d00; --accent-rgb: 231,109,0;
+    --accent-light: #d95e4c; --accent-light-rgb: 217,94,76;
+    position: relative; text-align: left; color: inherit; cursor: pointer;
+    border: 1px solid var(--card-line); border-radius: 13px; overflow: hidden;
+    background: linear-gradient(155deg, var(--card), #0c1217);
+    padding: 0; font: inherit;
+    transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+  }
+  .theme.dark-red { --accent: #c80000; --accent-rgb: 200,0,0; --accent-light: #ea0001; --accent-light-rgb: 234,0,1; }
+  .theme.dark-blue { --accent: #0042d4; --accent-rgb: 0,66,212; --accent-light: #20bbd9; --accent-light-rgb: 32,187,217; }
+  .theme.dark-green { --accent: #009900; --accent-rgb: 0,153,0; --accent-light: #01ad01; --accent-light-rgb: 1,173,1; }
+  .theme:hover { transform: translateY(-2px); border-color: rgba(var(--accent-light-rgb), .55); }
+  .theme:focus-visible { outline: 2px solid var(--accent-light); outline-offset: 3px; }
+  .theme[aria-pressed="true"] { border-color: rgba(var(--accent-light-rgb), .9); box-shadow: 0 0 0 1px rgba(var(--accent-light-rgb), .24), 0 16px 40px rgba(0,0,0,.28); }
+  .theme[aria-pressed="true"]::after {
+    content: "SELECTED"; position: absolute; right: 14px; top: 14px;
+    font-size: 9px; font-weight: 700; letter-spacing: .12em; color: var(--accent-light);
+  }
+  .theme .spread { display: flex; height: 74px; }
+  .theme .spread span { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; padding: 0 0 10px 14px; font-size: 10px; font-weight: 650; letter-spacing: .08em; text-transform: uppercase; }
+  .theme .spread .fill { background: var(--accent); color: var(--accent-ink); }
+  .theme .spread .glow { background: var(--accent-light); color: #150d08; }
+  .theme .copy { padding: 18px 18px 19px; }
+  .theme h2 { margin: 0 0 5px; font-size: 20px; letter-spacing: -.02em; font-weight: 560; }
+  .theme .code { color: var(--site-muted); font: 12px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  .theme .note { margin: 11px 0 0; color: var(--site-muted); font-size: 12px; line-height: 1.5; }
+  .workspace { display: grid; grid-template-columns: minmax(0, 720px) minmax(250px, 1fr); gap: 30px; align-items: start; }
+  .screen-section { min-width: 0; }
+  .screen-cap { display: flex; justify-content: space-between; color: var(--site-faint); font-size: 11px; letter-spacing: .11em; text-transform: uppercase; margin-bottom: 10px; }
+  .bezel { padding: 12px; border-radius: 14px; background: #070a0d; border: 1px solid #222b32; box-shadow: 0 24px 60px rgba(0,0,0,.42); }
+  .screen {
+    width: 100%; aspect-ratio: 3 / 2; overflow: hidden; display: flex; flex-direction: column;
+    color: var(--text); background: var(--screen);
+    font-family: "Roboto Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+    font-size: 20px;
+  }
+  .topbar { height: 46px; flex: 0 0 46px; display: flex; align-items: center; padding: 0 20px; background: var(--topbar); border-bottom: 1px solid #0b0d0e; }
+  .tabs { display: flex; align-items: center; gap: 10px; flex: 1; }
+  .tab {
+    width: 35px; height: 30px; display: grid; place-items: center; color: #7e7e7e;
+    border-radius: 5px; background: transparent;
+  }
+  .tab svg { width: 23px; height: 23px; stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+  .tab.active { color: #fff; background: var(--accent); }
+  .screen-title { color: #b6b6b6; font-size: 23px; font-weight: 500; letter-spacing: -.01em; padding-right: 22px; }
+  .pagebar { height: 43px; flex: 0 0 43px; display: flex; align-items: stretch; justify-content: space-between; padding: 0 20px; background: var(--pagebar); }
+  .pages { display: flex; gap: 24px; align-items: stretch; }
+  .page { position: relative; display: flex; align-items: center; padding: 0 5px; font-size: 23px; font-weight: 500; color: #a4a4a4; }
+  .page.active { color: var(--accent-light); }
+  .page.active::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--accent-light); }
+  .page-title { display: flex; align-items: center; color: #cfcfcf; font-size: 23px; }
+  .rows { flex: 1; padding-top: 1px; }
+  .row { min-height: 41px; display: flex; align-items: center; margin: 0 1px; padding: 0 18px; border: 2px solid transparent; border-radius: 2px; background: var(--row); color: var(--text); }
+  .row:nth-child(even) { background: #0e1011; }
+  .row-label { flex: 1; font-size: 21px; font-weight: 500; letter-spacing: .005em; }
+  .row-value { font-size: 20px; color: var(--text); }
+  .row-value.on { color: var(--on); }
+  .row-value.detail { color: var(--dim); font-size: 12px; margin-left: 9px; }
+  .row.focused { border-color: var(--accent); background: var(--row-active); color: var(--text-active); }
+  .row.focused .row-value { color: var(--accent-light); }
+  .row.focused .row-value.on { color: var(--on); }
+  .switch { width: 38px; height: 21px; margin-left: 20px; border-radius: 20px; background: var(--on); position: relative; flex: 0 0 auto; }
+  .switch::after { content: ""; width: 18px; height: 18px; border-radius: 50%; background: #fff; position: absolute; right: 2px; top: 1.5px; }
+  .switch.off { background: #3b3f42; }
+  .switch.off::after { right: auto; left: 2px; }
+  .chev { width: 12px; height: 12px; margin-left: 22px; border-top: 2px solid #777; border-right: 2px solid #777; transform: rotate(45deg); flex: 0 0 auto; }
+  .focused .chev { border-color: var(--accent-light); }
+  .bottombar { height: 38px; flex: 0 0 38px; display: flex; align-items: center; justify-content: space-between; padding: 0 18px; color: #a3a3a3; background: #0c0e0f; font-size: 15px; }
+  .bottombar .output { color: #d2d2d2; font-size: 16px; white-space: nowrap; }
+  .inspector { padding-top: 29px; }
+  .inspector .label { color: var(--site-faint); font-size: 11px; font-weight: 650; letter-spacing: .14em; text-transform: uppercase; margin: 0 0 10px; }
+  .inspector h2 { margin: 0 0 7px; font-size: 31px; font-weight: 550; letter-spacing: -.025em; color: var(--accent-light); }
+  .inspector .lede { color: var(--site-muted); font-size: 14px; line-height: 1.55; margin: 0 0 22px; max-width: 360px; }
+  .swatchlist { border-top: 1px solid var(--card-line); margin-bottom: 24px; }
+  .swatch-row { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--card-line); }
+  .swatch { width: 34px; height: 34px; border-radius: 7px; flex: 0 0 auto; box-shadow: inset 0 0 0 1px rgba(255,255,255,.1); }
+  .swatch-row .name { flex: 1; }
+  .swatch-row .name strong { display: block; font-size: 13px; font-weight: 550; }
+  .swatch-row .name small { display: block; color: var(--site-muted); font-size: 11px; margin-top: 2px; }
+  .swatch-row code { color: var(--site-muted); font: 11px ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .roles { display: grid; gap: 8px; }
+  .role { display: flex; align-items: center; gap: 9px; color: var(--site-muted); font-size: 12px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex: 0 0 auto; }
+  .callout { margin-top: 26px; padding: 14px 15px; border: 1px solid var(--card-line); border-radius: 9px; color: var(--site-muted); background: rgba(16,22,28,.55); font-size: 12px; line-height: 1.55; }
+  .callout strong { color: var(--site-text); font-weight: 550; }
+  footer { margin-top: 34px; padding-top: 17px; border-top: 1px solid var(--card-line); display: flex; justify-content: space-between; gap: 24px; color: var(--site-faint); font-size: 11px; line-height: 1.55; }
+  footer .right { text-align: right; }
+  kbd { font: 10px ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--site-muted); border: 1px solid var(--card-line); border-radius: 4px; padding: 2px 5px; }
+  @media (max-width: 1050px) {
+    .workspace { grid-template-columns: 1fr; }
+    .inspector { display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; }
+    .inspector .leading, .inspector .callout { grid-column: 1 / -1; }
+    .intro { display: block; }
+    .intro p { margin-top: 20px; }
+  }
+  @media (max-width: 720px) {
+    .wrap { width: min(100% - 24px, 560px); padding-top: 28px; }
+    .themes { grid-template-columns: 1fr 1fr; }
+    .bezel { padding: 7px; border-radius: 9px; }
+    .screen { font-size: 15px; }
+    .topbar { height: 37px; flex-basis: 37px; padding: 0 11px; }
+    .tab { width: 27px; height: 25px; }
+    .tab svg { width: 18px; height: 18px; }
+    .tabs { gap: 3px; }
+    .screen-title, .page-title { font-size: 17px; }
+    .pagebar { height: 32px; flex-basis: 32px; padding: 0 11px; }
+    .page { font-size: 17px; }
+    .pagebar .pages { gap: 12px; }
+    .row { min-height: 29px; padding: 0 9px; }
+    .row-label { font-size: 15px; }
+    .row-value { font-size: 15px; }
+    .row-value.detail { display: none; }
+    .switch { width: 30px; height: 17px; margin-left: 10px; }
+    .switch::after { width: 14px; height: 14px; }
+    .chev { margin-left: 12px; width: 9px; height: 9px; }
+    .bottombar { height: 27px; flex-basis: 27px; padding: 0 9px; font-size: 11px; }
+    .bottombar .output { font-size: 11px; }
+    .inspector { display: block; }
+    footer { display: block; }
+    footer .right { text-align: left; margin-top: 8px; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow"><span class="mark"><i></i><i></i><i></i><i></i></span><span>Video OS · EOS 70D · Theme directions</span></div>
+  <header class="intro">
+    <h1>Four quieter accents for <em>Video OS.</em></h1>
+    <p><strong>One palette, four moods.</strong> These previews use colours the 70D’s ML palette can actually display. Only the selection accent changes — the simplified ML menus stay blue.</p>
+  </header>
+
+  <div class="themes" role="group" aria-label="Choose a Video OS theme">
+    <button class="theme orange" type="button" data-theme="orange" aria-pressed="true">
+      <div class="spread"><span class="fill">Fill</span><span class="glow">Highlight</span></div>
+      <div class="copy"><h2>Orange</h2><div class="code">#E76D00 · #D95E4C</div><p class="note">Warm and immediate. The recommended default; distinct from the blue ML menus.</p></div>
+    </button>
+    <button class="theme dark-red" type="button" data-theme="dark-red" aria-pressed="false">
+      <div class="spread"><span class="fill">Fill</span><span class="glow">Highlight</span></div>
+      <div class="copy"><h2>Dark Red</h2><div class="code">#C80000 · #EA0001</div><p class="note">A restrained brick-red selection, with red highlights at the active page.</p></div>
+    </button>
+    <button class="theme dark-blue" type="button" data-theme="dark-blue" aria-pressed="false">
+      <div class="spread"><span class="fill">Fill</span><span class="glow">Highlight</span></div>
+      <div class="copy"><h2>Dark Blue</h2><div class="code">#0042D4 · #20BBD9</div><p class="note">The current blue baseline. Cool, familiar and the closest to ML’s own look.</p></div>
+    </button>
+    <button class="theme dark-green" type="button" data-theme="dark-green" aria-pressed="false">
+      <div class="spread"><span class="fill">Fill</span><span class="glow">Highlight</span></div>
+      <div class="copy"><h2>Dark Green</h2><div class="code">#009900 · #01AD01</div><p class="note">A deep green accent. ON switches remain a separate, fixed green semantic colour.</p></div>
+    </button>
+  </div>
+
+  <div class="workspace">
+    <section class="screen-section" aria-label="Interactive Video OS Screen page preview">
+      <div class="screen-cap"><span>Live preview · 720 × 480 menu, not HUD</span><span id="screen-cap-theme">Orange</span></div>
+      <div class="bezel">
+        <div class="screen" aria-label="Video OS Screen page with proposed Theme row">
+          <div class="topbar">
+            <div class="tabs">
+              <span class="tab" title="Exposure"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3z"/></svg></span>
+              <span class="tab" title="Look"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8" cy="9" r="1.5"/><path d="M21 15l-5-5L5 20"/></svg></span>
+              <span class="tab" title="Recording"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 4v16M16 4v16M3 9h5M3 15h5M16 9h5M16 15h5"/></svg></span>
+              <span class="tab" title="Audio"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 8c1.3 2 1.3 6 0 8M20 5c2.7 3.5 2.7 10.5 0 14"/></svg></span>
+              <span class="tab active" title="Screen"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span>
+              <span class="tab" title="Media"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/><rect x="9" y="11" width="6" height="6" rx="1"/></svg></span>
+              <span class="tab" title="My Menu"><svg viewBox="0 0 24 24"><path d="M12 3l2.8 5.7 6.3.9-4.5 4.4 1 6.2-5.6-3-5.6 3 1-6.2L3 9.6l6.3-.9z"/></svg></span>
+            </div>
+            <div class="screen-title">Screen</div>
+          </div>
+          <div class="pagebar">
+            <div class="pages"><span class="page active">1</span><span class="page">2</span><span class="page">3</span></div>
+            <div class="page-title">Screen</div>
+          </div>
+          <div class="rows">
+            <div class="row"><span class="row-label">Cropmarks</span><span class="row-value on">ON</span><span class="switch"></span></div>
+            <div class="row"><span class="row-label">Marker</span><span class="row-value">Cinemascope</span><span class="row-value detail">2.39:1</span><span class="chev"></span></div>
+            <div class="row"><span class="row-label">Show in photo mode</span><span class="row-value">OFF</span><span class="switch off"></span></div>
+            <div class="row"><span class="row-label">Show in PLAY mode</span><span class="row-value on">ON</span><span class="switch"></span></div>
+            <div class="row"><span class="row-label">Tally</span><span class="row-value on">ON</span><span class="switch"></span></div>
+            <div class="row focused"><span class="row-label">Theme</span><span class="row-value" id="demo-theme-name">Orange</span><span class="chev"></span></div>
+          </div>
+          <div class="bottombar"><span>Choose the Video OS accent colour. ML menus stay blue.</span><span class="output">1832 × 1222 · 24p</span></div>
+        </div>
+      </div>
+    </section>
+
+    <aside class="inspector">
+      <div class="leading">
+        <p class="label">Selected direction</p>
+        <h2 id="theme-name">Orange</h2>
+        <p class="lede" id="theme-description">Warm and immediate. The recommended default; distinct from the blue ML menus.</p>
+        <div class="swatchlist">
+          <div class="swatch-row"><span class="swatch" style="background:var(--accent)"></span><div class="name"><strong>Selection fill</strong><small id="fill-role">Top tab pill, focused row outline, dialog accents</small></div><code id="fill-code">#E76D00</code></div>
+          <div class="swatch-row"><span class="swatch" style="background:var(--accent-light)"></span><div class="name"><strong>Highlight accent</strong><small>Active page number, underline, small accent text</small></div><code id="light-code">#D95E4C</code></div>
+        </div>
+      </div>
+      <div class="roles">
+        <div class="role"><span class="dot" style="background:#01ad01"></span>ON state stays semantic green</div>
+        <div class="role"><span class="dot" style="background:#e76d00"></span>Warnings stay amber/orange</div>
+        <div class="role"><span class="dot" style="background:#ea0001"></span>REC / danger stays red</div>
+        <div class="role"><span class="dot" style="background:#0042d4"></span>Simplified ML menus stay blue</div>
+      </div>
+      <div class="callout"><strong>Illustrative preview.</strong> Accent values are anchored to the 70D’s portable ML palette, so they should survive 8-bit quantisation. The page simulates the proposed menu; no firmware theme setting has been added yet.<br><br>Use <kbd>←</kbd> <kbd>→</kbd> to compare.</div>
+    </aside>
+  </div>
+  <footer><div>VIDEO OS · THEME STUDY · 21 DEC 2026<br>Neutral chrome and semantic status colours remain unchanged.</div><div class="right">The theme row is a proposed placement on Video OS → Screen.<br>ML menu palette is not part of this switcher.</div></footer>
+</div>
+<script>
+(() => {
+  const descriptions = {
+    'orange': ['Orange', '#E76D00', '#D95E4C', 'Warm and immediate. The recommended default; distinct from the blue ML menus.'],
+    'dark-red': ['Dark Red', '#C80000', '#EA0001', 'A restrained brick-red selection, with red highlights at the active page.'],
+    'dark-blue': ['Dark Blue', '#0042D4', '#20BBD9', 'The current blue baseline. Cool, familiar and the closest to ML’s own look.'],
+    'dark-green': ['Dark Green', '#009900', '#01AD01', 'A deep green accent. ON switches remain a separate, fixed green semantic colour.']
+  };
+  const order = Object.keys(descriptions);
+  const buttons = [...document.querySelectorAll('.theme')];
+  function select(theme, focus) {
+    if (!descriptions[theme]) return;
+    document.documentElement.dataset.theme = theme;
+    const [name, fill, light, lede] = descriptions[theme];
+    document.getElementById('theme-name').textContent = name;
+    document.getElementById('demo-theme-name').textContent = name;
+    document.getElementById('screen-cap-theme').textContent = name;
+    document.getElementById('theme-description').textContent = lede;
+    document.getElementById('fill-code').textContent = fill;
+    document.getElementById('light-code').textContent = light;
+    document.getElementById('fill-role').textContent = name === 'orange' ? 'Selection fill — also the reserved warning hue' : 'Top tab pill, focused row outline, dialog accents';
+    buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.theme === theme)));
+    if (focus) buttons.find(b => b.dataset.theme === theme).focus();
+  }
+  buttons.forEach(button => button.addEventListener('click', () => select(button.dataset.theme)));
+  document.addEventListener('keydown', event => {
+    if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+    const active = document.documentElement.dataset.theme;
+    const direction = event.key === 'ArrowRight' ? 1 : -1;
+    select(order[(order.indexOf(active) + direction + order.length) % order.length], true);
+  });
+})();
+</script>
+</body>
+</html>
