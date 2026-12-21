@@ -16,7 +16,7 @@ review.
 ## Video-only Canon menu (default)
 
 `src/components/CanonVideoMenu.tsx` is the complete video-only menu map:
-seven icon tabs and 14 pages; 72 rows are shown by default, with child tuning
+seven icon tabs and 14 pages; 70 rows are shown by default, with child tuning
 rows appearing while their overlay is ON. The RAW screen was simplified on top of
 ML's source rows; see the bullets below. See **[VIDEO-MENU.md](VIDEO-MENU.md)** for the full source-to-tab
 mapping, inclusion/exclusion rules and the remaining gaps.
@@ -26,11 +26,11 @@ mapping, inclusion/exclusion rules and the remaining gaps.
   Gradual Exposure, HDR video.
 - **Look** — Picture Style, Vignetting, Black level.
 - **Recording / Media Setup** — 4 pages. **RAW VIDEO** is now one merged page:
-  RAW video ON/OFF, Frame rate **24p / 25p / 30p**, fixed **14-bit
-  lossless Quality**, Sensor Mode with a gray **3×3** hint, Aspect ratio
-  **3:2** with gray **1832×1222 px** dimensions, and Data format on the same
-  page. Frame and Resolution are no longer separate rows. Then AUX, MLV
-  Advanced and Movie Tools.
+  locked **Aspect ratio 3:2** with gray **Open Gate · 3×3 · 1832×1222**
+  at the top, **Frame rate** offering only **24p / 30p**, **Data format**,
+  and the RAW video ON/OFF switch at the bottom. Frame, Resolution, Quality
+  and Sensor Mode are no longer separate rows. Then AUX, MLV Advanced and
+  Movie Tools.
 - **Audio** — mlv_snd sound enable, sample rate, audio delay.
 - **Screen** (the monitor-icon tab, formerly Monitoring) — 3 pages.
   **CROPMARKS** page1 mirrors stock ML: a **Cropmarks** master toggle,

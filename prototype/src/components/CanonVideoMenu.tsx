@@ -298,11 +298,8 @@ const TABS: VideoTabDef[] = [
       {
         label: "RAW VIDEO",
         rows: [
-          { id: "rawVideo", label: "RAW video", kind: "toggle", help: "Enable MLV recording. Requires LiveView and Movie mode." },
-          { id: "fps", label: "Frame rate", kind: "choice", help: "24p, 25p or 30p — native Canon movie-mode frame rates. The open-gate frame stays 3:2." },
-          { id: "qualityInfo", label: "Quality", kind: "info", help: "14-bit lossless — full 14-bit data in smaller files than uncompressed. Fixed for shooting." },
-          { id: "sensor", label: "Sensor Mode", kind: "choice", help: "Legacy ML readout control. FULL WIDTH is the tested 3×3 mode." },
-          { id: "aspect", label: "Aspect ratio", kind: "choice", help: "Legacy ML aspect override; the simple RAW screen uses only open gate 3:2." },
+          { id: "aspect", label: "Aspect ratio", kind: "info", help: "Locked to Open Gate 3:2: full-width 3×3 readout with 1832 × 1222 px result. Crop in post." },
+          { id: "fps", label: "Frame rate", kind: "choice", help: "24p or 30p — native Canon movie-mode frame rates. The open-gate frame stays 3:2." },
           {
             id: "dataFormat",
             label: "Data format",
@@ -310,6 +307,7 @@ const TABS: VideoTabDef[] = [
             options: DATA_FORMATS,
             help: "Legacy MLV bit depth/compression override; the simple RAW screen uses 14-bit lossless.",
           },
+          { id: "rawVideo", label: "RAW video", kind: "toggle", help: "Enable MLV recording. Requires LiveView and Movie mode." },
         ],
       },
       {
@@ -567,7 +565,7 @@ function optionsFor(row: VideoRowDef, values: Record<string, string>): DisplayCh
     return ASPECT_RATIOS.map((value) => ({ value, label: value }));
   }
   if (row.id === "fps") {
-    return ["24", "25", "30"].map((value) => ({
+    return ["24", "30"].map((value) => ({
       value,
       label: `${value}p`,
     }));
@@ -595,7 +593,7 @@ export function CanonVideoMenu({ scene }: { scene: SceneId }) {
   const [values, setValues] = useState<Record<string, string>>({ ...INITIAL_VALUES });
   const [tabId, setTabId] = useState<VideoTabId>("record");
   const [page, setPage] = useState(0);
-  const [focusRow, setFocusRow] = useState("rawVideo");
+  const [focusRow, setFocusRow] = useState("aspect");
   const [openRow, setOpenRow] = useState<string | null>(null);
   const [optionCursor, setOptionCursor] = useState(0);
   const [note, setNote] = useState("");
@@ -944,7 +942,7 @@ export function CanonVideoMenu({ scene }: { scene: SceneId }) {
                   >
                     {displayValue(row)}
                     {row.id === "aspect" ? (
-                      <span className="mcam-row-meta">{" "}{resolution} px</span>
+                      <span className="mcam-row-meta">{" "}Open Gate · 3×3 · {resolution}</span>
                     ) : row.id === "sensor" ? (
                       <span className="mcam-row-meta">{" "}3×3</span>
                     ) : row.id === "cropBitmap" ? (
