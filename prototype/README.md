@@ -39,7 +39,8 @@ mapping, inclusion/exclusion rules and the remaining gaps.
   The menu shows only the friendly names with their ratios in gray, no
   `.bmp` extension. The child rows appear while Cropmarks is ON.
   **OVERLAYS** page2 groups each tuneable overlay’s children directly under
-  its master toggle: Zebras → overexposure/underexposure/colour space/
+  its master toggle with the same left label edge as top-level rows:
+  Zebras → overexposure/underexposure/colour space/
   when-recording, Focus peaking → Peaking threshold. **SCOPES** page3 does
   the same for Histogram → Histogram type and Waveform → Waveform size.
   Child rows appear only while their parent toggle is ON. The accepted

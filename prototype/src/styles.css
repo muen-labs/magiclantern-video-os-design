@@ -6789,11 +6789,10 @@ input[type="range"]:disabled {
   background: #1d1e20;
 }
 
-/* Advanced tuning rows sit under their master overlay, indented while the
-   labels/value columns stay aligned with the rest of the Canon menu. */
+/* Condition rows sit under their master overlay, but keep the same left
+   alignment as every other label; only their visibility is conditional. */
 .mcam-full .mcam-field.is-child .mcam-row-label {
   box-sizing: border-box;
-  padding-left: 16px;
   color: #b9b9b9;
 }
 
