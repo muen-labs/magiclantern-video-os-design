@@ -230,32 +230,28 @@
     <section class="screen-section" aria-label="Interactive Video OS Screen page preview">
       <div class="screen-cap"><span>Live preview · 720 × 480 menu, not HUD</span><span id="screen-cap-theme">Orange</span></div>
       <div class="bezel">
-        <div class="screen" aria-label="Video OS Screen page with proposed Theme row">
+        <div class="screen" aria-label="Video OS Preferences page 2 with Theme and Language">
           <div class="topbar">
             <div class="tabs">
               <span class="tab" title="Exposure"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3z"/></svg></span>
               <span class="tab" title="Look"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8" cy="9" r="1.5"/><path d="M21 15l-5-5L5 20"/></svg></span>
               <span class="tab" title="Recording"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 4v16M16 4v16M3 9h5M3 15h5M16 9h5M16 15h5"/></svg></span>
               <span class="tab" title="Audio"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 8c1.3 2 1.3 6 0 8M20 5c2.7 3.5 2.7 10.5 0 14"/></svg></span>
-              <span class="tab active" title="Screen"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span>
-              <span class="tab" title="Media"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/><rect x="9" y="11" width="6" height="6" rx="1"/></svg></span>
+              <span class="tab" title="Screen"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span>
+              <span class="tab active" title="Preferences"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5 5L4 17l3 3 5.7-5.7a4 4 0 0 0 5-5l-2.5 2.5-3-1-1-3z"/></svg></span>
               <span class="tab" title="My Menu"><svg viewBox="0 0 24 24"><path d="M12 3l2.8 5.7 6.3.9-4.5 4.4 1 6.2-5.6-3-5.6 3 1-6.2L3 9.6l6.3-.9z"/></svg></span>
             </div>
-            <div class="screen-title">Screen</div>
+            <div class="screen-title">Preferences</div>
           </div>
           <div class="pagebar">
-            <div class="pages"><span class="page active">1</span><span class="page">2</span><span class="page">3</span></div>
-            <div class="page-title">Screen</div>
+            <div class="pages"><span class="page">1</span><span class="page active">2</span></div>
+            <div class="page-title">Preferences</div>
           </div>
           <div class="rows">
-            <div class="row"><span class="row-label">Cropmarks</span><span class="row-value on">ON</span><span class="switch"></span></div>
-            <div class="row"><span class="row-label">Marker</span><span class="row-value">Cinemascope</span><span class="row-value detail">2.39:1</span><span class="chev"></span></div>
-            <div class="row"><span class="row-label">Show in photo mode</span><span class="row-value">OFF</span><span class="switch off"></span></div>
-            <div class="row"><span class="row-label">Show in PLAY mode</span><span class="row-value on">ON</span><span class="switch"></span></div>
-            <div class="row"><span class="row-label">Tally</span><span class="row-value on">ON</span><span class="switch"></span></div>
             <div class="row focused"><span class="row-label">Theme</span><span class="row-value" id="demo-theme-name">Orange</span><span class="chev"></span></div>
+            <div class="row"><span class="row-label">Language</span><span class="row-value">English</span><span class="chev"></span></div>
           </div>
-          <div class="bottombar"><span>Choose the Video OS accent colour. ML menus stay blue.</span><span class="output">1832 × 1222 · 24p</span></div>
+          <div class="bottombar"><span>Video OS accent colour. The simplified ML menus stay blue.</span><span class="output">1832 × 1222 · 24p</span></div>
         </div>
       </div>
     </section>
@@ -276,10 +272,10 @@
         <div class="role"><span class="dot" style="background:#ea0001"></span>REC / danger stays red</div>
         <div class="role"><span class="dot" style="background:#0042d4"></span>Simplified ML menus stay blue</div>
       </div>
-      <div class="callout"><strong>Illustrative preview.</strong> Accent values are anchored to the 70D’s portable ML palette, so they should survive 8-bit quantisation. The page simulates the proposed menu; no firmware theme setting has been added yet.<br><br>Use <kbd>←</kbd> <kbd>→</kbd> to compare.</div>
+      <div class="callout"><strong>Illustrative preview.</strong> Accent values are anchored to the 70D’s portable ML palette, so they should survive 8-bit quantisation. This is an interactive mock-up of the implemented Video OS-only theme. The theme value is saved in <code>lvgl_ui.cfg</code>; the simplified ML menu palette is separate.<br><br>Use <kbd>←</kbd> <kbd>→</kbd> to compare.</div>
     </aside>
   </div>
-  <footer><div>VIDEO OS · THEME STUDY · 21 DEC 2026<br>Neutral chrome and semantic status colours remain unchanged.</div><div class="right">The theme row is a proposed placement on Video OS → Screen.<br>ML menu palette is not part of this switcher.</div></footer>
+  <footer><div>VIDEO OS · THEME STUDY · 21 DEC 2026<br>Neutral chrome and semantic status colours remain unchanged.</div><div class="right">The Theme row lives on Video OS → Preferences → page 2, above Language.<br>ML menu palette is not part of this switcher.</div></footer>
 </div>
 <script>
 (() => {
