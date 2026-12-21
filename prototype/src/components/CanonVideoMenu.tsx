@@ -948,6 +948,8 @@ export function CanonVideoMenu({ scene }: { scene: SceneId }) {
                     {displayValue(row)}
                     {row.id === "captureInfo" ? (
                       <span className="mcam-row-meta">{" "}{resolution} px</span>
+                    ) : row.id === "sensor" ? (
+                      <span className="mcam-row-meta">{" "}3×3</span>
                     ) : row.id === "cropBitmap" ? (
                       <span className="mcam-row-meta">{" "}{CROP_BITMAP_RATIOS[values[row.id]]}</span>
                     ) : null}
