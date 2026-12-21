@@ -298,6 +298,7 @@ const TABS: VideoTabDef[] = [
       {
         label: "RAW VIDEO",
         rows: [
+          { id: "rawVideo", label: "RAW video", kind: "toggle", help: "Enable MLV recording. Requires LiveView and Movie mode." },
           { id: "aspect", label: "Aspect ratio", kind: "info", help: "Locked to Open Gate 3:2: native full-width readout with 1832 × 1222 px result. Crop in post." },
           { id: "fps", label: "Frame rate", kind: "choice", help: "24p or 30p — native Canon movie-mode frame rates. The open-gate frame stays 3:2." },
           {
@@ -307,7 +308,6 @@ const TABS: VideoTabDef[] = [
             options: DATA_FORMATS,
             help: "Legacy MLV bit depth/compression override; the simple RAW screen uses 14-bit lossless.",
           },
-          { id: "rawVideo", label: "RAW video", kind: "toggle", help: "Enable MLV recording. Requires LiveView and Movie mode." },
         ],
       },
       {
@@ -593,7 +593,7 @@ export function CanonVideoMenu({ scene }: { scene: SceneId }) {
   const [values, setValues] = useState<Record<string, string>>({ ...INITIAL_VALUES });
   const [tabId, setTabId] = useState<VideoTabId>("record");
   const [page, setPage] = useState(0);
-  const [focusRow, setFocusRow] = useState("aspect");
+  const [focusRow, setFocusRow] = useState("rawVideo");
   const [openRow, setOpenRow] = useState<string | null>(null);
   const [optionCursor, setOptionCursor] = useState(0);
   const [note, setNote] = useState("");
