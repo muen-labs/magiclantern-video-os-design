@@ -65,7 +65,7 @@ const CROP_BITMAP_RATIOS: Record<string, string> = {
   Academy: "1.37:1",
   Cinemascope: "2.39:1",
   Square: "1:1",
-  Vertical: "2:3",
+  Vertical: "9:16",
   Widescreen: "16:9",
 };
 const REC_TRIGGERS = ["OFF", "Half-shutter: start/pause", "Half-shutter: hold", "Half-shutter: pre only"];
