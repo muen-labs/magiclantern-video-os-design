@@ -412,7 +412,7 @@ const TABS: VideoTabDef[] = [
         label: "CROPMARKS",
         rows: [
           { id: "cropMarks", label: "Cropmarks", kind: "toggle", help: "Show a stock bitmap from ML/CROPMKS. Never recorded." },
-          { id: "cropBitmap", label: "Bitmap", kind: "choice", options: CROP_BITMAPS, help: "Choose one of our five Video OS cropmark guides: Academy, Cinemascope, Square, Vertical or Widescreen.", showIf: "cropMarks" },
+          { id: "cropBitmap", label: "Marker", kind: "choice", options: CROP_BITMAPS, help: "Choose one of our five Video OS cropmark guides: Academy, Cinemascope, Square, Vertical or Widescreen.", showIf: "cropMarks" },
           { id: "cropPhoto", label: "Show in photo mode", kind: "toggle", help: "Show cropmarks outside movie mode. ON displays them in still photo mode.", showIf: "cropMarks" },
           { id: "cropPlay", label: "Show in PLAY mode", kind: "toggle", help: "Also show cropmarks while playing back images.", showIf: "cropMarks" },
         ],

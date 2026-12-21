@@ -33,7 +33,7 @@ mapping, inclusion/exclusion rules and the remaining gaps.
 - **Audio** — mlv_snd sound enable, sample rate, audio delay.
 - **Screen** (the monitor-icon tab, formerly Monitoring) — 3 pages.
   **CROPMARKS** page1 mirrors stock ML: a **Cropmarks** master toggle,
-  five **Bitmap** choices: Academy, Cinemascope, Square, Vertical and Widescreen,
+  five **Marker** choices: Academy, Cinemascope, Square, Vertical and Widescreen,
   **Show in photo mode** and **Show in PLAY mode**.
   The menu shows only the friendly names with their ratios in gray, no
   `.bmp` extension. The child rows appear while Cropmarks is ON.
@@ -288,7 +288,8 @@ it while open. The dBFS values are illustrative and currently fixed.
 
 ### Frame / Grid
 
-ML already has this: **Overlay → Cropmarks → Bitmap** draws a 720 × 480 BMP from
+Stock ML calls this **Overlay → Cropmarks → Bitmap** (our UI labels the row
+**Marker**); it draws a 720 × 480 BMP from
 `ML/CROPMKS` (up to nine files). The card is now limited to the five Video OS
 guides: Academy, Cinemascope, Square, Vertical and Widescreen. A regular rule-of-thirds
 grid is also possible by drawing a BMP yourself; ML has no separate built-in
