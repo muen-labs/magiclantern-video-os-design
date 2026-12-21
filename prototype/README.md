@@ -22,9 +22,10 @@ Benchmarks is ON. The RAW screen was simplified on top of
 ML's source rows; see the bullets below. See **[VIDEO-MENU.md](VIDEO-MENU.md)** for the full source-to-tab
 mapping, inclusion/exclusion rules and the remaining gaps.
 
-- **Exposure** — WB, ISO, shutter, aperture, Expo Lock/Presets, movie Auto ISO
-  limits, A-ISO smoothness, Expo Override, Gradual Exposure, HDR video.
-- **Look** — Picture Style, Vignetting, Black level, Shutter fine-tuning.
+- **Exposure** — WB, ISO, shutter, Shutter fine-tuning, aperture, Expo
+  Lock/Presets, movie Auto ISO limits, A-ISO smoothness, Expo Override,
+  Gradual Exposure, HDR video.
+- **Look** — Picture Style, Vignetting, Black level.
 - **Recording / Media Setup** — 5 pages. **RAW VIDEO** is now one decision:
   RAW video ON/OFF, Frame rate **24p / 25p / 30p**, fixed **Open gate 3:2 ·
   1832×1222 ·14-bit lossless**. **ADVANCED RAW** keeps ML's legacy Sensor

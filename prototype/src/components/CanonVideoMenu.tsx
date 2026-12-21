@@ -182,6 +182,12 @@ const TABS: VideoTabDef[] = [
             help: "Shutter angle; 180° is the normal movie starting point.",
           },
           {
+            id: "shutterFineTune",
+            label: "Shutter fine-tuning",
+            kind: "stepper",
+            help: "Left/Right trims shutter timing. Value is the resulting shutter speed. At 24p, nudge the 70D's 1/50 toward 1/48.",
+          },
+          {
             id: "aperture",
             label: "Aperture",
             kind: "choice",
@@ -280,7 +286,6 @@ const TABS: VideoTabDef[] = [
             options: ["-2", "-1", "0", "1", "2"],
             help: "Subtle DIGIC black-level fine-tuning; 0 is neutral.",
           },
-          { id: "shutterFineTune", label: "Shutter fine-tuning", kind: "stepper", help: "Use ←/→ to trim shutter timing in ±1 steps (range −500…+500). 0 is OFF. Adjust until the shutter reads 180°." },
         ],
       },
     ],
@@ -554,7 +559,7 @@ const SHORTCUT_SOURCES: Array<[VideoTabId, number, string]> = [
   ["record", 1, "aspect"],
   ["record", 1, "dataFormat"],
   ["record", 4, "recNotify"],
-  ["look", 0, "shutterFineTune"],
+  ["exposure", 0, "shutterFineTune"],
   ["monitor", 1, "globalDraw"],
   ["media", 0, "sdFrequency"],
 ];
@@ -846,6 +851,16 @@ export function CanonVideoMenu({ scene }: { scene: SceneId }) {
     }
     if (row.id === "fps") return `${values.fps}p`;
     if (row.kind === "stepper") {
+      if (row.id === "shutterFineTune") {
+        const fps = Number(values.fps) || 24;
+        const angle = parseFloat(values.shutter) || 180;
+        const baseUs = (angle * 1_000_000) / (360 * fps);
+        const trimUs = (Number(values.shutterFineTune) || 0) * 31.25;
+        const us = Math.max(1, baseUs + trimUs);
+        const reciprocalX1000 = 1_000_000_000 / us;
+        const tenths = Math.round(reciprocalX1000 / 100);
+        return `1/${(tenths / 10).toFixed(1)}`;
+      }
       const n = Number(values[row.id] || 0);
       return n === 0 ? "OFF" : `${n > 0 ? "+" : "−"}${Math.abs(n)} units`;
     }
