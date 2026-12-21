@@ -634,6 +634,7 @@ export function CanonVideoMenu({ scene }: { scene: SceneId }) {
   const [openRow, setOpenRow] = useState<string | null>(null);
   const [optionCursor, setOptionCursor] = useState(0);
   const [note, setNote] = useState("");
+  const [activeTabRow, setActiveTabRow] = useState<"tabs" | "pages">("tabs");
   const listRef = useRef<HTMLDivElement>(null);
 
   const tab = TABS.find((item) => item.id === tabId) ?? TABS[2];
@@ -653,6 +654,7 @@ export function CanonVideoMenu({ scene }: { scene: SceneId }) {
     setOptionCursor(0);
     setFocusRow(nextTab.pages[0].rows[0].id);
     setNote("");
+    setActiveTabRow("tabs");
   };
 
   const choosePage = (next: number) => {
@@ -661,6 +663,7 @@ export function CanonVideoMenu({ scene }: { scene: SceneId }) {
     setOptionCursor(0);
     setFocusRow(tab.pages[next].rows[0].id);
     setNote("");
+    setActiveTabRow("pages");
   };
 
   const openChoice = (row: VideoRowDef) => {
@@ -870,7 +873,7 @@ export function CanonVideoMenu({ scene }: { scene: SceneId }) {
   const isToggleOn = (row: VideoRowDef) => row.kind === "toggle" && values[row.id] === "ON";
 
   return (
-    <div className="mms-screen mcam-screen mcam-full">
+    <div className="mms-screen mcam-screen mcam-full" data-tab-row={activeTabRow}>
       <div className="mcam-live" style={{ backgroundImage: `url(${SCENES[scene].src})` }} aria-hidden="true" />
       <div className="mcam-scrim" aria-hidden="true" />
 

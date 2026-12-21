@@ -67,6 +67,11 @@ same D-pad cursor; mouse hover uses that same state. Toggle rows flip
 immediately — no Q press. `1:1 CROP` and `1×3 ANAMORPHIC` are shown but
 greyed/locked; the reason is shown in the footer.
 
+The two tab rows show only one active level at a time. Clicking a top-level
+icon makes that icon an orange pill and leaves all page numbers neutral.
+Clicking a page number (or changing page with ←/→) makes the selected number
+orange with its underline while the parent icon drops to a grey pill.
+
 ## 70D RAW menu study — earlier comparison
 
 `src/components/MenuModeStudy.tsx` shows two 720 × 480 menu screens at once.

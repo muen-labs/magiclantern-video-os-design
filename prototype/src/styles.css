@@ -7205,3 +7205,28 @@ input[type="range"]:disabled {
   background: currentColor;
   transition: width 180ms ease;
 }
+
+/* Two-level tab navigation: only the active tab row carries the selection.
+   Top-level tabs: orange pill. Page row: the parent icon turns grey and the
+   selected page number takes the orange accent. */
+.mcam-screen[data-tab-row="tabs"] .mcam-page {
+  color: #737373;
+}
+
+.mcam-screen[data-tab-row="tabs"] .mcam-page.is-active {
+  color: #737373;
+}
+
+.mcam-screen[data-tab-row="tabs"] .mcam-page.is-active::after {
+  display: none;
+}
+
+.mcam-screen[data-tab-row="pages"] .mcam-tab.is-active {
+  background: #3b3f42;
+  color: #e6e6e6;
+  box-shadow: inset 0 0 0 1px #5a6065;
+}
+
+.mcam-screen[data-tab-row="pages"] .mcam-page.is-active {
+  color: #ff9d4f;
+}
