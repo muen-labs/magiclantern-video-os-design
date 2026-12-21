@@ -300,10 +300,8 @@ const TABS: VideoTabDef[] = [
         rows: [
           { id: "rawVideo", label: "RAW video", kind: "toggle", help: "Enable MLV recording. Requires LiveView and Movie mode." },
           { id: "fps", label: "Frame rate", kind: "choice", help: "24p, 25p or 30p — native Canon movie-mode frame rates. The open-gate frame stays 3:2." },
-          { id: "captureInfo", label: "Frame", kind: "info", help: "Open gate 3:2 at maximum width — 1832×1222. No aspect is burned in; crop later in post." },
           { id: "qualityInfo", label: "Quality", kind: "info", help: "14-bit lossless — full 14-bit data in smaller files than uncompressed. Fixed for shooting." },
           { id: "sensor", label: "Sensor Mode", kind: "choice", help: "Legacy ML readout control. FULL WIDTH is the tested 3×3 mode." },
-          { id: "resolution", label: "Resolution", kind: "choice", help: "Legacy ML width override; can differ from the simple Open gate preset." },
           { id: "aspect", label: "Aspect ratio", kind: "choice", help: "Legacy ML aspect override; the simple RAW screen uses only open gate 3:2." },
           {
             id: "dataFormat",
@@ -523,7 +521,6 @@ const TABS: VideoTabDef[] = [
 // entries in the user's saved MENUS.CFG.
 const SHORTCUT_SOURCES: Array<[VideoTabId, number, string]> = [
   ["record", 0, "rawVideo"],
-  ["record", 0, "resolution"],
   ["record", 0, "aspect"],
   ["record", 0, "dataFormat"],
   ["record", 3, "recNotify"],
@@ -946,7 +943,7 @@ export function CanonVideoMenu({ scene }: { scene: SceneId }) {
                     className={`mcam-row-value ${isToggleOn(row) ? "is-on" : ""}`}
                   >
                     {displayValue(row)}
-                    {row.id === "captureInfo" ? (
+                    {row.id === "aspect" ? (
                       <span className="mcam-row-meta">{" "}{resolution} px</span>
                     ) : row.id === "sensor" ? (
                       <span className="mcam-row-meta">{" "}3×3</span>

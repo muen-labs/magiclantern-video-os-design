@@ -16,7 +16,7 @@ review.
 ## Video-only Canon menu (default)
 
 `src/components/CanonVideoMenu.tsx` is the complete video-only menu map:
-seven icon tabs and 14 pages; 75 rows are shown by default, with child tuning
+seven icon tabs and 14 pages; 72 rows are shown by default, with child tuning
 rows appearing while their overlay is ON. The RAW screen was simplified on top of
 ML's source rows; see the bullets below. See **[VIDEO-MENU.md](VIDEO-MENU.md)** for the full source-to-tab
 mapping, inclusion/exclusion rules and the remaining gaps.
@@ -26,10 +26,10 @@ mapping, inclusion/exclusion rules and the remaining gaps.
   Gradual Exposure, HDR video.
 - **Look** — Picture Style, Vignetting, Black level.
 - **Recording / Media Setup** — 4 pages. **RAW VIDEO** is now one merged page:
-  RAW video ON/OFF, Frame rate **24p / 25p / 30p**, fixed **Open gate 3:2 ·
-  1832×1222 ·14-bit lossless**, followed by ML's legacy Sensor Mode,
-  Resolution, Aspect ratio and Data format controls on the same scrolling
-  page. Then AUX, MLV
+  RAW video ON/OFF, Frame rate **24p / 25p / 30p**, fixed **14-bit
+  lossless Quality**, Sensor Mode with a gray **3×3** hint, Aspect ratio
+  **3:2** with gray **1832×1222 px** dimensions, and Data format on the same
+  page. Frame and Resolution are no longer separate rows. Then AUX, MLV
   Advanced and Movie Tools.
 - **Audio** — mlv_snd sound enable, sample rate, audio delay.
 - **Screen** (the monitor-icon tab, formerly Monitoring) — 3 pages.
@@ -52,9 +52,9 @@ mapping, inclusion/exclusion rules and the remaining gaps.
   No opaque backing and no `VEC` label.
 - **Media & Playback** — Playback action, SD Frequency and Access Mode.
   The unavailable Benchmarks module and its actions were removed.
-- **My Menu** — the star tab. Eight video-relevant starred shortcuts, mirroring the
-  user's saved `MENUS.CFG`: RAW video, Resolution, Aspect ratio, Data format,
-  REC key, REC/STBY notify, Shutter fine-tuning, Global Draw, SD Frequency.
+- **My Menu** — the star tab. Seven video-relevant starred shortcuts, mirroring the
+  user's saved `MENUS.CFG`: RAW video, Aspect ratio, Data format,
+  REC/STBY notify, Shutter fine-tuning, Global Draw, SD Frequency.
   Editing one here edits the source setting — it is the same live value.
   The RAW tuning shortcuts target the merged RAW VIDEO page.
 
