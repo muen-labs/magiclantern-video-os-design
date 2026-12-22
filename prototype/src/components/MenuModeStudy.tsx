@@ -16,7 +16,7 @@ import {
   X,
 } from "lucide-react";
 import forest from "../assets/forest.jpg";
-import { CanonVideoMenu } from "./CanonVideoMenu";
+import { CameraVideoMenu } from "./CameraVideoMenu";
 
 /* ------------------------------------------------------------------ */
 /* 70D RAW Video menu comparison                                       */
@@ -388,7 +388,7 @@ function ModeIcon({ variant }: { variant: "wide" | "crop" }) {
   );
 }
 
-type CanonFieldId =
+type CameraFieldId =
   | "sensor"
   | "aspect"
   | "fps"
@@ -397,21 +397,21 @@ type CanonFieldId =
   | "preRecord"
   | "recTrigger";
 
-type CanonPage = "record" | "options";
+type CameraPage = "record" | "options";
 
-const CANON_PAGE_FIELDS: Record<CanonPage, CanonFieldId[]> = {
+const CAMERA_PAGE_FIELDS: Record<CameraPage, CameraFieldId[]> = {
   record: ["sensor", "aspect", "fps", "quality"],
   options: ["preview", "preRecord", "recTrigger"],
 };
 
-const CANON_QUALITY_CHOICES = [
+const CAMERA_QUALITY_CHOICES = [
   "14-bit lossless",
   "12-bit lossless",
   "12-bit",
   "14-bit",
 ];
 
-const CANON_FIELD_LABEL: Record<CanonFieldId, string> = {
+const CAMERA_FIELD_LABEL: Record<CameraFieldId, string> = {
   sensor: "Sensor Mode",
   aspect: "Frame",
   fps: "Frame Rate",
@@ -421,7 +421,7 @@ const CANON_FIELD_LABEL: Record<CanonFieldId, string> = {
   recTrigger: "Rec trigger",
 };
 
-const CANON_FIELD_HELP: Record<CanonFieldId, string> = {
+const CAMERA_FIELD_HELP: Record<CameraFieldId, string> = {
   sensor: "FULL WIDTH is 3×3. 1×3 is anamorphic; 1:1 CROP is not verified in this build.",
   aspect: "Choose the recorded frame shape. 60p is 16:9 only.",
   fps: "60p uses the line-skipped 720p readout: 1832 × 616.",
@@ -431,27 +431,27 @@ const CANON_FIELD_HELP: Record<CanonFieldId, string> = {
   recTrigger: "Use the shutter button to start, pause or pre-record a clip.",
 };
 
-interface CanonOption {
+interface CameraOption {
   value: string;
   label: string;
   detail?: string;
   locked?: boolean;
 }
 
-function CanonAccordionMenu() {
+function CameraAccordionMenu() {
   const [sensorMode, setSensorMode] = useState<"full" | "crop">("full");
   const [aspect, setAspect] = useState<StudyAspect>("3:2");
   const [fps, setFps] = useState<StudyFps>(24);
-  const [quality, setQuality] = useState(CANON_QUALITY_CHOICES[0]);
+  const [quality, setQuality] = useState(CAMERA_QUALITY_CHOICES[0]);
   const [preview, setPreview] = useState("Real-time");
   const [preRecord, setPreRecord] = useState("OFF");
   const [recTrigger, setRecTrigger] = useState("OFF");
-  const [page, setPage] = useState<CanonPage>("record");
-  const [focusRow, setFocusRow] = useState<CanonFieldId>("sensor");
-  const [openRow, setOpenRow] = useState<CanonFieldId | null>("sensor");
+  const [page, setPage] = useState<CameraPage>("record");
+  const [focusRow, setFocusRow] = useState<CameraFieldId>("sensor");
+  const [openRow, setOpenRow] = useState<CameraFieldId | null>("sensor");
   const [note, setNote] = useState("");
 
-  const values: Record<CanonFieldId, string> = {
+  const values: Record<CameraFieldId, string> = {
     sensor: sensorMode === "full" ? "FULL WIDTH" : "1:1 CROP · 3X",
     aspect,
     fps: `${fps}p`,
@@ -461,7 +461,7 @@ function CanonAccordionMenu() {
     recTrigger,
   };
 
-  const optionsFor = (field: CanonFieldId): CanonOption[] => {
+  const optionsFor = (field: CameraFieldId): CameraOption[] => {
     if (field === "sensor") {
       return [
         { value: "full", label: "FULL WIDTH", detail: "3×3 · standard video field of view" },
@@ -490,7 +490,7 @@ function CanonAccordionMenu() {
       }));
     }
     if (field === "quality") {
-      return CANON_QUALITY_CHOICES.map((value) => ({ value, label: value }));
+      return CAMERA_QUALITY_CHOICES.map((value) => ({ value, label: value }));
     }
     if (field === "preview") {
       return CURRENT_PREVIEW.map((value) => ({
@@ -505,12 +505,12 @@ function CanonAccordionMenu() {
     return CURRENT_TRIGGERS.map((value) => ({ value, label: value }));
   };
 
-  const closeOpen = (field: CanonFieldId) => {
+  const closeOpen = (field: CameraFieldId) => {
     setFocusRow(field);
     setOpenRow(null);
   };
 
-  const chooseOption = (field: CanonFieldId, value: string) => {
+  const chooseOption = (field: CameraFieldId, value: string) => {
     if (field === "sensor") {
       if (value === "crop") {
         setNote("1:1 CROP is not verified in this build. It needs the experimental crop_rec path.");
@@ -569,20 +569,20 @@ function CanonAccordionMenu() {
     setNote("");
   };
 
-  const toggleRow = (field: CanonFieldId) => {
+  const toggleRow = (field: CameraFieldId) => {
     setFocusRow(field);
     setOpenRow((current) => (current === field ? null : field));
     setNote("");
   };
 
-  const changePage = (next: CanonPage) => {
+  const changePage = (next: CameraPage) => {
     setPage(next);
     setOpenRow(null);
-    setFocusRow(CANON_PAGE_FIELDS[next][0]);
+    setFocusRow(CAMERA_PAGE_FIELDS[next][0]);
     setNote("");
   };
 
-  const columnsFor = (field: CanonFieldId) => {
+  const columnsFor = (field: CameraFieldId) => {
     if (field === "fps") return 4;
     if (field === "preRecord") return 6;
     if (field === "aspect") return 3;
@@ -591,11 +591,11 @@ function CanonAccordionMenu() {
   };
 
   const resolution = STUDY_RESOLUTIONS[aspect][fps];
-  const fields = CANON_PAGE_FIELDS[page];
+  const fields = CAMERA_PAGE_FIELDS[page];
   const hint =
     note ||
     (openRow
-      ? CANON_FIELD_HELP[openRow]
+      ? CAMERA_FIELD_HELP[openRow]
       : "Click a row with choices to expand it. Toggles, when present, change immediately.");
 
   const tabs: Array<{ label: string; icon: ReactNode; active?: boolean }> = [
@@ -617,7 +617,7 @@ function CanonAccordionMenu() {
       <div className="mcam-live" style={{ backgroundImage: `url(${forest})` }} aria-hidden="true" />
       <div className="mcam-scrim" aria-hidden="true" />
 
-      <div className="mcam-tabs" aria-label="Canon regular MENU tabs">
+      <div className="mcam-tabs" aria-label="camera-style regular MENU tabs">
         {tabs.map((item) => (
           <span
             key={item.label}
@@ -634,7 +634,7 @@ function CanonAccordionMenu() {
 
       <div className="mcam-pagebar">
         <div className="mcam-pages" role="tablist" aria-label="Recording / Media Setup pages">
-          {(Object.keys(CANON_PAGE_FIELDS) as CanonPage[]).map((item, index) => (
+          {(Object.keys(CAMERA_PAGE_FIELDS) as CameraPage[]).map((item, index) => (
             <button
               key={item}
               type="button"
@@ -664,7 +664,7 @@ function CanonAccordionMenu() {
                 aria-expanded={isOpen}
                 onClick={() => toggleRow(field)}
               >
-                <span className="mcam-row-label">{CANON_FIELD_LABEL[field]}</span>
+                <span className="mcam-row-label">{CAMERA_FIELD_LABEL[field]}</span>
                 <span className="mcam-row-value">{values[field]}</span>
                 <ChevronDown
                   className={`mcam-row-chevron ${isOpen ? "is-flipped" : ""}`}
@@ -751,8 +751,8 @@ export function MenuModeStudy() {
         <article className="mms-panel">
           <header className="mms-panel-head">
             <div>
-              <span className="mms-kicker">CANON — VIDEO MENU</span>
-              <h2>Canon menu</h2>
+              <span className="mms-kicker">CAMERA — VIDEO MENU</span>
+              <h2>Camera menu</h2>
             </div>
             <p>
               Current VIDEO MENU build. Use ↑↓ for the D-pad cursor, Enter to
@@ -761,10 +761,10 @@ export function MenuModeStudy() {
           </header>
           <div className="mms-device mms-device--proposed">
             <ScreenFit>
-              <CanonVideoMenu scene="forest" />
+              <CameraVideoMenu scene="forest" />
             </ScreenFit>
           </div>
-          <p className="mms-foot">Left: recreation of ML’s installed RAW Video settings. Right: the current Canon VIDEO MENU. Toggle rows flip immediately; the active option’s green bar and highlight follow one D-pad cursor.</p>
+          <p className="mms-foot">Left: recreation of ML’s installed RAW Video settings. Right: the current Camera VIDEO MENU. Toggle rows flip immediately; the active option’s green bar and highlight follow one D-pad cursor.</p>
         </article>
       </div>
     </section>

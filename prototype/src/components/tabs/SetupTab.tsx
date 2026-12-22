@@ -55,7 +55,7 @@ export function SetupTab({ settings, onUpdate, onReset }: SetupTabProps) {
       <section className="about-panel">
         <div className="about-item">
           <span className="micro-label">CAMERA</span>
-          <span>Canon EOS M · firmware 2.0.2</span>
+          <span>EOS M · firmware 2.0.2</span>
         </div>
         <div className="about-item">
           <span className="micro-label">BACKEND</span>

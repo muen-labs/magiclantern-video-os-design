@@ -54,7 +54,7 @@ sensor/LiveView/recording behaviour.
 ## Why this looks like the stronger base for Video OS
 
 1. **Settings-only scope matches.** It changes the menu renderer, not the recording path,
-   live view or Canon GUI screen ownership. Our earlier dangerous HUD work is not involved.
+   live view or Camera GUI screen ownership. Our earlier dangerous HUD work is not involved.
 2. **It keeps ML's proven state machine.** Every menu entry's callbacks, dependencies,
    warnings and submenus remain; redesign can be a presentation change first.
 3. **Real framework instead of hand-laid rectangles.** Flex, labels, tabs, bars, switches

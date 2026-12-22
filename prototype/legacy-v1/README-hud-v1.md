@@ -1,6 +1,6 @@
 # EOS M Video OS — React prototype
 
-An interactive design prototype for a video-only, BMPCC-inspired interface on the Canon EOS M.
+An interactive design prototype for a video-only, BMPCC-inspired interface on the EOS M.
 It runs at the camera's real **720 × 480** design resolution and is scaled up for easy review.
 
 This is the **M0 design surface**. It does not talk to Magic Lantern yet; camera values and

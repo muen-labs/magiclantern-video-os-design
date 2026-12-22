@@ -3,7 +3,7 @@
 Working notes for turning ML's RAW video screen into something a camera user can
 reason about. This is analysis only; no menu change is implied yet.
 
-**Basis:** `mlv_lite` in the installed `video-os-canon-menu` branch, stock 70D
+**Basis:** `mlv_lite` in the installed `video-os-camera-menu` branch, stock 70D
 full-width 3×3 readout, `FULL WIDTH` sensor mode. Crop-mood/crop_rec
 high-resolution presets are a different branch and are **not** assumed here.
 
@@ -38,22 +38,22 @@ technical.
   The 70D is APS-C; ML computes approximately `1.62 × (5472/3) / width`.
   Narrowing the readout climbs toward 1.84× (1600) or 2.30× (1280) and reduces
   the field of view. It is a trade-off to show, not a setting to pick.
-- **Frame rate is owned by the Canon movie mode**, not by the ML RAW rows.
+- **Frame rate is owned by the camera movie mode**, not by the ML RAW rows.
   The 70D has 1080p24/25/30 and 720p50/60, with no 1080p60. A camera-style
-  screen should display the current Canon mode, not pretend 60p is available
+  screen should display the current Camera mode, not pretend 60p is available
   at every width/aspect.
 
 ## 1a. Native modes, "1080p", and open gate — terminology check
 
-- Canon's own movie modes on the 70D are 1080p at 23.976/25/29.97 fps and
+- Camera's own movie modes on the 70D are 1080p at 23.976/25/29.97 fps and
   720p at 50/59.94 fps (plus the small 640×480 mode). That short list is the
   camera-user mental model.
-- Canon's H.264 **1080p** mode writes 1920×1080. ML RAW does **not** pad up to
+- Camera's H.264 **1080p** mode writes 1920×1080. ML RAW does **not** pad up to
   that: the verified 16:9 RAW maximum is **1832×1030**, about 1.89 MP. It is
   1080p-class, not literally 1920×1080. It is still a full-width 3×3 readout,
   not an extra "1.6× crop mode".
 - The **1.61×** is the normal APS-C focal-length multiplier (70D sensor is
-  5472×3648, Canon's crop factor ~1.6). ML reports it more precisely from the
+  5472×3648, Camera's crop factor ~1.6). ML reports it more precisely from the
   current sampled width. Narrowing the RAW width below the full-width readout
   raises the multiplier (1.84× at 1600, 2.30× at 1280). So: 1.61× = normal
   70D field of view, not a penalty invented by ML RAW.
@@ -115,13 +115,13 @@ no pixel/crop decisions, crop in post**.
 - **No Size/stability picker on the main screen.** Use the maximum open gate
   and14-bit lossless; one45s open-gate take is already on this card. **No live
   buffer/stability indicator:** on this70D setup ML's live preview is not
-  used. The shooter monitors with Canon's own HUD or a clean/no-HUD display.
+  used. The shooter monitors with Camera's own HUD or a clean/no-HUD display.
   Stability is therefore a pre-validated preset property, shown as a
   before-leaving-menu note (e.g. "45s take verified on this card at24p"), not
   a live overlay.
 - **No Sensor Mode row.** Full width only; experimental crop modes stay out.
 - **No Preview, HUD or overlay controls** in the simple RAW screen. Those
-  belong to Advanced and are not needed when shooting Canon-HUD or clean.
+  belong to Advanced and are not needed when shooting Camera-HUD or clean.
 - **Advanced RAW controls** can still expose the legacy ML list for experiment.
   Nothing there is needed for normal shooting.
 
@@ -170,7 +170,7 @@ camera RAW screen now.
 | Resolution | Pick a finished video resolution | Picks raw readout **width**; height comes from aspect; fine-tune moves in 16px steps up to the live maximum | Shows 12 presets far above the live maximum; a too-wide value is clamped and warned | **Capture size**: Maximum (default) / Balanced / Light, with the resulting pixels shown under it. Raw width list in Advanced |
 | Aspect ratio | Pick a frame shape | Chooses width:height numerator/denominator; height is cut to `max_res_y` | At full width, tall ratios collide with the 1222-line ceiling and drift/fall back | Four labelled shapes + More; disable shapes that cannot fit at the chosen width |
 | Data format | Just a quality slider | Trade of bits per pixel, optional lossless compression, CPU load and file size | Names describe mechanism, not the outcome; some choices are really ISO-dependent | **Quality**: Recommended 14-bit lossless / Highest fidelity uncompressed / Smaller files, plus Advanced raw list |
-| Frame Rate (our prototype row) | An ML raw setting | Canon movie-mode frame rate; ML merely follows it and calculates the readout | 70D has no 1080p60; 60p is a 720p-class line-skipped mode needing different framing maths | **Read-only Camera mode** value + where to change it; do not make a fake FPS picker |
+| Frame Rate (our prototype row) | An ML raw setting | Camera movie-mode frame rate; ML merely follows it and calculates the readout | 70D has no 1080p60; 60p is a 720p-class line-skipped mode needing different framing maths | **Read-only Camera mode** value + where to change it; do not make a fake FPS picker |
 | Sensor Mode (our prototype row) | A normal ML RAW option | Not in stock `mlv_lite` RAW rows. 1:1 and 1×3 are experimental crop/crop-new territory; this installed branch has no 70D crop handler | Makes unavailable experimental look like a core setting | Hide from the simple RAW screen until supported on 70D |
 
 ## 3. Width presets at the measured 1080p 23.976p full-width mode
@@ -201,7 +201,7 @@ they do not promise a clip duration.
 ~56.4 MB/s with the same 14-bit-lossless estimate.
 
 The maximum is live, not a universal 70D constant: ML derives it from the
-current Canon movie mode and readout. Other fps/crop modes still need a quick
+current camera movie mode and readout. Other fps/crop modes still need a quick
 measurement before we hard-code their valid lists. The eight high presets can
 become valid only in another readout setup — not in this ordinary full-width
 mode.
@@ -266,7 +266,7 @@ is actually3:2.
 | 14-bit (uncompressed) | Native uncompressed 14-bit | 100% | Maximum fidelity; no compression CPU work | Biggest files/write load; least recording headroom | **Highest fidelity (short takes)** |
 | 12-bit (uncompressed) | 12-bit uncompressed, 2 LSB trimmed (ML help: nearly lossless on current sensor) | 85% | Less data than14-bit, no compression CPU | Slight loss in last two levels; file still big | Advanced only |
 | 10-bit (uncompressed) | 10-bit uncompressed, 4 LSB trimmed; ML help warns of shadow detail loss | ~70% | Smaller, useful for higher fps/bursts | Real reduction in shadow gradation | Advanced / smaller-faster |
-| **14-bit lossless** | Canon lossless JPEG; bit-preserving | ~60% estimate (measured varies) | ML's recommended default: full14-bit data with substantially smaller files | Compression CPU and variable frame size; still heavy at largest frames | **Recommended quality** |
+| **14-bit lossless** | Camera lossless JPEG; bit-preserving | ~60% estimate (measured varies) | ML's recommended default: full14-bit data with substantially smaller files | Compression CPU and variable frame size; still heavy at largest frames | **Recommended quality** |
 | 12-bit lossless | Lossless path with reduced precision/digital scaling | ~52% estimate | More recording headroom than14-bit lossless | Not the full14-bit signal; ML's help maps it to ISO100–1600 | Advanced / longer-running option |
 | 11…8-bit lossless | Auto-selected effective bit depth (roughly11 down to8) with compression | ~50% estimate | Smallest lossless stream; useful when higher ISO/noise already limits precision | Lowest tonal precision; ML's help ties it to ISO ranges | Advanced only |
 
@@ -287,7 +287,7 @@ RAW VIDEO   ON
 Shape        Widescreen 16:9             ›
 Quality      14-bit lossless · Recommended ›
 Size         Maximum for this mode        ›   ← 1832×1030
-Camera       1080p 24p (Canon mode)       i
+Camera       1080p 24p (Camera mode)       i
 
 Result       1832 × 1030 · 1.61× · ~48 MB/s est.
              [Advanced RAW controls ›]
@@ -302,8 +302,8 @@ Result       1832 × 1030 · 1.61× · ~48 MB/s est.
 - **Size:** default **Maximum for this mode**, then candidate tiers
   **Balanced 1600 / Light 1280 / Draft 640**, each showing the derived frame.
   The raw width fine-tune and12 presets stay in Advanced.
-- **Camera mode:** read-only current Canon mode; a short instruction to change
-  it in Canon's own movie menu. Do not offer1080p60; 70D cannot.
+- **Camera mode:** read-only current Camera mode; a short instruction to change
+  it in Camera's own movie menu. Do not offer1080p60; 70D cannot.
 - **Result line:** always show what the choice really gives: width×height,
   aspect, focal multiplier and estimated load. Hide/disable impossible choices
   for the live mode.
@@ -320,7 +320,7 @@ Result       1832 × 1030 · 1.61× · ~48 MB/s est.
 | Safer/faster widescreen | 16:9 · Light/Balanced | 1280×720 or1600×900 | 2.30× / 1.84× | ~23.2 / ~36.3 MB/s | Much less load; tighter field |
 | Classic 4:3 | 4:3 · width ≤1624 | 1600×1200 | 1.84× | ~48.3 MB/s | True4:3 requires giving up width |
 | Square social | 1:1 · lower width | 1222×1222 | 2.41× | ~37.6 MB/s | Niche; tighter field |
-| Slo-mo/60p | Canon720p60 mode | different line-skipped readout | — | — | Separate mode; needs its own validation and framing check |
+| Slo-mo/60p | Camera720p60 mode | different line-skipped readout | — | — | Separate mode; needs its own validation and framing check |
 
 ## 7. What to test on the camera before shipping the simplification
 
@@ -341,7 +341,7 @@ write speed and buffer behaviour.
 | 8 | 1080p23.976 | 4:3 | 1600 | 14-bit lossless | confirm1600×1200 actual, not clamped |
 
 If these pass, the simple screen can be populated from measured limits per
-Canon mode instead of ML's global preset list.
+Camera mode instead of ML's global preset list.
 
 ## 8. Questions to settle together
 

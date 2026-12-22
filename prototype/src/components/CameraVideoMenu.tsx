@@ -5,7 +5,7 @@ import { SCENES } from "./LiveView";
 import type { SceneId } from "../model";
 
 /* ------------------------------------------------------------------ */
-/* 70D video-only menu in the shape of Canon's regular MENU.           */
+/* 70D video-only menu in the shape of Camera's regular MENU.           */
 /* The video settings below are collected from the installed ML tree.  */
 /* Stills-only menus (Shoot, trap focus, ETTR, silent, timelapse...)   */
 /* are deliberately not represented here.                              */
@@ -165,7 +165,7 @@ const TABS: VideoTabDef[] = [
             label: "White Balance",
             kind: "choice",
             options: ["Auto", "5600 K", "Daylight", "Cloudy", "Shade", "Tungsten", "Fluorescent"],
-            help: "Video white balance - Auto, Kelvin or Canon preset.",
+            help: "Video white balance - Auto, Kelvin or Camera preset.",
           },
           {
             id: "iso",
@@ -228,7 +228,7 @@ const TABS: VideoTabDef[] = [
             options: ["1", "2", "4", "8", "16", "30"],
             help: "How smoothly Auto ISO transitions between values.",
           },
-          { id: "expoOverride", label: "Expo. Override", kind: "toggle", help: "Low-level manual exposure controls, bypassing Canon limits." },
+          { id: "expoOverride", label: "Expo. Override", kind: "toggle", help: "Low-level manual exposure controls, bypassing Camera limits." },
           { id: "gradualExposure", label: "Gradual Exposure", kind: "toggle", help: "Smooth exposure changes by ramping ISO, shutter and aperture." },
           {
             id: "rampingSpeed",
@@ -276,7 +276,7 @@ const TABS: VideoTabDef[] = [
             label: "Picture Style",
             kind: "choice",
             options: ["Standard", "Portrait", "Landscape", "Neutral", "Faithful", "Monochrome", "User Def. 1"],
-            help: "Canon picture style applied to movie recording.",
+            help: "Camera picture style applied to movie recording.",
           },
           { id: "vignetting", label: "Vignetting", kind: "toggle", help: "Vignetting correction or a stylistic vignette." },
           {
@@ -300,7 +300,7 @@ const TABS: VideoTabDef[] = [
         rows: [
           { id: "rawVideo", label: "RAW video", kind: "toggle", help: "Enable MLV recording. Requires LiveView and Movie mode." },
           { id: "aspect", label: "Aspect ratio", kind: "info", help: "Locked to Open Gate 3:2: native full-width readout with 1832 × 1222 px result. Crop in post." },
-          { id: "fps", label: "Frame rate", kind: "choice", help: "24p or 30p — native Canon movie-mode frame rates. The open-gate frame stays 3:2." },
+          { id: "fps", label: "Frame rate", kind: "choice", help: "24p or 30p — native Camera movie-mode frame rates. The open-gate frame stays 3:2." },
           {
             id: "dataFormat",
             label: "Data format",
@@ -346,8 +346,8 @@ const TABS: VideoTabDef[] = [
             options: ["OFF", "16 MB", "32 MB", "64 MB", "128 MB", "256 MB", "512 MB", "1 GB"],
             help: "Write a large file at camera start-up to warm the card.",
           },
-          { id: "useSrm", label: "Use SRM memory", kind: "toggle", help: "Allocate additional MLV buffers from Canon's SRM memory." },
-          { id: "smallHacks", label: "Small hacks", kind: "toggle", help: "Slow the Canon GUI, disable auto exposure and white balance." },
+          { id: "useSrm", label: "Use SRM memory", kind: "toggle", help: "Allocate additional MLV buffers from Camera's SRM memory." },
+          { id: "smallHacks", label: "Small hacks", kind: "toggle", help: "Slow the camera GUI, disable auto exposure and white balance." },
           {
             id: "showGraph",
             label: "Show graph",
@@ -362,7 +362,7 @@ const TABS: VideoTabDef[] = [
       {
         label: "MOVIE TOOLS",
         rows: [
-          { id: "movieRestart", label: "Movie Restart", kind: "toggle", help: "Auto-restart movie recording if Canon stops unexpectedly." },
+          { id: "movieRestart", label: "Movie Restart", kind: "toggle", help: "Auto-restart movie recording if Camera stops unexpectedly." },
           { id: "recNotify", label: "REC/STBY notify", kind: "choice", options: ["OFF", "Red Crossout", "REC/STBY"], help: "70D recording-state notification: Red Crossout warns in standby; REC/STBY is a small text indicator." },
           { id: "forceLiveView", label: "Force LiveView", kind: "choice", options: ["OFF", "Start & CPUlens", "Always"], help: "Keep LiveView available with manual lenses and after lens swaps." },
           { id: "shutterLock", label: "Shutter Lock", kind: "toggle", help: "Lock shutter speed in movie mode so it cannot change by accident." },
@@ -375,7 +375,7 @@ const TABS: VideoTabDef[] = [
   {
     id: "audio",
     title: "Audio",
-    help: "MLV sound recording. Analog gain, AGC, wind filter, mic power and headphone controls belong to Canon's menu on 70D.",
+    help: "MLV sound recording. Analog gain, AGC, wind filter, mic power and headphone controls belong to Camera's menu on 70D.",
     pages: [
       {
         label: "MLV SOUND",
@@ -589,7 +589,7 @@ function optionsFor(row: VideoRowDef, values: Record<string, string>): DisplayCh
   return (row.options ?? []).map((value) => ({ value, label: value }));
 }
 
-export function CanonVideoMenu({ scene }: { scene: SceneId }) {
+export function CameraVideoMenu({ scene }: { scene: SceneId }) {
   const [values, setValues] = useState<Record<string, string>>({ ...INITIAL_VALUES });
   const [tabId, setTabId] = useState<VideoTabId>("record");
   const [page, setPage] = useState(0);

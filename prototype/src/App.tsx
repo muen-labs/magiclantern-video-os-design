@@ -3,8 +3,8 @@ import {
   BmpccReference,
   type BmpccReferenceId,
 } from "./components/BmpccReference";
-import { CanonQuickHud } from "./components/CanonQuickHud";
-import { CanonVideoMenu } from "./components/CanonVideoMenu";
+import { CameraQuickHud } from "./components/CameraQuickHud";
+import { CameraVideoMenu } from "./components/CameraVideoMenu";
 import { Dashboard } from "./components/Dashboard";
 import { LiveView, SCENES } from "./components/LiveView";
 import { MenuModeStudy } from "./components/MenuModeStudy";
@@ -23,7 +23,7 @@ import {
 } from "./model";
 
 type View = "record" | "settings";
-type WorkspaceMode = "concept" | "capture" | "canon" | "menu" | "video";
+type WorkspaceMode = "concept" | "capture" | "camera" | "menu" | "video";
 
 function PrototypeHeader({
   scene,
@@ -73,11 +73,11 @@ function PrototypeHeader({
             </button>
             <button
               type="button"
-              className={`scene-button ${workspace === "canon" ? "is-selected" : ""}`}
-              aria-pressed={workspace === "canon"}
-              onClick={() => onWorkspaceChange("canon")}
+              className={`scene-button ${workspace === "camera" ? "is-selected" : ""}`}
+              aria-pressed={workspace === "camera"}
+              onClick={() => onWorkspaceChange("camera")}
             >
-              CANON HUD
+              CAMERA HUD
             </button>
             <button
               type="button"
@@ -333,7 +333,7 @@ export default function App() {
         }
         return;
       }
-      if (workspace === "canon") return;
+      if (workspace === "camera") return;
       if (workspace === "menu") return;
       if (workspace === "video") return;
 
@@ -392,9 +392,9 @@ export default function App() {
             <span className="screen-caption-label">
               <span className="screen-caption-dot" aria-hidden="true" />
               {workspace === "video"
-                ? "VIDEO MENU · CANON LAYOUT"
-                : workspace === "canon"
-                  ? "CANON DIRECT · ML QUICK HUD"
+                ? "VIDEO MENU · CAMERA LAYOUT"
+                : workspace === "camera"
+                  ? "CAMERA DIRECT · ML QUICK HUD"
                   : workspace === "capture"
                   ? "ML HUD · SCREENSHOT RECONSTRUCTION"
                   : view === "record"
@@ -404,7 +404,7 @@ export default function App() {
             <span className="screen-caption-note">
               {workspace === "video" ? (
                 "D-pad ↑↓ moves the cursor · Enter opens/applies · Esc backs out · mouse also works."
-              ) : workspace === "canon" ? (
+              ) : workspace === "camera" ? (
                 "Click a rail cell or A again to close · gear opens pages"
               ) : workspace === "capture" ? (
                 recording
@@ -441,9 +441,9 @@ export default function App() {
               data-view={workspace === "concept" ? view : workspace}
             >
               {workspace === "video" ? (
-                <CanonVideoMenu scene={scene} />
-              ) : workspace === "canon" ? (
-                <CanonQuickHud scene={scene} />
+                <CameraVideoMenu scene={scene} />
+              ) : workspace === "camera" ? (
+                <CameraQuickHud scene={scene} />
               ) : workspace === "capture" ? (
                 <MlNativeHud scene={scene} recording={recording} vuSize={vuSize} batteryPercent={batteryPercent} vuMode={vuMode} vuHot={vuHot} vectorscope={settings.vectorscope} onOpenSettings={() => setWorkspace("video")} />
               ) : view === "record" ? (
@@ -612,7 +612,7 @@ export default function App() {
           ) : isMenuStudy ? (
             <>
               <span className="review-hint-group">
-                <kbd>↑ ↓</kbd> Canon menu D-pad cursor
+                <kbd>↑ ↓</kbd> Camera menu D-pad cursor
               </span>
               <span className="review-hint-group">
                 <kbd>Enter</kbd> Open / apply
@@ -621,10 +621,10 @@ export default function App() {
                 <kbd>Esc</kbd> Back out
               </span>
               <span className="review-note">
-                Left: ML RAW video · right: current Canon VIDEO MENU · both at 720 × 480
+                Left: ML RAW video · right: current Camera VIDEO MENU · both at 720 × 480
               </span>
             </>
-          ) : workspace === "canon" ? (
+          ) : workspace === "camera" ? (
             <>
               <span className="review-hint-group">
                 <kbd>Click</kbd> Rail field or gear
@@ -636,7 +636,7 @@ export default function App() {
                 <kbd>Esc</kbd> Close sheet / page
               </span>
               <span className="review-note">
-                Canon Cinema-inspired ML HUD · orange marks the active setting · no histogram or spotmeter by default
+                Cinema-camera-inspired ML HUD · orange marks the active setting · no histogram or spotmeter by default
               </span>
             </>
           ) : workspace === "capture" ? (
@@ -677,12 +677,12 @@ export default function App() {
         <span>
           {workspace === "capture"
             ? "ML native HUD reconstruction · screenshot reference · orange VU"
-            : workspace === "canon"
-              ? "Canon Cinema-inspired ML LiveView HUD · clickable quick settings"
+            : workspace === "camera"
+              ? "Cinema-camera-inspired ML LiveView HUD · clickable quick settings"
               : workspace === "video"
-                ? "70D video-only ML menu · Canon regular-MENU layout · orange brand"
+                ? "70D video-only ML menu · camera-style regular MENU layout · orange brand"
                 : isMenuStudy
-                  ? "70D RAW video menu study · current simplified menu vs Canon accordion"
+                  ? "70D RAW video menu study · current simplified menu vs Camera accordion"
                   : "BMPCC-style record page · settings on demand"}
         </span>
       </footer>

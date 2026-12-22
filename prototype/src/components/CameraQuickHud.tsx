@@ -20,7 +20,7 @@ type AssistId =
   | "guides"
   | "histogram";
 
-interface CanonQuickHudProps {
+interface CameraQuickHudProps {
   scene: SceneId;
 }
 
@@ -123,7 +123,7 @@ function WbModeIcon({ mode, size = 18 }: { mode: string; size?: number }) {
   return <LampCeiling size={size} strokeWidth={1.9} aria-hidden="true" />;
 }
 
-// Canon's assistance glyph: a visible waveform/frame stack.  Drawn inline so
+// Camera's assistance glyph: a visible waveform/frame stack.  Drawn inline so
 // it survives at the 720px HUD size without importing another icon font.
 function AssistGlyph() {
   return (
@@ -146,7 +146,7 @@ function AssistGlyph() {
   );
 }
 
-// Canon sizes values to their cell rather than setting one fixed size for every
+// Camera sizes values to their cell rather than setting one fixed size for every
 // readout.  Measure the real rendered width so "ISO 12800" and "F2.8" each get
 // the largest size that fits, without guessing from character count.
 function FitValue({
@@ -209,7 +209,7 @@ function FitValue({
   );
 }
 
-export function CanonQuickHud({ scene }: CanonQuickHudProps) {
+export function CameraQuickHud({ scene }: CameraQuickHudProps) {
   const [field, setField] = useState<FieldId | null>(null);
   const [assistOpen, setAssistOpen] = useState(false);
   const [pagesOpen, setPagesOpen] = useState(false);

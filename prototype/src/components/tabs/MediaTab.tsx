@@ -70,7 +70,7 @@ export function MediaTab({
             onClick={() => onRequestSdFrequency("standard")}
           >
             <span className="sd-option-name">Standard</span>
-            <span className="sd-option-note">Canon default timing</span>
+            <span className="sd-option-note">Camera default timing</span>
           </button>
           <button
             type="button"

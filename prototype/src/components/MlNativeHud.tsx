@@ -23,13 +23,13 @@ const SCENE_SRC: Record<SceneId, string> = { forest, ridge };
 
 // Geometry and labels follow the user's native-ML HUD photo: thin AF corner
 // brackets and one condensed status bar at the foot. Header feedback is the
-// R5C-style centre state + RAW. Audio is the Canon70D-style segmented L/R meter.
+// R5C-style centre state + RAW. Audio is the 70D-style camera segmented L/R meter.
 
 const VU_SEGMENTS = 20;
 const VU_PEAK_HOLD_MS = 1500;
 
 export function MlNativeHud({ scene, recording, vuSize = "standard", temperatureC = 26, batteryPercent = 58, vuMode = "auto", vuHot = false, vectorscope = false, onOpenSettings }: MlNativeHudProps) {
-  // Canon-style L/R only: no INT/EXT labels. dB maps linearly -40..0 to20 blocks.
+  // Camera-style L/R only: no INT/EXT labels. dB maps linearly -40..0 to20 blocks.
   const levels = vuHot
     ? [{ label: "L", db: -1 }, { label: "R", db: -3 }]
     : recording
@@ -65,18 +65,18 @@ export function MlNativeHud({ scene, recording, vuSize = "standard", temperature
 
       <div className="mln-topbar">
         {showVu ? (
-          <div className="mln-audio mln-canon-vu" aria-label="Canon-style L and R audio level meter">
-            <div className="mln-canon-scale" aria-hidden="true">
-              <span className="mln-canon-scale-start">−dB 40</span>
-              <span className="mln-canon-scale-12">12</span>
-              <span className="mln-canon-scale-0">0</span>
+          <div className="mln-audio mln-camera-vu" aria-label="Camera-style L and R audio level meter">
+            <div className="mln-camera-scale" aria-hidden="true">
+              <span className="mln-camera-scale-start">−dB 40</span>
+              <span className="mln-camera-scale-12">12</span>
+              <span className="mln-camera-scale-0">0</span>
             </div>
             {levels.map((meter, rowIndex) => {
               const count = litCount(meter.db);
               return (
-                <div className="mln-canon-row" key={meter.label}>
-                  <span className="mln-canon-channel">{meter.label}</span>
-                  <span className="mln-canon-squares">
+                <div className="mln-camera-row" key={meter.label}>
+                  <span className="mln-camera-channel">{meter.label}</span>
+                  <span className="mln-camera-squares">
                     {Array.from({ length: VU_SEGMENTS }, (_, index) => {
                       const levelClass = index >= VU_SEGMENTS - 1 ? "is-red" : index >= 14 ? "is-yellow" : "is-lit";
                       return (
@@ -90,7 +90,7 @@ export function MlNativeHud({ scene, recording, vuSize = "standard", temperature
                 </div>
               );
             })}
-            <span className="mln-canon-target-line" aria-hidden="true" />
+            <span className="mln-camera-target-line" aria-hidden="true" />
           </div>
         ) : null}
 

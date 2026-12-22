@@ -154,7 +154,7 @@ export const PREVIEW_OPTIONS: Option<PreviewMode>[] = [
 
 export const PREVIEW_NOTES: Record<PreviewMode, string> = {
   Auto: "ML chooses for the active capture mode.",
-  "Real-time": "Canon LiveView · colour and speed · framing may drift in crop modes.",
+  "Real-time": "Camera LiveView · colour and speed · framing may drift in crop modes.",
   Framing: "ML-rendered · slower and low-res · correct framing in supported presets.",
   "Frozen LV": "Freezes LiveView for speed · framing preview while Global Draw is on.",
 };

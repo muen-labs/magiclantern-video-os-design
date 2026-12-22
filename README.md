@@ -44,7 +44,7 @@ Append `?experimental=1` to reveal experimental locked sensor modes.
 ## Other views
 
 The prototype still includes the earlier **CONCEPT** (BMPCC-style record page),
-**CAMERA 1:1**, **CANON HUD**, and **MENU STUDY** workspaces under its MODE
+**CAMERA 1:1**, **CAMERA HUD**, and **MENU STUDY** workspaces under its MODE
 switch. Supporting design notes in this folder:
 
 - [70D-video-ui-design.md](70D-video-ui-design.md)

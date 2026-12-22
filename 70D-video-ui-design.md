@@ -3,14 +3,14 @@
 **Purpose:** a video-only interface for the EOS 70D, using Magic Lantern's existing raw-video
 backend and hiding everything a still photographer would normally see.
 
-The design target is **BMPCC 6K Pro**, not the Canon R5 C. The R5 C's VIDEO mode is a deep
+The design target is **BMPCC 6K Pro**, not the R5 C. The R5 C's VIDEO mode is a deep
 settings system; the Pocket is a control surface. We should borrow the Pocket's *information
 hierarchy*, not its pixel layout: the 70D screen is only 720 × 480 and most of its controls are
 physical.
 
 ## What I inspected
 
-- Canon **EOS R5 C Advanced User Guide (VIDEO edition)**, v2.1, firmware 1.1.4.1. The VIDEO
+- Camera **EOS R5 C Advanced User Guide (VIDEO edition)**, v2.1, firmware 1.1.4.1. The VIDEO
   menu structure is on pp. 193–205; recording HUD on pp. 51–61; status screens on pp. 206–215.
 - Blackmagic's official **Blackmagic OS** page and its HUD / Dashboard images for the Pocket
   Cinema Camera.
@@ -28,7 +28,7 @@ Its top-level menus are:
 
 - **Camera Setup** — iris, shutter mode, ISO/gain, white balance, focus, IS, lens correction,
   anamorphic, image stabilisation, etc.
-- **Custom Picture** — BT.709 Wide DR, Canon Log 3, PQ, HLG, looks.
+- **Custom Picture** — BT.709 Wide DR, C-Log 3, PQ, HLG, looks.
 - **Recording/Media Setup** — sensor mode, system frequency, main recording format, bitrate,
   resolution, frame rate, special recording modes, proxies/sub-recording, metadata.
 - **Audio Setup** and **Monitoring Setup**.
@@ -63,24 +63,24 @@ code; **No** = out of scope for the first build.
 
 | Area | R5 C VIDEO menu | 70D + Magic Lantern reality | UI decision |
 |---|---|---|---|
-| Iris | Iris mode, increment, fine increment | ML `Aperture` / Canon lens aperture, chipped lenses only | **Yes** — main HUD value |
+| Iris | Iris mode, increment, fine increment | ML `Aperture` / Camera lens aperture, chipped lenses only | **Yes** — main HUD value |
 | Shutter | Speed, angle, clear scan, slow, off | ML shutter speed and equivalent angle display; no clear-scan or full Cinema shutter modes | **Partial** — show `1/48` with `180°` equivalent; do not expose Clear Scan |
-| ISO / gain | ISO/gain, base ISO, presets, limits, fine steps | ML / Canon ISO controls plus ML digital-ISO tweaks; different range from R5 C | **Yes** — main HUD value; advanced ISO options under a submenu |
+| ISO / gain | ISO/gain, base ISO, presets, limits, fine steps | ML / Camera ISO controls plus ML digital-ISO tweaks; different range from R5 C | **Yes** — main HUD value; advanced ISO options under a submenu |
 | White balance | AWB, preset, Kelvin, tint, custom | ML Kelvin, G/M and B/A shift, custom multipliers | **Yes** — show `5600K`, open Kelvin + tint together |
-| AF modes / tracking | Continuous AF, face/eye detection, AF speed/response, tracking priority | Canon owns live-view AF; ML does not give a clean equivalent control surface for all of this | **No parity** — show AF/MF state; leave focus acquisition to Canon/half-shutter |
+| AF modes / tracking | Continuous AF, face/eye detection, AF speed/response, tracking priority | Camera owns live-view AF; ML does not give a clean equivalent control surface for all of this | **No parity** — show AF/MF state; leave focus acquisition to Camera/half-shutter |
 | Lens IS / digital IS / anamorphic | Many camera-side controls | Lens switch handles optical IS; no useful ML equivalent for the rest | **No** — omit the group |
-| Custom Picture / log / looks | C1–C20, Canon Log 3, PQ, HLG, look files | Raw video bypasses picture styles; 70D has no Cinema EOS custom-picture system | **No** — omit completely; raw is graded later |
+| Custom Picture / log / looks | C1–C20, C-Log 3, PQ, HLG, look files | Raw video bypasses picture styles; 70D has no Cinema EOS custom-picture system | **No** — omit completely; raw is graded later |
 | Recording format | RAW HQ/ST/LT, XF-AVC, MP4, HDMI RAW | `mlv_lite` records raw into MLV; no codec picker | **Yes, but one format:** `RAW · MLV` |
 | Sensor mode | Full Frame, Super 35, Super 16 | `crop_rec` presets, not equivalent sensor modes | **Partial** — expose the actual 70D crop presets, with honest labels |
 | Resolution / bit rate | Long list, coupled to sensor/format | MLV raw width, fine width, aspect ratio; feasible modes are hardware-limited | **Partial** — start with known-good combinations; hide impossible choices |
-| Project frame rate | 23.98/24/25/29.97/50/59.94 etc. | Canon video mode is the base; ML FPS override changes sensor rate | **Partial** — separate *Project FPS* from *Off-speed* |
+| Project frame rate | 23.98/24/25/29.97/50/59.94 etc. | Camera video mode is the base; ML FPS override changes sensor rate | **Partial** — separate *Project FPS* from *Off-speed* |
 | Off-speed / slow-fast | S&F up to 180 fps, separate mode | ML `FPS override`: 0.15–70 fps depending body/result, with aperture/exposure side effects | **Partial** — show as `OFF-SPEED`, with warnings |
 | Raw quality | RAW HQ/ST/LT | 14-bit, 12-bit, 10-bit uncompressed; 14/12-bit and 11…8-bit lossless | **Yes** — map to a simple quality row |
 | Pre-record | Pre-recording mode | MLV pre-record | **Yes** — under RECORD, not in the HUD |
 | Proxy / sub-recording / relay / double slot | Many options | 70D has one SD slot; no equivalent stack | **No** — omit |
 | Interval, frame recording, time-lapse | Dedicated modes | Not a clean MLV raw equivalent in this stack | **No** — omit from v1 |
 | Timecode / slate / metadata | Extensive | No SMPTE timecode I/O, no R5 C-style slate; MLV keeps basic metadata | **No parity** — elapsed record time only |
-| Audio | 4-channel, multiple inputs, phantom, separate gains, low-cut, etc. | ML / Canon 70D audio: two channels; analog gain, AGC, input, wind filter, mic power, headphone; `mlv_snd` enable/sample rate/delay | **Partial** — build an AUDIO tab from what exists |
+| Audio | 4-channel, multiple inputs, phantom, separate gains, low-cut, etc. | ML / Camera 70D audio: two channels; analog gain, AGC, input, wind filter, mic power, headphone; `mlv_snd` enable/sample rate/delay | **Partial** — build an AUDIO tab from what exists |
 | Raw preview | Not applicable in the same way | `Auto`, `Real-time`, `Framing`, `Frozen LV`; high-res crop modes can have broken/cropped preview | **Yes** — first-class setting in MONITOR |
 | Zebra / false colour / histogram / waveform / vectorscope | In Assistance Functions | ML has all of these; see below | **Yes** — simplified toggles plus advanced options |
 | Focus peaking / focus guide / magnification | Yes | ML has Focus Peak and Magic Zoom; no exact Focus Guide equivalent | **Partial** — expose peaking + Magic Zoom |
@@ -93,7 +93,7 @@ code; **No** = out of scope for the first build.
 
 ### The useful 70D-only feature R5 C does not give us this way
 
-**SD interface overclocking.** This is part of the 70D build, not a Canon Cinema feature.
+**SD interface overclocking.** This is part of the 70D build, not a cinema-camera feature.
 In `peva3/magiclantern_70D`, `sd_uhs.c` restricts the 70D to:
 
 - `OFF`
@@ -102,7 +102,7 @@ In `peva3/magiclantern_70D`, `sd_uhs.c` restricts the 70D to:
 
 There is also an `Access mode` choice (`SDR50` / `SDR104`, default SDR104) and the setting
 needs a camera restart to apply. The module's own update can report that the SD fell back to
-Canon's safe mode (about 48 MHz / 21 MB/s).
+Camera's safe mode (about 48 MHz / 21 MB/s).
 
 This belongs on the **MEDIA** screen, not inside a debug menu. It needs a confirmation prompt
 and a persistent `Restart required` flag. Never make it changeable during recording, and never
@@ -171,7 +171,7 @@ remaining raw capacity are important enough to be one tap away.
 Group fields the way a cinematographer thinks, not the way ML's modules are organised:
 
 1. **CAPTURE** — a short row of validated 70D capture presets. These are combinations of
-   Canon movie mode + crop sensor readout + raw width/frame rate. This is where the user picks
+   camera movie mode + crop sensor readout + raw width/frame rate. This is where the user picks
    a *look/crop* such as normal 1080p raw or a crop preset. It should not be a raw dump of
    `crop_rec` strings.
    - Examples present in the peva3 `crop_rec` source include `1920 1:1`,
@@ -183,7 +183,7 @@ Group fields the way a cinematographer thinks, not the way ML's modules are orga
    - **Do not hard-code marketing resolutions until each combination is measured on the
      camera.** The UI should read the selected raw width/height and actual FPS from the
      backend.
-2. **PROJECT FPS** — the playback/normal rate (Canon base, e.g. 24/25/30/50/60 depending on
+2. **PROJECT FPS** — the playback/normal rate (Camera base, e.g. 24/25/30/50/60 depending on
    selected video mode/region).
 3. **OFF-SPEED** — off, or an FPS-override target. Show `24 → 30` style text and a small
    warning icon. ML's own help says FPS override disables sound automatically and alters
@@ -203,7 +203,7 @@ no still-photo quality settings.
 This is where the excellent BMPCC-style monitoring toggles live.
 
 1. **RAW PREVIEW** — `Auto` · `Real-time` · `Framing` · `Frozen LV`. Explain in one line:
-   - Real-time = Canon LiveView, colour and speed, framing not always exact.
+   - Real-time = Camera LiveView, colour and speed, framing not always exact.
    - Framing = slow, low-res, correct framing.
    - Frozen LV = best speed, uses Framing when Global Draw is on.
    - Auto = ML chooses.
@@ -271,7 +271,7 @@ Keep this boring and small:
 - Diagnostics: debug log on/off, firmware/ML version, temperature, battery detail.
 
 No network, GPS, date/language, fan, custom buttons, still-photo setup. Those belong to
-Canon's systems and are clutter for this product.
+Camera's systems and are clutter for this product.
 
 ## 4. Hiding stills
 
@@ -281,15 +281,15 @@ There are three layers:
    modes, playback of JPEG/CR2, picture styles or stills exposure modes.
 2. **Gate on movie mode.** The Video OS is active only when the camera is in movie/movie-LV
    mode. Outside it, show a single full-screen gate such as `VIDEO MODE ONLY — turn the mode
-   dial to the movie position`, not the normal menu. Never let MENU fall through to Canon or
+   dial to the movie position`, not the normal menu. Never let MENU fall through to Camera or
    ML menus. Half-shutter and the shutter/rec button keep their record-related job.
 3. **Playback and capture stay video-only.** PLAY opens MLV clips (or is disabled until we can
-   hide Canon's photo playback); the release button only starts/stops raw recording. Nothing
+   hide Camera's photo playback); the release button only starts/stops raw recording. Nothing
    should write stills.
 
-Limits: ML loads after Canon has already drawn its boot splash. You cannot hide the first
-moment of Canon's startup screen without a much deeper firmware replacement. “Video only” here
-means the UI and available actions, not erasing still hardware support from Canon's firmware.
+Limits: ML loads after Camera has already drawn its boot splash. You cannot hide the first
+moment of Camera's startup screen without a much deeper firmware replacement. “Video only” here
+means the UI and available actions, not erasing still hardware support from Camera's firmware.
 Also, never change the mode dial while recording; stop first.
 
 ## 5. Controls
@@ -303,7 +303,7 @@ Design for the physical controls; optional touch is a bonus.
 - **CANCEL / half-shutter:** leave a tray/dashboard; half-shutter retains its existing focus
   and raw-preview override behaviour rather than being stolen for navigation.
 - **Shutter/rec:** start/stop raw exactly through the existing MLV path.
-- **Top and back dials:** keep their ML/Canon exposure assignments where possible so the UI
+- **Top and back dials:** keep their ML/Camera exposure assignments where possible so the UI
   does not become a second, conflicting exposure controller.
 - Do not rely on touch-only gestures. BMPCC's one-tap HUD is the hierarchy to copy, not its
   swipe/drag gestures.

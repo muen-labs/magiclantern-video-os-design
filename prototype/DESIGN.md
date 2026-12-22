@@ -27,7 +27,7 @@ the retired Prototype 01 screen-takeover code. The record page is the home view:
   screenshot sits in the left column; the exact same interactive prototype sits in
   the right. `VIEW → SINGLE` hides the reference; `VIEW → COMPARE` restores it.
 
-The recorder, raw crop engine and Canon firmware remain ML's. This is a React design
+The recorder, raw crop engine and Camera firmware remain ML's. This is a React design
 study of the surface, not yet an LVGL implementation.
 
 The previous settings-only Prototype 02 rules about hiding the HUD are superseded.

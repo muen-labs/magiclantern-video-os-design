@@ -1,7 +1,7 @@
-# 70D video-only menu — Canon regular-MENU layout
+# 70D video-only menu — camera-style regular MENU layout
 
-`src/components/CanonVideoMenu.tsx` is the full-screen video menu design. It uses the
-same orange Canon pattern as the R5C regular MENU reference: icon tabs, numbered
+`src/components/CameraVideoMenu.tsx` is the full-screen video menu design. It uses the
+same orange Camera pattern as the R5C regular MENU reference: icon tabs, numbered
 pages, label/value rows, **direct toggles**, and one inline expanding accordion for
 choice rows. Stills-only menu groups are not copied into this structure.
 
@@ -32,8 +32,8 @@ choice rows. Stills-only menu groups are not copied into this structure.
 "Framing" preview for a tall frame at full width: the condition
 `res_x*9 < res_y*16` is true for open gate3:2 (1832×1222). That ML preview
 substitution is the slow redraw. Choose **RAW video → Preview → Real-time**
-(not Auto/Framing) if you must have Canon preview while shooting RAW; it
-leaves Canon's preview in place. The guide controls above do not belong in
+(not Auto/Framing) if you must have Camera preview while shooting RAW; it
+leaves Camera's preview in place. The guide controls above do not belong in
 that preview-render path. Safest on-set option is to let the external monitor
 draw its own OSD guides (zero camera work). A camera-side colour guide feature
 would have to be a separate static overlay layer and be measured on the70D
@@ -45,10 +45,10 @@ not yet ported to LVGL/firmware.
 Seven tabs and **15 pages**: 79 rows are shown by default; overlay child rows appear while their parent toggle is ON, and3 Benchmarks rows appear while Benchmarks is ON. The latest RAW/Screen redesign is described in the first two table rows and the **RAW video / Screen guides redesign** section below. Paths below are relative to the firmware checkout
 `/Volumes/External SSD/camera hacks/firmware/lvgl-videoos`.
 
-| Canon-style tab | Pages | Source in the current 70D ML tree |
+| Camera-style tab | Pages | Source in the current 70D ML tree |
 |---|---|---|
 | **Exposure** | Exposure · Auto ISO / Override · HDR video | `src/shoot.c` Expo rows: White Balance, ISO, Shutter, Aperture, Expo. Lock, Expo. Presets, movie Auto ISO limits, A-ISO smoothness. `src/movtweaks.c`: Expo. Override, Gradual Exposure, Ramping speed. `src/hdr.c`: HDR video, ISO A/B. |
-| **Look** | Image look | Canon Picture Style; `src/lv-img-engio.c` Movie/image fine-tuning: Vignetting, Black Level, Shutter fine-tuning. |
+| **Look** | Image look | Camera Picture Style; `src/lv-img-engio.c` Movie/image fine-tuning: Vignetting, Black Level, Shutter fine-tuning. |
 | **Recording / Media Setup** | **RAW VIDEO · ADVANCED RAW** · Aux · MLV Advanced · Movie Tools | `modules/raw_video/mlv_lite` RAW video rows: Resolution (12 ML widths plus the saved 1832 fine value), Aspect ratio (18 ML choices), Data format (6 ML choices), Frame Rate, Preview, Pre-record, Rec trigger, H.264 proxy, Digital dolly, Card warm-up, Use SRM memory, Small hacks, Show graph, Sync beep, Show EDMAC, Playback. `src/movtweaks.c` + `src/lens.c` + `src/bitrate.c`: REC key, Allowed actions, Require long press, Movie Restart, REC/STBY notify, Force LiveView, Shutter Lock, Movie Logging, Time Indicator. |
 | **Audio** | MLV Sound | `modules/raw_video/mlv_snd`: Enable sound, Sampling rate, Audio delay. |
 | **Screen** | **CROPMARKS · OVERLAYS · SCOPES** | Page1: view-only cropmarks4:3,16:9,2.39:1 (OFF/Red/Yellow/Green/Blue each),3×3 grid, **Preview cropmarks**. Page2 OVERLAYS: Global Draw, Zebras + its4 children, Focus peaking + Peaking threshold, Magic Zoom, Ghost image, Level Indicator. Page3 SCOPES: False color, Histogram + Histogram type, Waveform + Waveform size, Vectorscope, Spotmeter. |
@@ -131,7 +131,7 @@ Left out of this video menu:
   list (640 through 5796). 24/25p: 1832×1024 (16:9), 1832×1221 (3:2), 1620×1215 (4:3);
   30p: 1600×900 / 1600×1067 / 1600×1200. 60p is only 16:9 line-skipped 1832×616.
 - Audio on 70D: `CONFIG_AUDIO_CONTROLS` is disabled, so analog gain, digital gain,
-  AGC, wind filter, mic power and headphone levels are Canon-owned settings, not
+  AGC, wind filter, mic power and headphone levels are Camera-owned settings, not
   ML rows. The Audio tab therefore contains the MLV `mlv_snd` controls.
 
 ## Fastest 1×3 test (70D)
@@ -140,7 +140,7 @@ The current `lvgl-videoos` branch cannot produce 1×3; use a 70D build with the
 newer **Crop mood / crop_new** source (we have a copy at
 `references/danne-magiclantern_hg_02`).
 
-1. Set Canon movie mode to **1080p 23.976p** (1×3 only works in the 1080p mode).
+1. Set camera movie mode to **1080p 23.976p** (1×3 only works in the 1080p mode).
 2. ML menu → Movie → **Crop mood** → 1×3 → Aspect ratio **16:9** → Preset **UHD** →
    Framerate **23.976** (25 fps also listed in this source).
 3. In RAW video use the matching **1280×2160** resolution and lossless recording.

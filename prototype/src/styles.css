@@ -3925,7 +3925,7 @@ input[type="range"]:disabled {
 }
 
 /* ------------------------------------------------------------------ */
-/* Canon-style ML LiveView Quick HUD — clickable prototype             */
+/* Camera-style ML LiveView Quick HUD — clickable prototype             */
 /* Orange selection; bottom rail; top-left pages; A assistance sheet.  */
 /* ------------------------------------------------------------------ */
 
@@ -4707,7 +4707,7 @@ input[type="range"]:disabled {
   box-shadow: inset 0 0 0 1px #e76d00;
 }
 
-/* Canon-style bleeding cells: rail touches the screen edges and every cell
+/* Camera-style bleeding cells: rail touches the screen edges and every cell
    sheet is flush to the full 720px frame with divider lines, not gaps. */
 .mlq-rail {
   left: 0;
@@ -4776,7 +4776,7 @@ input[type="range"]:disabled {
   border-left: 0;
 }
 
-/* Canon-style rail: icon-led cells, no eyebrow labels above values. The ISO
+/* Camera-style rail: icon-led cells, no eyebrow labels above values. The ISO
    prefix is a small ligature-like wordmark, as in the guide's ISO 200 cell. */
 .mlq-cell {
   padding: 0 10px;
@@ -4989,7 +4989,7 @@ input[type="range"]:disabled {
 }
 
 /* Content-wrapped rail tabs: each tab is only as wide as its fitted value
-   (Canon-style, instead of five equal columns).  The evenly spread gaps echo
+   (Camera-style, instead of five equal columns).  The evenly spread gaps echo
    anibarro's top tab row, with a settings gear anchored at the right edge. */
 .mlq-rail {
   display: flex;
@@ -5789,7 +5789,7 @@ input[type="range"]:disabled {
 }
 
 /* ------------------------------------------------------------------ */
-/* Canon regular menu study: tab 3, numbered pages, inline accordion.  */
+/* camera-style regular menu study: tab 3, numbered pages, inline accordion.  */
 /* ------------------------------------------------------------------ */
 
 .mcam-screen {
@@ -6136,7 +6136,7 @@ input[type="range"]:disabled {
   white-space: nowrap;
 }
 
-/* Full video-only Canon menu: live tabs, scrollable pages, direct toggles. */
+/* Full video-only Camera menu: live tabs, scrollable pages, direct toggles. */
 .mcam-tab {
   padding: 0;
   border: 0;
@@ -6232,7 +6232,7 @@ input[type="range"]:disabled {
   color: rgba(0, 0, 0, 0.68);
 }
 
-/* Canon menu typography: regular weight for labels/values; only 1 2 3 4 page tabs stay medium. */
+/* Camera menu typography: regular weight for labels/values; only 1 2 3 4 page tabs stay medium. */
 .mcam-screen,
 .mcam-page-title,
 .mcam-row,
@@ -6882,7 +6882,7 @@ input[type="range"]:disabled {
 
 .mln-audio { position: relative; }
 
-.mln-canon-scale {
+.mln-camera-scale {
   position: relative;
   margin-left: var(--mln-vu-label-w);
   width: var(--mln-vu-track-w);
@@ -6892,11 +6892,11 @@ input[type="range"]:disabled {
   font-weight: 700;
   line-height: 8px;
 }
-.mln-canon-scale span { position: absolute; white-space: nowrap; }
+.mln-camera-scale span { position: absolute; white-space: nowrap; }
 
-/* Canon's fixed attention target: a green vertical line at -12 dB (70% along
+/* Camera's fixed attention target: a green vertical line at -12 dB (70% along
    the -40..0 scale). Shooters trim gain so the loudest peaks just reach it. */
-.mln-canon-target-line {
+.mln-camera-target-line {
   --mln-target-x: 90.4px;
   position: absolute;
   z-index: 2;
@@ -6910,20 +6910,20 @@ input[type="range"]:disabled {
   pointer-events: none;
 }
 
-.mln-vu-compact .mln-canon-target-line { --mln-target-x: 66px; }
-.mln-vu-large .mln-canon-target-line { --mln-target-x: 117.6px; }
-.mln-canon-scale-start { left: 0; }
-.mln-canon-scale-12 { left: 70%; transform: translateX(-50%); }
-.mln-canon-scale-0 { right: 0; }
+.mln-vu-compact .mln-camera-target-line { --mln-target-x: 66px; }
+.mln-vu-large .mln-camera-target-line { --mln-target-x: 117.6px; }
+.mln-camera-scale-start { left: 0; }
+.mln-camera-scale-12 { left: 70%; transform: translateX(-50%); }
+.mln-camera-scale-0 { right: 0; }
 
-.mln-canon-row {
+.mln-camera-row {
   display: flex;
   align-items: center;
   gap: 0;
   height: var(--mln-vu-row-h);
 }
 
-.mln-canon-channel {
+.mln-camera-channel {
   flex: 0 0 var(--mln-vu-label-w);
   width: var(--mln-vu-label-w);
   color: #f2f2f2;
@@ -6932,7 +6932,7 @@ input[type="range"]:disabled {
   line-height: 1;
 }
 
-.mln-canon-squares {
+.mln-camera-squares {
   display: flex;
   align-items: center;
   flex: 0 0 var(--mln-vu-track-w);
@@ -6941,7 +6941,7 @@ input[type="range"]:disabled {
   gap: var(--mln-vu-gap);
 }
 
-.mln-canon-squares i {
+.mln-camera-squares i {
   display: block;
   flex: 1 1 0;
   min-width: 0;
@@ -6950,12 +6950,12 @@ input[type="range"]:disabled {
   background: #666;
 }
 
-/* Canon70D: white up to −12 dB, yellow above −12 dB, red at 0 dB.
+/* Camera70D: white up to −12 dB, yellow above −12 dB, red at 0 dB.
    The highest peak block overrides with orange for the peak-hold window. */
-.mln-canon-squares i.is-lit { background: #f3f3f3; }
-.mln-canon-squares i.is-yellow { background: #ffd83b; }
-.mln-canon-squares i.is-red { background: #ff493f; }
-.mln-canon-squares i.is-peak {
+.mln-camera-squares i.is-lit { background: #f3f3f3; }
+.mln-camera-squares i.is-yellow { background: #ffd83b; }
+.mln-camera-squares i.is-red { background: #ff493f; }
+.mln-camera-squares i.is-peak {
   background: #ff8b1f;
   box-shadow: 0 0 4px rgba(255, 139, 31, 0.55);
 }

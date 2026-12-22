@@ -1,21 +1,21 @@
 # EOS M Video OS — BMPCC-style record page (Prototype 03)
 
-An interactive React study of a video-first record page for the Canon EOS M.
+An interactive React study of a video-first record page for the EOS M.
 It runs at the camera's real **720 × 480** design resolution and is scaled up for
 review.
 
 > **New default — VIDEO MENU.** The app now opens on the full video-only
-> ML menu in the Canon regular-MENU layout: seven tabs, numbered pages, flat
+> ML menu in the camera-style regular MENU layout: seven tabs, numbered pages, flat
 > label/value rows, one orange accordion for choices, and direct switches for
 > toggles. Stills-only ML features are left outside this menu. Use **MODE** for
-> the earlier **MENU STUDY**, **CANON HUD**, **CAMERA 1:1** reconstruction or
+> the earlier **MENU STUDY**, **CAMERA HUD**, **CAMERA 1:1** reconstruction or
 > original **CONCEPT** view.
 
-![Full video-only Canon-style menu](screenshots/v9-01-video-menu-record-format.png)
+![Full video-only Camera-style menu](screenshots/v9-01-video-menu-record-format.png)
 
-## Video-only Canon menu (default)
+## Video-only camera menu (default)
 
-`src/components/CanonVideoMenu.tsx` is the complete video-only menu map:
+`src/components/CameraVideoMenu.tsx` is the complete video-only menu map:
 seven icon tabs and 14 pages; 70 rows are shown by default, with child tuning
 rows appearing while their overlay is ON. The RAW screen was simplified on top of
 ML's source rows; see the bullets below. See **[VIDEO-MENU.md](VIDEO-MENU.md)** for the full source-to-tab
@@ -88,7 +88,7 @@ top-level tab; on the page row it changes pages within that tab.
   values beyond the 70D’s 1832 limit. **Card Spanning is hidden on 70D**
   (it exists only for 5D3/7D2 with both cards); **Digital dolly is an Advanced
   entry**, revealed after tapping Advanced.
-- **Proposed (right):** the Canon regular **MENU** pattern, not the Direct
+- **Proposed (right):** the camera-style regular **MENU** pattern, not the Direct
   Touch Control rail. The third icon tab is the orange-active Recording/Media
   Setup tab; the numbered pages switch between Recording (Sensor Mode, Frame,
   Frame Rate, Quality) and Options (Preview, Pre-record, Rec trigger).
@@ -116,11 +116,11 @@ top-level tab; on the page row it changes pages within that tab.
   bright `#ff9d4f`). The left screen stays blue deliberately: it is the
   installed menu being compared, not the new brand.
 
-![70D Canon accordion menu study](screenshots/v8-01-canon-accordion-sensor-open.png)
+![70D Camera accordion menu study](screenshots/v8-01-camera-accordion-sensor-open.png)
 
-## Canon-style ML Quick HUD
+## Camera-style ML Quick HUD
 
-`src/components/CanonQuickHud.tsx` is the clickable prototype based on the
+`src/components/CameraQuickHud.tsx` is the clickable prototype based on the
 EOS R5 C Direct Touch Control reference in `references/r5c-manual/`.
 
 - **Bottom rail only:** WB / IRIS / ISO / SHUTTER / A plus a settings gear, in
@@ -131,7 +131,7 @@ EOS R5 C Direct Touch Control reference in `references/r5c-manual/`.
   even breathing room around the selected orange pill. The
   selected tab follows the anibarro menu-tab treatment: an orange filled pill
   with an 8px radius and white text. Inactive tabs sit on the dark rail. Its
-  cells are icon/value only: no eyebrow labels. Canon-style white-balance
+  cells are icon/value only: no eyebrow labels. Camera-style white-balance
   icons (AWB/K badges, sun, shade, lightbulb, fluorescent), a small `ISO`
   prefix, `F2.8`, `180.00°`, and the framed-waveform assist glyph replace the
   old word labels.
@@ -160,10 +160,10 @@ EOS R5 C Direct Touch Control reference in `references/r5c-manual/`.
 - Bottom sheets have no close button: tap the active rail cell again to close
   the WB/IRIS/ISO/SHUTTER chooser or the A assistance sheet. `Esc` or clicking
   the LiveView also dismisses it. The full-screen PAGES view keeps its own X.
-- **Typography:** the Canon HUD uses Roboto Condensed Medium (Apache 2.0)
+- **Typography:** the camera HUD uses Roboto Condensed Medium (Apache 2.0)
   instead of the prototype's Montserrat face.
 
-![Canon-style ML Quick HUD — bottom rail only](screenshots/v6-19-canon-bottom-only-88px-720.png)
+![Camera-style ML Quick HUD — bottom rail only](screenshots/v6-19-camera-bottom-only-88px-720.png)
 
 Open **A** then enable Guides only if you want to inspect the manual framing
 overlay; it is not part of the default screen.
@@ -186,7 +186,7 @@ based on the user's native Magic Lantern HUD camera photo:
   screen edges** for equal corner padding. Its touch target is **44 × 30 px**,
   starting flush at the left edge so the full target remains inside the frame.
   It is the single-tap target for opening the ML menu instead of the physical
-  Trash or Canon Q button. In the React study it switches to VIDEO MENU.
+  Trash or Camera Q button. In the React study it switches to VIDEO MENU.
 - Dark bottom status strip: **orange settings gear first**, then lens, aperture, ISOA, WB,
   distance, a white AF value, an **orange ISO readout** and a **horizontal battery indicator** whose fill tracks charge. The
   icon and percentage go yellow at **20% or below**, red at **10% or below**.
@@ -196,7 +196,7 @@ based on the user's native Magic Lantern HUD camera photo:
 - **Auto peak-only VU mode is the default**: quiet signal leaves the top-left
   clear. At the red threshold (−3 dB) the monitor appears. `VU RED ONLY / FULL`
   and `QUIET / RED ZONE` simulate this above the screen. The meter is now the
-  **Canon70D-style segmented L/R display**: 20 small squares per channel, white
+  **70D-style camera segmented L/R display**: 20 small squares per channel, white
   lit squares, grey unlit, scale `−dB 40 / 12 / 0`. A fixed **green marker at −12 dB** is the level the
   shooter aims for. The highest square turns
   **orange and holds for1.5s** (peak hold), then disappears. Only `L` and `R`
@@ -384,7 +384,7 @@ This is a design prototype with local React state only. No camera or ML code run
   touch coordinate input, and the final stable-preset shortlist.
 
 The record page intentionally replaces the previous "stock ML screen only"
-constraint. The raw recorder, crop engine and Canon backend are still owned by ML;
+constraint. The raw recorder, crop engine and Camera backend are still owned by ML;
 this prototype only draws the settings and readout surface. The left-hand BMPCC
 6K Pro screenshots are static official reference captures, not live state.
 
