@@ -1,12 +1,18 @@
-# Video OS design — Canon Cinema-style menu study
+# Video OS design — cinema-style menu study
 
 Design repository for the video-only Magic Lantern settings menu and related
-record-page explorations for the Canon EOS M / EOS 70D.
+record-page explorations for the EOS M, EOS 70D, EOS 6D, and experimental
+EOS 700D.
+
+The active firmware implementation now covers **EOS 70D, EOS 6D, and
+experimental EOS 700D** in
+[`muen-labs/magiclantern-video-os-firmware`](https://github.com/muen-labs/magiclantern-video-os-firmware).
+700D remains an experimental port; the 70D remains the primary design target.
 
 ## Current design
 
 The clickable prototype lives in [`prototype/`](prototype/). Its default screen
-is **VIDEO MENU**, the video-only settings menu in the Canon regular-MENU
+is **VIDEO MENU**, the video-only settings menu in the regular camera-MENU
 shape:
 
 - icon tabs + numbered pages
@@ -21,7 +27,7 @@ shape:
 See [`prototype/VIDEO-MENU.md`](prototype/VIDEO-MENU.md) for the complete
 ML-to-menu map, inclusion/exclusion rules, and the fastest 70D 1×3 test recipe.
 
-![Video-only Canon-style menu](prototype/screenshots/v9-01-video-menu-record-format.png)
+![Video-only cinema-style menu](prototype/screenshots/v9-01-video-menu-record-format.png)
 
 ## Run
 
